@@ -1,34 +1,44 @@
-# DashAI
+<p align="center">
+  <img src="assets/logo.png" alt="" width="72" height="72">
+</p>
 
-A tabbed, interactive dashboard on the environmental footprint of corporate AI, built on the supplementary simulator of Desroches, Chauvin, Ladan, Vateau, Gosset and Cordier, *Scientific Reports*, 5 November 2026, DOI [10.1038/s41598-026-77711-2](https://doi.org/10.1038/s41598-026-77711-2).
+<h1 align="center">DashAI</h1>
 
-**Live:** https://electrifysimon.github.io/dashaienv/ (passphrase `compute`)
+<p align="center">The environmental footprint of corporate AI, as an interactive dashboard.</p>
 
-Eight views, 32 chart panels, eight sortable tables. Three surfaces respond to input: seven sliders on the 2030 explorer, seven inputs feeding the efficiency wall, and the portfolio view.
+<p align="center">
+  <a href="https://electrifysimon.github.io/dashaienv/"><img alt="live" src="https://img.shields.io/badge/live-open-FFB020?style=flat-square&labelColor=0E1116"></a>
+  <img alt="licence" src="https://img.shields.io/badge/licence-MIT-9AA3AD?style=flat-square&labelColor=0E1116">
+  <img alt="stack" src="https://img.shields.io/badge/static%20%2B%20ECharts-9AA3AD?style=flat-square&labelColor=0E1116">
+  <img alt="last commit" src="https://img.shields.io/github/last-commit/ElectrifySimon/dashaienv?style=flat-square&color=9AA3AD&labelColor=0E1116">
+</p>
 
-## 🧭 What the page shows
+<p align="center">
+  <img src="assets/screenshot.png" alt="Screenshot of DashAI" width="900">
+</p>
 
-The source paper models a typical large company's AI portfolio across five criteria: electricity, greenhouse gases, water, primary energy and abiotic resource depletion. It forecasts 2030 under five scenarios, and this page turns that model into something you can query. Inside the browser sit 192 use-case clusters lifted from the authors' workbook, twelve inference archetypes with their operational and embodied split, and the five scenarios indexed to 2024 as a fan, a heatmap and a table. A calculator anchored to the published sensitivity rows sits on top, so moving a slider returns a defensible number and a badge tells you whether that number sits on a published point or between two of them.
+Built on the supplementary simulator of Desroches, Chauvin, Ladan, Vateau, Gosset and Cordier, *Scientific Reports*, 5 November 2026, DOI [10.1038/s41598-026-77711-2](https://doi.org/10.1038/s41598-026-77711-2).
 
-## 🛠 Build
+## What the page shows
+
+Eight views, 32 chart panels and eight sortable tables covering electricity, greenhouse gases, water and land for a typical large company's AI portfolio.
+
+Three surfaces take input: seven sliders on the 2030 explorer, seven inputs feeding the efficiency wall, and the portfolio view.
+
+## Build
 
 ```bash
-python3 build_data.py     # needs data/raw/SI1.xlsx, see RUNBOOK.md
-./publish.sh              # build, model check, Staticrypt
+python3 build_data.py    # regenerate data.js from the source model
+python3 build.py         # single encrypted page
 ```
 
-`node scripts/check_model.mjs` compares the calculator against Table 4 on five criteria and exits non-zero above 5 per cent.
+## Limits
 
-`python3 scripts/qa.py <url>` sweeps every view for missing charts, missing tables, overflow and console errors.
+- A model of a typical company, not a measurement of any real one.
+- The published site is passphrase gated.
 
-## 📚 Documentation
+## Licence
 
-| File | Contents |
-|---|---|
-| `RUNBOOK.md` | full operating manual: data provenance, model derivation, publish and verify, traps, limits |
-| `DESIGN.md` | token contract: colour roles, type scale, spacing, elevation, components |
-| `DEVLOG.md` | dated state, what shipped, what is open |
+MIT. See `LICENSE`.
 
-## ⚖️ Licence and provenance
 
-Page code is MIT. Data belongs to the authors and Springer, released under CC BY-NC-ND 4.0; the workbook is not redistributed here. The calculator is a response surface fitted to the paper's published tables, not a re-implementation of the authors' spreadsheet.
