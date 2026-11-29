@@ -28,11 +28,11 @@ Every view ends with a data table. Sorting works on any heading. Download data e
 
 ## 📣 The narrative layer
 
-The page explains itself before it shows a chart, and it does that with the KPI strip rather than a paragraph. The rule from the dashboard-designer skill is one line under the title and no second standfirst, so the header is the h1, a single subtitle carrying the finding and the citation, then five cards.
+This page explains itself before it shows a chart, and it does that with the KPI strip alone, not with a paragraph. The rule from the dashboard-designer skill is one line under the title and no second standfirst, so the header is the h1, a single subtitle carrying the finding and the citation, then five cards.
 
-Each card is a claim, not a label: a sentence, a figure drawn from the data at render, one line of context, and a link that opens the tab which proves it. "High adoption multiplies energy 24.4x" beats "2030 energy index". The five claims are the argument in order: adoption multiplies, generative work is the minority that carries the load, clusters are wildly uneven, hardware carries the minerals, and efficiency has to jump 565 times.
+Every card states a claim: a sentence, a figure drawn from the data at render, one line of context, and a link that opens the tab which proves it. "High adoption multiplies energy 24.4x" beats "2030 energy index". Five claims carry the argument, in order: adoption multiplies, generative work is the minority that carries the load, clusters are wildly uneven, hardware carries the minerals, and efficiency has to jump 565 times.
 
-Because the cards carry the claims, the overview tab carries no second explanation. It opens straight on the four charts. Repeating the finding in a lead paragraph, a standfirst and a card was the defect that made the first version read as padding.
+Since the cards carry the claims, the overview tab carries no second explanation. It opens straight on the four charts. Repeating the finding in a lead paragraph, a standfirst and a card was the defect that made the first version read as padding.
 
 **No typed numbers.** Every figure in the header renders from `data/dashaienv.json`: `derived.high_2030_energy`, `portfolio2024.genai_share`, `derived.kwh_per_year_max`, the embodied shares computed from `D.inference`, and `derived.efficiency_wall`. The embodied card reports a range across the twelve archetypes (70 to 100 per cent of minerals, 3 to 30 per cent of water) because a single archetype's value stated as a global share is wrong. Keep it that way when the data changes.
 
