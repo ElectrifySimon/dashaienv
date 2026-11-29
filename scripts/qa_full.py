@@ -86,8 +86,10 @@ def run(url, pw=None):
             pg = b.new_page(viewport={"width": w, "height": h},
                             device_scale_factor=1, is_mobile=(w < 500), has_touch=(w < 500))
             errs = []
+            net = []
             pg.on("pageerror", lambda e: errs.append(str(e)[:140]))
-            pg.on("console", lambda m: errs.append("console:" + m.text[:100]) if m.type == "error" else None)
+            pg.on("console", lambda m: errs.append("console:" + m.text[:100]) if m.type == "error" and "Failed to load resource" not in m.text else None)
+            pg.on("response", lambda r: net.append((r.status, r.url, r.request.resource_type)) if r.status >= 400 else None)
             pg.goto(url, wait_until="load", timeout=60000)
             pg.wait_for_timeout(1200)
             if pw:
@@ -112,6 +114,12 @@ def run(url, pw=None):
                 pg.wait_for_timeout(700)
             except Exception as e:
                 report.setdefault("theme", []).append({"vp": tag, "error": str(e)[:120]})
+            # a 404 on an icon or an image is chrome noise, not a page asset
+            for status, url, rtype in net:
+                if rtype in ("document", "script", "stylesheet", "fetch", "xhr", "font") or url.endswith((".js", ".css", ".json")):
+                    errs.append(f"{status} {rtype} {url[:110]}")
+                else:
+                    report.setdefault("net_noise", []).append(f"{status} {rtype} {url[:90]}")
             report["errors"].extend([{"vp": tag, "err": e} for e in errs])
             pg.close()
         b.close()
