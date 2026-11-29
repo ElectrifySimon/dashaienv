@@ -28,13 +28,13 @@ Every view ends with a data table. Sorting works on any heading. Download data e
 
 ## 📣 The narrative layer
 
-The page explains itself before it shows a chart. Four pieces carry that job, and they are the first thing to fix when the page reads as unclear.
+The page explains itself before it shows a chart, and it does that with the KPI strip rather than a paragraph. The rule from the dashboard-designer skill is one line under the title and no second standfirst, so the header is the h1, a single subtitle carrying the finding and the citation, then five cards.
 
-A subject line in the h1 names the unit of analysis: "The environmental footprint of corporate AI, use case by use case". One sentence of standfirst gives the function and the source. The lead paragraph then sets scope (five impacts, 100 use cases drawn from 192 modelled combinations) and states the finding in bold. Four numbered beats turn that finding into checkable claims, each a button that jumps to the view that proves it. Under them, a single line lists the seven sliders by name, says what the presets do, and explains what the label beside them means.
+Each card is a claim, not a label: a sentence, a figure drawn from the data at render, one line of context, and a link that opens the tab which proves it. "High adoption multiplies energy 24.4x" beats "2030 energy index". The five claims are the argument in order: adoption multiplies, generative work is the minority that carries the load, clusters are wildly uneven, hardware carries the minerals, and efficiency has to jump 565 times.
 
-Each view also carries a one-line blurb at the top of its grid, saying what that view answers. Blurbs run to one sentence and never repeat a panel title.
+Because the cards carry the claims, the overview tab carries no second explanation. It opens straight on the four charts. Repeating the finding in a lead paragraph, a standfirst and a card was the defect that made the first version read as padding.
 
-Two rules for edits. Beats one and two compute their numbers from `data/dashaienv.json` at build time, so they stay true when the data is refreshed. Beats three and four hard-code 28 per cent, 89 per cent and 565x, so check them against the paper if the model changes. And keep the standfirst free of the finding: when the standfirst and the paragraph both state it, the opening reads as repetition and a reviewer will flag it.
+**No typed numbers.** Every figure in the header renders from `data/dashaienv.json`: `derived.high_2030_energy`, `portfolio2024.genai_share`, `derived.kwh_per_year_max`, the embodied shares computed from `D.inference`, and `derived.efficiency_wall`. The embodied card reports a range across the twelve archetypes (70 to 100 per cent of minerals, 3 to 30 per cent of water) because a single archetype's value stated as a global share is wrong. Keep it that way when the data changes.
 
 ## 🔢 Where the numbers come from
 

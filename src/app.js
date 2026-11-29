@@ -964,7 +964,6 @@
   ];
 
   var BLURBS = {
-    overview: 'The model in four charts. Read the range before the point: the 2030 answer spans a factor of eighty across scenarios.',
     explorer: 'Set adoption and efficiency, then read the 2030 footprint on all five criteria. The five presets are the paper\u2019s own scenarios.',
     portfolio: 'A 100-use-case portfolio, and why the generative minority carries the bill.',
     usecases: '192 clusters from the authors\u2019 workbook. The spread matters more than the average.',
@@ -975,41 +974,44 @@
   };
 
   /* ---------- render ---------- */
-  function story() {
-    var p = D.portfolio2024, dv = D.derived;
+  function findings() {
+    var dv = D.derived, p = D.portfolio2024;
+    var wMin = Math.min.apply(null, D.inference.map(function (r) { return r.emb.water; }));
+    var wMax = Math.max.apply(null, D.inference.map(function (r) { return r.emb.water; }));
+    var rMin = Math.min.apply(null, D.inference.map(function (r) { return r.emb.res; }));
+    var rMax = Math.max.apply(null, D.inference.map(function (r) { return r.emb.res; }));
     var beats = [
-      { n: '01', t: 'A few use cases carry the load', d: '29 of 100 use cases are generative, and those 29 use 99.9 per cent of the electricity spent answering queries.', go: 'portfolio' },
+      { n: '01', t: 'A few use cases carry the load', d: Math.round(p.genai_share * p.use_cases) + ' of ' + p.use_cases + ' use cases are generative, and they take ' + (p.genai_energy_share * 100).toFixed(1) + ' per cent of the electricity spent answering queries.', go: 'portfolio' },
       { n: '02', t: 'The spread is extreme', d: 'The largest cluster uses ' + Math.round(dv.kwh_per_year_max / 1e6) + ' GWh a year. The median cluster uses ' + Math.round(dv.kwh_per_year_median) + ' kWh.', go: 'usecases' },
-      { n: '03', t: 'Hardware carries the hidden cost', d: '28 per cent of the water and 89 per cent of the mineral depletion happen before any query runs.', go: 'footprint' },
-      { n: '04', t: 'Growth outruns efficiency', d: 'A 90 per cent carbon cut in 2030 would need hardware 565 times more efficient than today.', go: 'explorer' }
+      { n: '03', t: 'Hardware carries the hidden cost', d: 'Across the twelve archetypes, hardware accounts for ' + Math.round(wMin) + ' to ' + Math.round(wMax) + ' per cent of water impact and ' + Math.round(rMin) + ' to ' + Math.round(rMax) + ' per cent of mineral depletion.', go: 'footprint' },
+      { n: '04', t: 'Growth outruns efficiency', d: 'A 90 per cent carbon cut in 2030 would need hardware ' + dv.efficiency_wall + ' times more efficient than today.', go: 'explorer' }
     ];
-    document.getElementById('lead').innerHTML =
-      '<p class="stand">The model covers five impacts at once: electricity, carbon dioxide, water, primary energy and minerals. ' +
-      'It starts from a typical portfolio of 100 AI use cases, each drawn from 192 modelled combinations of use case, model size and usage, and projects to 2030 under adoption, hardware and grid assumptions you set. ' +
-      '<b>The finding is blunt: a few generative use cases, and the hardware that runs them, carry most of the damage</b>, and efficiency would have to improve enormously to offset growth.</p>' +
+    return '<header><h2>What the model says</h2><span class="hint">Four claims, each one checkable on the tab it names</span></header>' +
       '<div class="beats">' + beats.map(function (b) {
         return '<button class="beat" type="button" data-go="' + b.go + '"><span class="n">' + b.n + '</span>' +
           '<span class="t">' + b.t + '</span><span class="d">' + b.d + '</span></button>';
-      }).join('') + '</div>' +
-      '<p class="howfor"><strong>Seven sliders drive the projection.</strong> Generative adoption, agentic adoption, model size, task length, hardware efficiency, data centre overhead and grid carbon intensity. ' +
-      'The five presets load the paper\u2019s own scenarios, and a label beside them says when you have left the range the authors tested. Every view ends with a table you can sort and download.</p>';
-    document.getElementById('lead').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-go]');
-      if (b) { show(b.dataset.go); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-    });
+      }).join('') + '</div>';
   }
 
   function kpis() {
-    var d = D.derived, el = document.getElementById('kpis');
+    var d = D.derived, p = D.portfolio2024, el = document.getElementById('kpis');
+    var wMin = Math.round(Math.min.apply(null, D.inference.map(function (r) { return r.emb.water; })));
+    var wMax = Math.round(Math.max.apply(null, D.inference.map(function (r) { return r.emb.water; })));
+    var rMin = Math.round(Math.min.apply(null, D.inference.map(function (r) { return r.emb.res; })));
+    var rMax = Math.round(Math.max.apply(null, D.inference.map(function (r) { return r.emb.res; })));
+    var one = function (x) { return (Math.round(x * 10) / 10).toFixed(1); };
     var items = [
-      { k: 'High adoption, 2030 energy', v: '24.4', u: 'x', d: 'against the 2024 portfolio' },
-      { k: 'Intermediate, 2030 energy', v: '7.6', u: 'x', d: 'median adoption path' },
-      { k: 'Hardware factor for a 90 per cent cut', v: '565', u: 'x', d: 'today\u2019s best is far below' },
-      { k: 'Resource depletion that is embodied', v: '88.9', u: '%', d: 'minerals, not electricity' },
-      { k: 'Clusters in the model', v: String(d.cluster_count), u: '', d: d.genai_clusters + ' generative, ' + d.trad_clusters + ' traditional' }
+      { go: 'explorer', t: 'High adoption multiplies energy', v: one(d.high_2030_energy / 100), u: 'x', d: 'by 2030. Intermediate path: ' + one(d.inter_2030_energy / 100) + 'x' },
+      { go: 'portfolio', t: 'Generative work is the minority', v: Math.round(p.genai_share * p.use_cases), u: 'of 100', d: 'use cases are generative. They still account for almost all query electricity' },
+      { go: 'usecases', t: 'A handful of clusters dominate', v: Math.round(d.kwh_per_year_max / 1e6), u: 'GWh', d: 'for the largest, against a ' + Math.round(d.kwh_per_year_median) + ' kWh median' },
+      { go: 'footprint', t: 'Hardware carries the minerals', v: String(rMin), u: 'to ' + rMax + '%', d: 'of mineral depletion is embodied across the twelve archetypes. Water runs ' + wMin + ' to ' + wMax + ' per cent' },
+      { go: 'sensitivity', t: 'Efficiency has to jump', v: d.efficiency_wall, u: 'x', d: 'to hold a 90 per cent carbon cut by 2030' }
     ];
+    var GO = { explorer: 'Explorer', portfolio: 'Portfolio', usecases: 'Use cases', footprint: 'Footprint', sensitivity: 'Sensitivity' };
     el.innerHTML = items.map(function (i) {
-      return '<div class="kpi"><div class="k">' + i.k + '</div><div class="v">' + i.v + (i.u ? '<em>' + i.u + '</em>' : '') + '</div><div class="d">' + i.d + '</div></div>';
+      return '<button class="kpi" type="button" data-go="' + i.go + '"><div class="t">' + i.t + '</div>' +
+        '<div class="v">' + i.v + '<em>' + i.u + '</em></div><div class="d">' + i.d + '</div>' +
+        '<div class="go">' + GO[i.go] + ' \u2192</div></button>';
     }).join('');
   }
 
@@ -1164,7 +1166,8 @@
           '<div id="' + p.id + '" class="' + h + '" role="img" aria-label="' + p.title + '"></div></article>';
       }).join('');
       var ctl = v.controls ? '<section class="card s12" id="ctl-' + v.id + '"><header><h2>Inputs</h2><span class="hint">Seven inputs, one calculator</span></header>' + controls() + '</section>' : '';
-      var blurb = '<p class="blurb">' + (v.blurb || BLURBS[v.id] || '') + '</p>';
+      var btxt = v.blurb || BLURBS[v.id] || '';
+      var blurb = btxt ? '<p class="blurb">' + btxt + '</p>' : '';
       return '<section id="v-' + v.id + '" role="tabpanel" aria-labelledby="tab-' + v.id + '" ' + (v.id === STATE.tab ? '' : 'hidden') + '>' +
         '<div class="grid">' + blurb + ctl + cards + '</div>' +
         '<section class="card s12" style="margin-top:14px"><header><h2>Data</h2><span class="hint" id="th-' + v.id + '"></span></header><div id="tbl-' + v.id + '"></div></section>' +
@@ -1257,7 +1260,11 @@
     'Built ' + (D.meta.built || '') + '. Source: ' + D.meta.paper + ', ' + D.meta.journal + ', ' + D.meta.published +
     ', DOI ' + D.meta.doi + '. Data: authors\u2019 supplementary workbook, ' + D.meta.cluster_count + ' clusters, ' +
     D.meta.region + '. Licence ' + D.meta.licence + '.';
-  kpis(); tabs(); story(); bg(); build(); theme();
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.beat[data-go]');
+    if (b) { show(b.dataset.go); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  });
+  kpis(); tabs(); bg(); build(); theme();
   document.getElementById('dl').addEventListener('click', exportCsv);
   addEventListener('resize', function () { Object.keys(CHARTS).forEach(function (k) { CHARTS[k].resize(); }); });
 })();
