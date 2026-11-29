@@ -1,5 +1,14 @@
 # DashAI devlog
 
+## 2026-11-29, design canon pass
+
+Called out for skipping the design references. Correct: I built the surface on instinct, then read `design-principles.md` and the DashDist build record only after being pushed. The audit found real violations, not taste differences.
+
+Fixed against the written rules: KPI titles were findings ("High adoption multiplies energy") where the canon wants noun phrases, so titles are now metrics and the claim sits in the sub-line. Scenario presets were pills, so they are a labelled select. Cards had shadow but no hairline. Section heads were 13.5px against a 15px rule. Units sat at 0.52em against 0.62em. The KPI strip broke to three columns at 1100 against a two-column rule. Tabs had no icons. The masthead carried the citation, which belongs in the footer. The contour field ran 34 lines at 1.8 to 5.4 per cent alpha, too faint to exist, and had no mask, so it is now 40 lines at 4 to 10 per cent, faded by 88 per cent of the viewport. Motion was absent, so panels rise 8px once with a 30ms stagger. No icon set existed, so one sprite now carries nine symbols at a single stroke width.
+
+Measured after the pass: first card at 304px, tabs at 255px, contrast 16.6 and 17.2 for ink, 6.7 and 6.5 for muted, 4.9 and 5.5 for accent, 0 pills, 8 tab icons, 5 noun-phrase titles, Bricolage and Instrument Sans both loaded.
+
+
 ## 2026-11-29, narrative pass
 
 Simon's read: good, but not clear what it does. Correct. The page opened on a KPI strip with no claim, so a first-time reader had to infer the point from four charts.

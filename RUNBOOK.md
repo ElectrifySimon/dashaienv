@@ -110,9 +110,32 @@ Last verified 29 November 2026: live gate opens, eight tabs, canvases per view 6
 
 ## 🎨 Design
 
-Carbon and ember. Base `#0c0b0a`, surface `#16130f`, accent `#e2673a`, slate `#7391a4` for traditional AI. Type is the system stack with tabular figures in every number. `DESIGN.md` holds the token contract.
+Carbon and ember. Base `#0c0b0a`, surface `#16130f`, accent `#e2673a`, slate `#7391a4` for traditional AI. `DESIGN.md` holds the token contract.
 
-Two themes follow `prefers-color-scheme` and a stored choice. The gate shell gets its own stylesheet at publish time because Staticrypt ignores the page theme.
+### The canon this page is held to
+
+Two references govern the surface: `software-development/static-tracker-site/references/design-principles.md` and `dashboard-designer/references/dashdist-build-record.md`. Load both before touching layout. Where they disagree the stricter rule wins.
+
+What that produced, with the check for each:
+
+| Rule | Here |
+|---|---|
+| Header under 180px, one title, one subtitle | h1, one claim line, no citation in the masthead. First card at 304px, tabs at 255px |
+| Metadata at the foot | source line with DOI and dataset in the footer, provenance below it |
+| KPI strip five columns, two under 1100px | `repeat(5,1fr)`, `repeat(2,1fr)` at 1100 |
+| Card titles are noun phrases, never findings | "2030 energy index", "Efficiency gap". The claim lives in the sub-line |
+| No typed numbers | every figure reads from `derived`, `portfolio2024` or `D.inference` at render |
+| Two families maximum, display plus UI | Bricolage Grotesque for h1, Instrument Sans for everything else, both inlined |
+| Unit split off the number | `.62em` in muted ink, no mono for figures |
+| One accent, one job | selection, action, emphasis. Slate marks the second AI category only |
+| Hairline plus shadow on cards | `1px solid color-mix(in srgb, var(--line) 45%, transparent)` |
+| Tabs with a 15px icon, not pills | eight Lucide-style symbols in one sprite, one stroke width |
+| No pills anywhere | scenario presets are a labelled select, which also removed the last capsule row |
+| Contour field, quiet, masked | 40 polylines at 4 to 10 per cent alpha, mask fades to zero at 88 per cent of the viewport |
+| Entrance motion once | 8px rise, 220ms, 30ms stagger, disabled under reduced motion |
+| Contrast floors | measured in both themes: ink 16.6 and 17.2, muted 6.7 and 6.5, accent 4.9 and 5.5 |
+
+Two rules in the references conflict and the page takes a side. The design canon asks for grain over the background; the slop list says no dithering near data. The contour field carries the texture and no grain layer ships.
 
 ## 🪤 Traps already paid for
 
