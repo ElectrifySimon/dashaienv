@@ -60,6 +60,9 @@
           var y = Object.assign({}, x);
           y.axisLine = { show: false };
           if (y.name && !y.nameLocation) { y.nameLocation = 'middle'; y.nameGap = Math.max(y.nameGap || 0, 30); }
+          if (innerWidth < 760 && y.type === 'category') {
+            y.axisLabel = Object.assign({ color: cv('--ink2'), fontSize: 9, width: 84, overflow: 'truncate' }, y.axisLabel);
+          }
           if (y.type === 'log') y.axisLabel = Object.assign({}, y.axisLabel, { fontSize: 9,
             formatter: logTick });
           y.axisTick = { show: false };
@@ -115,7 +118,11 @@
   }
   function logTick(v) { return v >= 1 && v < 1e5 ? v.toLocaleString('en-GB') : (v > 0 ? '1e' + Math.round(Math.log10(v)) : '0'); }
 
-  function grid(o) { return Object.assign({ left: 44, right: 26, top: 26, bottom: 28, containLabel: true }, o || {}); }
+  function grid(o) {
+    var g = Object.assign({ left: 44, right: 26, top: 26, bottom: 28, containLabel: true }, o || {});
+    if (innerWidth < 760 && g.left > 92) g.left = 92;
+    return g;
+  }
 
   /* ---------- data helpers ---------- */
   var CRIT = ['energy', 'ghg', 'water', 'pe', 'res'];
@@ -758,21 +765,27 @@
   P.demand = function (id) {
     var c = C();
     var rows = [
-      { name: 'AI data centres, 2023', lo: 7.3, hi: 7.3 },
-      { name: 'AI data centres, 2026', lo: 70, hi: 70 },
-      { name: 'Global data centres, 2026', lo: 550, hi: 550 },
-      { name: 'AI servers, 2027 projection', lo: 85, hi: 134 },
-      { name: 'Global 2000 corporate AI, 2024', lo: 7.8, hi: 7.8 }
+      { name: 'AI data centres, 2023', short: 'AI centres\n2023', lo: 7.3, hi: 7.3 },
+      { name: 'AI data centres, 2026', short: 'AI centres\n2026', lo: 70, hi: 70 },
+      { name: 'Global data centres, 2026', short: 'All centres\n2026', lo: 550, hi: 550 },
+      { name: 'AI servers, 2027 projection', short: 'AI servers\n2027', lo: 85, hi: 134 },
+      { name: 'Global 2000 corporate AI, 2024', short: 'G2000 firms\n2024', lo: 7.8, hi: 7.8 }
     ];
     chart(id).setOption({
       grid: grid({ left: 190, bottom: 26 }), tooltip: tip(c, { formatter: function (p) { var r = rows[p.dataIndex]; return r.name + '<br>' + r.lo + (r.hi !== r.lo ? ' to ' + r.hi : '') + ' TWh'; } }),
       xAxis: Object.assign({ type: 'log', name: 'TWh per year' }, axisBase(c)),
-      yAxis: Object.assign({ type: 'category', data: rows.map(function (r) { return r.name; }), axisLabel: { color: c.ink2, fontSize: 9.5 } }, axisBase(c)),
+      yAxis: Object.assign({ type: 'category', data: rows.map(function (r) { return innerWidth < 760 ? r.short : r.name; }),
+        axisLabel: { color: c.ink2, fontSize: 9, lineHeight: 11 } }, axisBase(c)),
       series: [{
         type: 'custom', renderItem: function (params, api) {
           var y = api.value(0), lo = api.value(1), hi = api.value(2);
           var x1 = api.coord([lo, y])[0], x2 = api.coord([hi, y])[0], yc = api.coord([lo, y])[1];
-          return { type: 'rect', shape: { x: x1, y: yc - 6, width: Math.max(x2 - x1, 3), height: 12, r: 3 }, style: { fill: api.value(1) === api.value(2) ? c.ink2 : c.accent } };
+          var lo = api.value(1), hi = api.value(2);
+          var txt = lo === hi ? String(lo) : lo + '\u2013' + hi;
+          return { type: 'group', children: [
+            { type: 'rect', shape: { x: x1, y: yc - 6, width: Math.max(x2 - x1, 4), height: 12, r: 3 }, style: { fill: lo === hi ? c.ink2 : c.accent } },
+            { type: 'text', style: { text: txt, x: x2 + 6, y: yc, fill: c.ink2, font: '600 9.5px ' + getComputedStyle(document.documentElement).getPropertyValue('--sans') } }
+          ] };
         },
         encode: { x: [1, 2], y: 0 },
         data: rows.map(function (r, k) { return [k, r.lo, r.hi]; })
