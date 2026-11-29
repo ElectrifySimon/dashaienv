@@ -1094,7 +1094,10 @@
     ];
     var GO = { explorer: 'Explorer', portfolio: 'Portfolio', usecases: 'Use cases', footprint: 'Footprint', sensitivity: 'Sensitivity' };
     el.innerHTML = items.map(function (i) {
-      return '<button class="kpi" type="button" data-go="' + i.go + '"><div class="t">' + i.t + '</div>' +
+      var ico = { explorer: 'i-explorer', portfolio: 'i-portfolio', usecases: 'i-usecases',
+        footprint: 'i-footprint', sensitivity: 'i-sensitivity' }[i.go] || 'i-overview';
+      return '<button class="kpi" type="button" data-go="' + i.go + '"><div class="t">' +
+        '<svg class="ic" aria-hidden="true"><use href="#' + ico + '"/></svg><span>' + i.t + '</span></div>' +
         '<div class="v">' + i.v + (i.u ? ' <em>' + i.u + '</em>' : '') + '</div><div class="d">' + i.d + '</div>' +
         '<div class="go">' + GO[i.go] + ' \u2192</div></button>';
     }).join('');

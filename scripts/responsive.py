@@ -75,11 +75,11 @@ def main():
                 pg.click("input[type=submit]")
                 pg.wait_for_timeout(4200)
             m = pg.evaluate(PROBE)
-            # sticky check: scroll down and see whether the strip stays at 0
-            pg.evaluate("window.scrollTo(0, 900)")
+            # sticky check: scroll past the header, then assert the strip sits at 0
+            pg.evaluate("window.scrollTo(0, (document.querySelector('.tabbar')||document.getElementById('tabs')).getBoundingClientRect().top + window.scrollY + 400)")
             pg.wait_for_timeout(350)
             m["tabsYAfterScroll"] = pg.evaluate(
-                "() => { const t=document.getElementById('tabs'); return t ? Math.round(t.getBoundingClientRect().top) : null; }")
+                "() => { const t=document.querySelector('.tabbar')||document.getElementById('tabs'); return t ? Math.round(t.getBoundingClientRect().top) : null; }")
             pg.evaluate("window.scrollTo(0, 0)")
             m["errs"] = errs
             rows.append(m)
