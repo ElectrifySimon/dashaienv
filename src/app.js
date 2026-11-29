@@ -963,7 +963,42 @@
     }
   ];
 
+  var BLURBS = {
+    overview: 'The model in four charts. Read the range before the point: the 2030 answer spans a factor of eighty across scenarios.',
+    explorer: 'Set adoption and efficiency, then read the 2030 footprint on all five criteria. The five presets are the paper\u2019s own scenarios.',
+    portfolio: 'A 100-use-case portfolio, and why the generative minority carries the bill.',
+    usecases: '192 clusters from the authors\u2019 workbook. The spread matters more than the average.',
+    footprint: 'Every criterion split into the part burned in operation and the part built into the hardware.',
+    sensitivity: 'Which lever moves the result, and where the curve stops being a straight line.',
+    benchmarks: 'This paper\u2019s per-inference figures against other measured studies and global demand estimates.',
+    method: 'Boundaries, exclusions, and how far to trust each criterion.'
+  };
+
   /* ---------- render ---------- */
+  function story() {
+    var p = D.portfolio2024, dv = D.derived;
+    var beats = [
+      { n: '01', t: 'A few use cases carry the load', d: '29 of 100 use cases are generative, and those 29 use 99.9 per cent of the electricity spent answering queries.', go: 'portfolio' },
+      { n: '02', t: 'The spread is extreme', d: 'The largest cluster uses ' + Math.round(dv.kwh_per_year_max / 1e6) + ' GWh a year. The median cluster uses ' + Math.round(dv.kwh_per_year_median) + ' kWh.', go: 'usecases' },
+      { n: '03', t: 'Hardware carries the hidden cost', d: '28 per cent of the water and 89 per cent of the mineral depletion happen before any query runs.', go: 'footprint' },
+      { n: '04', t: 'Growth outruns efficiency', d: 'A 90 per cent carbon cut in 2030 would need hardware 565 times more efficient than today.', go: 'explorer' }
+    ];
+    document.getElementById('lead').innerHTML =
+      '<p class="stand">The model covers five impacts at once: electricity, carbon dioxide, water, primary energy and minerals. ' +
+      'It starts from a typical portfolio of 100 AI use cases, each drawn from 192 modelled combinations of use case, model size and usage, and projects to 2030 under adoption, hardware and grid assumptions you set. ' +
+      '<b>The finding is blunt: a few generative use cases, and the hardware that runs them, carry most of the damage</b>, and efficiency would have to improve enormously to offset growth.</p>' +
+      '<div class="beats">' + beats.map(function (b) {
+        return '<button class="beat" type="button" data-go="' + b.go + '"><span class="n">' + b.n + '</span>' +
+          '<span class="t">' + b.t + '</span><span class="d">' + b.d + '</span></button>';
+      }).join('') + '</div>' +
+      '<p class="howfor"><strong>Seven sliders drive the projection.</strong> Generative adoption, agentic adoption, model size, task length, hardware efficiency, data centre overhead and grid carbon intensity. ' +
+      'The five presets load the paper\u2019s own scenarios, and a label beside them says when you have left the range the authors tested. Every view ends with a table you can sort and download.</p>';
+    document.getElementById('lead').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-go]');
+      if (b) { show(b.dataset.go); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    });
+  }
+
   function kpis() {
     var d = D.derived, el = document.getElementById('kpis');
     var items = [
@@ -1129,8 +1164,9 @@
           '<div id="' + p.id + '" class="' + h + '" role="img" aria-label="' + p.title + '"></div></article>';
       }).join('');
       var ctl = v.controls ? '<section class="card s12" id="ctl-' + v.id + '"><header><h2>Inputs</h2><span class="hint">Seven inputs, one calculator</span></header>' + controls() + '</section>' : '';
+      var blurb = '<p class="blurb">' + (v.blurb || BLURBS[v.id] || '') + '</p>';
       return '<section id="v-' + v.id + '" role="tabpanel" aria-labelledby="tab-' + v.id + '" ' + (v.id === STATE.tab ? '' : 'hidden') + '>' +
-        '<div class="grid">' + ctl + cards + '</div>' +
+        '<div class="grid">' + blurb + ctl + cards + '</div>' +
         '<section class="card s12" style="margin-top:14px"><header><h2>Data</h2><span class="hint" id="th-' + v.id + '"></span></header><div id="tbl-' + v.id + '"></div></section>' +
         (v.id === 'explorer' ? '<p class="note">The calculator reproduces the five published scenarios within 5 per cent on every criterion, and three of them within 1 per cent. Between presets the output is interpolated from published ratios, and the sliders stop where the evidence stops.</p>' : '') +
         '</section>';
@@ -1221,7 +1257,7 @@
     'Built ' + (D.meta.built || '') + '. Source: ' + D.meta.paper + ', ' + D.meta.journal + ', ' + D.meta.published +
     ', DOI ' + D.meta.doi + '. Data: authors\u2019 supplementary workbook, ' + D.meta.cluster_count + ' clusters, ' +
     D.meta.region + '. Licence ' + D.meta.licence + '.';
-  kpis(); tabs(); bg(); build(); theme();
+  kpis(); tabs(); story(); bg(); build(); theme();
   document.getElementById('dl').addEventListener('click', exportCsv);
   addEventListener('resize', function () { Object.keys(CHARTS).forEach(function (k) { CHARTS[k].resize(); }); });
 })();

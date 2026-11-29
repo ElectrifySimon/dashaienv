@@ -58,6 +58,25 @@ h1{margin:0;font-size:27px;line-height:1.15;font-weight:600;letter-spacing:-.02e
 .btn.solid{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:600}
 .btn.solid:hover{background:color-mix(in srgb,var(--accent) 88%,white)}
 
+/* lead: the narrative that explains the page */
+.lead{margin:2px 0 18px}
+.lead .stand{margin:0;font-size:15.5px;line-height:1.6;max-width:88ch;color:var(--ink)}
+.lead .stand b{font-weight:600;color:var(--accent)}
+.lead .howfor{margin-top:14px;padding:12px 15px;background:var(--surface);border-radius:var(--r2);
+  box-shadow:var(--e1);font-size:13px;color:var(--ink2);max-width:88ch}
+.lead .howfor strong{color:var(--ink);font-weight:600}
+.beats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.beat{background:var(--surface);border-radius:var(--r2);padding:13px 14px;box-shadow:var(--e2);cursor:pointer;
+  border:1px solid transparent;transition:border-color .14s,transform .1s;text-align:left;font:inherit;color:inherit}
+.beat:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.beat:active{transform:translateY(1px)}
+.beat .n{font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.06em}
+.beat .t{display:block;font-size:13px;font-weight:600;margin:5px 0 4px;line-height:1.35}
+.beat .d{display:block;font-size:12px;color:var(--ink2);line-height:1.45}
+.blurb{background:var(--surface);border-radius:var(--r2);padding:12px 15px;box-shadow:var(--e1);
+  margin-bottom:14px;font-size:13px;color:var(--ink2);grid-column:span 12}
+.blurb strong{color:var(--ink);font-weight:600}
+
 /* kpi strip */
 .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
 .kpi{background:var(--surface);border-radius:var(--r2);padding:14px 15px;box-shadow:var(--e2)}
@@ -130,14 +149,17 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:v
 footer p{margin:0 0 6px}
 .disclaimer{font-size:11px;color:var(--ink2);max-width:100ch}
 
-@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.beats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:860px){
   .kpis{grid-template-columns:repeat(2,1fr)}
+  .beats{grid-template-columns:1fr 1fr}
+  .lead .stand{font-size:14.5px}
   .card.s4,.card.s5,.card.s6,.card.s7,.card.s8{grid-column:span 12}
   .controls{grid-template-columns:1fr}
   .plot{height:230px}
 }
 @media(max-width:560px){
+  .beats{grid-template-columns:1fr}
   .wrap{padding:16px 12px 44px}
   h1{font-size:21px}
   .sub{font-size:12px}
@@ -158,11 +180,13 @@ footer p{margin:0 0 6px}
   <header class="mast">
     <div class="brand"><span class="mark"></span><span class="word">DashAI</span></div>
     <div class="hgroup">
-      <h1>The environmental footprint of corporate AI</h1>
-      <p class="sub">A portfolio model of five impact criteria to 2030, built on the supplementary simulator of Desroches, Chauvin, Ladan, Vateau, Gosset and Cordier, <em>Scientific Reports</em>, 2026. Move the inputs; the model recomputes.</p>
+      <h1>The environmental footprint of corporate AI, use case by use case</h1>
+      <p class="sub">A calculator and eight views on the environmental footprint of corporate AI, built on the model behind Desroches et al. (<em>Scientific Reports</em>, 2026).</p>
     </div>
     <button class="btn" id="theme" type="button" aria-label="Switch to light theme"><span id="theme-ic">◐</span><span id="theme-tx">Light</span></button>
   </header>
+
+  <section class="lead" id="lead" aria-label="What this page does"></section>
 
   <section class="kpis" id="kpis" aria-label="Headline figures"></section>
 
