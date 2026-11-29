@@ -55,6 +55,20 @@
     var raw = c.setOption.bind(c);
     c.setOption = function (opt, notMerge, lazy) {
       var o = Object.assign({}, opt);
+      var chrome = function (ax, keepSplit) {
+        return (Array.isArray(ax) ? ax : [ax]).map(function (x) {
+          var y = Object.assign({}, x);
+          y.axisLine = { show: false };
+          y.axisTick = { show: false };
+          var explicit = y.splitLine && y.splitLine.show === true;
+          y.splitLine = (keepSplit || explicit)
+            ? Object.assign({ show: true, lineStyle: { color: cv('--line'), opacity: .55 } }, y.splitLine || {})
+            : { show: false };
+          return y;
+        });
+      };
+      if (o.xAxis) o.xAxis = chrome(o.xAxis, false);
+      if (o.yAxis) o.yAxis = chrome(o.yAxis, true);
       if (o.grid) {
         var arr = Array.isArray(o.grid) ? o.grid : [o.grid];
         o.grid = arr.map(function (g) {
@@ -66,10 +80,12 @@
         if (!Array.isArray(opt.grid)) o.grid = o.grid[0];
       }
       if (o.legend) {
-        var l = Object.assign({ type: 'scroll', itemGap: 12, itemWidth: 10, itemHeight: 8, pageIconSize: 10 },
+        var l = Object.assign({ type: 'scroll', icon: 'rect', itemGap: 14, itemWidth: 9, itemHeight: 9,
+          pageIconSize: 10, textStyle: { fontSize: 11, color: cv('--ink2') } },
           Array.isArray(o.legend) ? o.legend[0] : o.legend);
-        delete l.top;
-        l.bottom = 0; l.left = 0; l.right = 0;
+        delete l.top; delete l.bottom;
+        if (innerWidth < 760) { l.bottom = 0; l.left = 0; l.right = 0; }
+        else { l.top = 0; l.left = 0; l.right = 0; l.padding = [0, 0, 6, 0]; }
         o.legend = l;
       }
       if (o.tooltip) o.tooltip = Object.assign({ confine: true }, o.tooltip);
@@ -454,7 +470,7 @@
     chart(id).setOption({
       grid: grid({ bottom: 34 }), tooltip: tip(c, { formatter: function (p) { return p.name + '<br>median ' + fsci(Math.pow(10, p.data[2])) + ' kWh/yr'; } }),
       xAxis: Object.assign({ type: 'category', data: groups, axisLabel: { color: c.ink2, fontSize: 10.5 } }, axisBase(c)),
-      yAxis: Object.assign({ type: 'value', name: 'log10 kWh per year' }, axisBase(c)),
+      yAxis: Object.assign({ type: 'value', name: 'Annual consumption, log10 kWh' }, axisBase(c)),
       series: [{ type: 'boxplot', data: data, boxWidth: [10, 34], itemStyle: { color: c.accent, borderColor: c.accent, opacity: .55 }, lineStyle: { color: c.accent } }]
     }, true);
   };
@@ -511,34 +527,47 @@
 
   P.embSplit = function (id) {
     var c = C();
-    var agg = ['ghg', 'water', 'res'].map(function (k) {
+    var keys = ['ghg', 'water', 'res'], labels = ['Greenhouse gas', 'Water', 'Mineral resources'];
+    var agg = keys.map(function (k) {
       var vals = D.inference.map(function (r) { return r.emb[k]; });
-      return vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
+      return +(vals.reduce(function (a, b) { return a + b; }, 0) / vals.length).toFixed(1);
     });
     chart(id).setOption({
-      grid: grid({ bottom: 30 }), tooltip: tip(c, { formatter: function (p) { return p.seriesName + ': ' + p.value.toFixed(1) + '%'; } }),
-      xAxis: Object.assign({ type: 'category', data: ['GHG', 'Water', 'Resources'] }, axisBase(c)),
-      yAxis: Object.assign({ type: 'value', max: 100, name: 'Share of impact (%)' }, axisBase(c)),
+      grid: grid({ left: 118, right: 44, top: 6, bottom: 26 }),
+      tooltip: tip(c, { formatter: function (p) { return p.seriesName + ': ' + p.value.toFixed(1) + ' per cent'; } }),
+      xAxis: Object.assign({ type: 'value', max: 100, splitLine: { show: true }, axisLabel: { color: c.ink2, fontSize: 9.5, formatter: '{value}%' } }, axisBase(c)),
+      yAxis: Object.assign({ type: 'category', inverse: true, data: labels }, axisBase(c)),
       series: [
-        { name: 'Embodied', type: 'bar', stack: 'e', barMaxWidth: 58, itemStyle: { color: c.accent }, label: { show: true, position: 'inside', color: '#fff', fontSize: 11, formatter: function (p) { return p.value.toFixed(0) + '%'; } }, data: agg.map(function (v) { return +v.toFixed(1); }) },
-        { name: 'Operational', type: 'bar', stack: 'e', barMaxWidth: 58, itemStyle: { color: c.surface2, borderColor: c.line, borderWidth: 1, borderRadius: [3, 3, 0, 0] }, data: agg.map(function (v) { return +(100 - v).toFixed(1); }) }
+        { name: 'Embodied in hardware', type: 'bar', stack: 'e', barMaxWidth: 22, barCategoryGap: '46%',
+          itemStyle: { color: c.accent },
+          label: { show: true, position: 'inside', color: '#1a0d07', fontSize: 11, fontWeight: 600,
+            formatter: function (p) { return p.value.toFixed(0) + '%'; } },
+          data: agg },
+        { name: 'Operational', type: 'bar', stack: 'e', barMaxWidth: 22,
+          itemStyle: { color: c.surface2, borderColor: c.line, borderWidth: 1 },
+          label: { show: true, position: 'inside', color: c.ink2, fontSize: 11,
+            formatter: function (p) { return p.value.toFixed(0) + '%'; } },
+          data: agg.map(function (v) { return +(100 - v).toFixed(1); }) }
       ],
-      legend: { top: 0, textStyle: { color: c.ink2, fontSize: 10.5 } }
+      legend: { data: ['Embodied in hardware', 'Operational'] }
     }, true);
   };
 
   P.inferenceBars = function (id) {
     var c = C();
-    var rows = D.inference.slice().sort(function (a, b) { return a.kwh - b.kwh; });
+    var rows = D.inference.slice().sort(function (a, b) { return (a.ai === b.ai) ? a.kwh - b.kwh : (a.ai === 'trad' ? -1 : 1); });
     chart(id).setOption({
       grid: grid({ left: 140, bottom: 26 }), tooltip: tip(c, { formatter: function (p) { return rows[p.dataIndex].usecase + ' ' + rows[p.dataIndex].size + '<br>' + fsci(rows[p.dataIndex].kwh) + ' kWh per inference<br>' + rows[p.dataIndex].driver; } }),
-      xAxis: Object.assign({ type: 'log', name: 'kWh per inference' }, axisBase(c)),
+      xAxis: Object.assign({}, axisBase(c), { type: 'log', name: 'kWh per inference', nameLocation: 'middle', nameGap: 26,
+        axisLabel: { color: c.ink2, fontSize: 9.5, formatter: function (v) { return v > 0 ? '1e' + Math.round(Math.log10(v)) : '0'; } } }),
       yAxis: Object.assign({ type: 'category', data: rows.map(function (r) { return r.usecase + ' · ' + (r.size === 'na' ? 'classic' : r.size); }), axisLabel: { color: c.ink2, fontSize: 9.5 } }, axisBase(c)),
-      series: [{
-        type: 'bar', barMaxWidth: 13,
-        itemStyle: { color: function (p) { return rows[p.dataIndex].ai === 'genai' ? c.accent : c.slate; }, borderRadius: [0, 2, 2, 0] },
-        data: rows.map(function (r) { return r.kwh; })
-      }]
+      legend: { data: ['Generative AI', 'Traditional AI'] },
+      series: [
+        { name: 'Generative AI', type: 'bar', stack: 'a', barMaxWidth: 11, itemStyle: { color: c.accent },
+          data: rows.map(function (r) { return r.ai === 'genai' ? r.kwh : null; }) },
+        { name: 'Traditional AI', type: 'bar', stack: 'a', barMaxWidth: 11, itemStyle: { color: c.slate },
+          data: rows.map(function (r) { return r.ai === 'genai' ? null : r.kwh; }) }
+      ]
     }, true);
   };
 
@@ -559,16 +588,21 @@
   P.energyDonut = function (id) {
     var c = C();
     chart(id).setOption({
-      tooltip: tip(c, { formatter: function (p) { return p.name + ': ' + p.value + '%'; } }),
-      series: [{
-        type: 'pie', radius: ['58%', '82%'], center: ['50%', '52%'], avoidLabelOverlap: true,
-        itemStyle: { borderColor: c.surface, borderWidth: 3 },
-        label: { color: c.ink2, fontSize: 11, formatter: '{b}\n{d}%' },
-        data: [
-          { name: 'Generative AI', value: 99.9, itemStyle: { color: c.accent } },
-          { name: 'Traditional AI', value: 0.1, itemStyle: { color: c.slate } }
-        ]
-      }]
+      grid: grid({ left: 16, right: 54, top: 6, bottom: 30 }),
+      tooltip: tip(c, { formatter: function (p) { return p.seriesName + ': ' + p.value + ' per cent'; } }),
+      xAxis: Object.assign({ type: 'value', max: 100, show: false }, axisBase(c)),
+      yAxis: Object.assign({ type: 'category', data: ['Inference energy'] }, axisBase(c)),
+      series: [
+        { name: 'Generative AI', type: 'bar', stack: 'e', barMaxWidth: 54,
+          itemStyle: { color: c.accent },
+          label: { show: true, position: 'inside', color: '#1a0d07', fontSize: 12, fontWeight: 650,
+            formatter: function (p) { return p.value.toFixed(1) + '%'; } },
+          data: [99.9] },
+        { name: 'Traditional AI', type: 'bar', stack: 'e', barMaxWidth: 54,
+          itemStyle: { color: c.slate },
+          label: { show: true, position: 'right', distance: 6, color: c.ink2, fontSize: 11, formatter: '0.1%' },
+          data: [0.1] }
+      ]
     }, true);
   };
 
@@ -799,10 +833,10 @@
     {
       id: 'overview', name: 'Overview',
       panels: [
-        { id: 'c-fan', title: 'Five scenarios, indexed to 2024', hint: 'Index 2024 = 100, log scale', span: 7, tall: true, draw: P.fan },
-        { id: 'c-conc', title: 'Where the impact sits', hint: 'Share of use cases against share of energy', span: 5, tall: true, draw: P.concentration },
-        { id: 'c-crit', title: 'Each criterion by scenario', hint: "2030 index, 2024 = 100. Lighter is higher", span: 6, draw: P.criteriaScenario },
-        { id: 'c-range', title: 'The 2030 range', hint: 'Energy index, 100 is today', span: 6, draw: P.rangeBars }
+        { id: 'c-fan', title: 'Five published scenarios, 2024 to 2030', hint: 'Index, 2024 = 100; logarithmic scale', span: 7, tall: true, draw: P.fan },
+        { id: 'c-conc', title: 'Impact distribution by AI category', hint: 'Share of use cases against share of inference energy', span: 5, tall: true, draw: P.concentration },
+        { id: 'c-crit', title: 'Criterion indices by scenario', hint: "Index, 2024 = 100; darker cells denote higher values", span: 6, draw: P.criteriaScenario },
+        { id: 'c-range', title: 'Range of 2030 energy indices', hint: 'Index, 2024 = 100; the reference line marks the 2024 level', span: 6, draw: P.rangeBars }
       ],
       table: {
         cols: [
@@ -821,11 +855,11 @@
     {
       id: 'explorer', name: '2030 explorer',
       panels: [
-        { id: 'c-efan', title: 'Your trajectory against the five scenarios', hint: 'Index 2024 = 100, log scale', span: 7, tall: true, draw: P.fan },
-        { id: 'c-eout', title: 'Your five criteria', hint: 'Index 2024 = 100', span: 5, tall: true, draw: P.outputBars },
-        { id: 'c-ewat', title: 'What moves the result', hint: 'Points of index, contribution order', span: 7, draw: P.waterfall },
-        { id: 'c-edot', title: 'Where you sit against published anchors', hint: 'Energy index, log scale', span: 5, draw: P.dotRange },
-        { id: 'c-epath', title: 'Path from 2024 to 2030', hint: 'Interpolated log-linearly', span: 12, draw: P.pathArea }
+        { id: 'c-efan', title: 'Trajectory against the five published scenarios', hint: 'Index 2024 = 100, log scale', span: 7, tall: true, draw: P.fan },
+        { id: 'c-eout', title: 'Results across the five criteria', hint: 'Index 2024 = 100', span: 5, tall: true, draw: P.outputBars },
+        { id: 'c-ewat', title: 'Contribution to the change in index', hint: 'Percentage points, in order of contribution', span: 7, draw: P.waterfall },
+        { id: 'c-edot', title: 'Position against published anchor studies', hint: 'Energy index; logarithmic scale', span: 5, draw: P.dotRange },
+        { id: 'c-epath', title: 'Interpolated path, 2024 to 2030', hint: 'Log-linear interpolation between anchor years', span: 12, draw: P.pathArea }
       ],
       controls: true,
       table: {
@@ -848,11 +882,11 @@
     {
       id: 'portfolio', name: 'Portfolio',
       panels: [
-        { id: 'c-mix', title: 'The 2024 portfolio, 100 use cases', hint: 'Count by archetype', span: 5, draw: P.archetypeBars },
-        { id: 'c-wat2', title: 'Use cases against energy', hint: 'Per cent of total', span: 3, draw: P.genTradWaterfall },
-        { id: 'c-donut', title: 'Inference energy by AI type', hint: 'Per cent', span: 4, draw: P.energyDonut },
-        { id: 'c-tree', title: 'The clusters that carry the footprint', hint: 'Annual kWh, top 22', span: 7, tall: true, draw: P.treemap },
-        { id: 'c-pareto', title: 'Concentration curve', hint: 'Cumulative share of energy', span: 5, tall: true, draw: P.pareto }
+        { id: 'c-mix', title: 'Composition of the 2024 portfolio', hint: 'Number of use cases by archetype', span: 5, draw: P.archetypeBars },
+        { id: 'c-wat2', title: 'Use cases and inference energy', hint: 'Share of total, per cent', span: 3, draw: P.genTradWaterfall },
+        { id: 'c-donut', title: 'Inference energy by AI category', hint: 'Per cent', span: 4, draw: P.energyDonut },
+        { id: 'c-tree', title: 'Clusters with the largest footprint', hint: 'Annual consumption, kWh; 22 largest', span: 7, tall: true, draw: P.treemap },
+        { id: 'c-pareto', title: 'Concentration of energy demand', hint: 'Cumulative share of energy, per cent', span: 5, tall: true, draw: P.pareto }
       ],
       table: {
         cols: [
@@ -873,10 +907,10 @@
       id: 'usecases', name: 'Use cases',
       panels: [
         { id: 'c-scat', title: 'Energy against embodied carbon', hint: D.clusters.length + ' clusters, log axes', span: 7, tall: true, draw: P.scatterClusters },
-        { id: 'c-box', title: 'Spread by use case', hint: 'log10 kWh per year', span: 5, tall: true, draw: P.boxByUse },
-        { id: 'c-heat', title: 'Model size and usage', hint: 'Median annual kWh per generative cluster, darker is less', span: 6, draw: P.heat },
-        { id: 'c-front', title: 'Efficiency frontier', hint: 'One point per cluster, columns are user buckets', span: 6, draw: P.frontier },
-        { id: 'c-top', title: 'The fifteen largest clusters', hint: 'kWh per year, log scale', span: 12, short: true, draw: P.topBars }
+        { id: 'c-box', title: 'Distribution across use cases', hint: 'log10 kWh per year', span: 5, tall: true, draw: P.boxByUse },
+        { id: 'c-heat', title: 'Model size and usage intensity', hint: 'Median annual consumption, kWh; darker cells denote lower values', span: 6, draw: P.heat },
+        { id: 'c-front', title: 'Efficiency frontier', hint: 'One observation per cluster; columns are usage buckets', span: 6, draw: P.frontier },
+        { id: 'c-top', title: 'Fifteen largest clusters', hint: 'Annual consumption, kWh; logarithmic scale', span: 12, short: true, draw: P.topBars }
       ],
       table: {
         cols: [
@@ -900,10 +934,10 @@
     {
       id: 'footprint', name: 'Footprint',
       panels: [
-        { id: 'c-split', title: 'Embodied against operational', hint: 'Share of impact, 12 archetypes', span: 4, draw: P.embSplit },
-        { id: 'c-inf', title: 'Energy per inference', hint: 'kWh per task, log scale', span: 8, draw: P.inferenceBars },
-        { id: 'c-trade', title: 'Water and carbon come from different places', hint: 'Embodied share, per archetype', span: 6, tall: true, draw: P.tradeoff },
-        { id: 'c-ladder', title: 'An A to G score for a task', hint: 'Archetypes placed on the paper\u2019s thresholds', span: 6, tall: true, draw: P.ladder }
+        { id: 'c-split', title: 'Embodied and operational impact', hint: 'Share of total impact across twelve archetypes', span: 4, draw: P.embSplit },
+        { id: 'c-inf', title: 'Energy per inference', hint: 'kWh per inference; logarithmic scale', span: 8, draw: P.inferenceBars },
+        { id: 'c-trade', title: 'Origin of water and carbon impacts', hint: 'Embodied share by archetype, per cent', span: 6, tall: true, draw: P.tradeoff },
+        { id: 'c-ladder', title: 'A to G classification of archetypes', hint: 'Archetypes positioned against the published thresholds', span: 6, tall: true, draw: P.ladder }
       ],
       table: {
         cols: [
@@ -925,10 +959,10 @@
     {
       id: 'sensitivity', name: 'Sensitivity',
       panels: [
-        { id: 'c-torn', title: 'What the result is sensitive to', hint: 'Per cent change in 2030 energy', span: 6, tall: true, draw: P.tornado },
-        { id: 'c-agent', title: 'Agents, and why the curve bends', hint: 'Five published points', span: 6, tall: true, draw: P.agentCurve },
-        { id: 'c-size', title: 'Model size is a straight line', hint: 'Unit elasticity, plus or minus 10 per cent', span: 4, draw: P.sizeSlope },
-        { id: 'c-wall', title: 'The efficiency wall', hint: 'Hardware factor for a GHG cut', span: 8, draw: P.wall }
+        { id: 'c-torn', title: 'Sensitivity of 2030 energy', hint: 'Percentage change in 2030 energy', span: 6, tall: true, draw: P.tornado },
+        { id: 'c-agent', title: 'Agent share and the non-linear response', hint: 'Five published observation points', span: 6, tall: true, draw: P.agentCurve },
+        { id: 'c-size', title: 'Model size and energy: unit elasticity', hint: 'Elasticity with a range of plus or minus 10 per cent', span: 4, draw: P.sizeSlope },
+        { id: 'c-wall', title: 'The efficiency requirement', hint: 'Hardware improvement required for a 90 per cent emissions reduction', span: 8, draw: P.wall }
       ],
       table: {
         cols: [
@@ -945,9 +979,9 @@
     {
       id: 'benchmarks', name: 'Benchmarks',
       panels: [
-        { id: 'c-bench', title: 'One inference, measured and modelled', hint: 'kWh, log scale', span: 6, tall: true, draw: P.benchDots },
-        { id: 'c-demand', title: 'Global demand, by source and scope', hint: 'TWh per year, log scale', span: 6, tall: true, draw: P.demand },
-        { id: 'c-share', title: 'The corporate slice', hint: 'TWh per year, log scale', span: 5, draw: P.corpShare }
+        { id: 'c-bench', title: 'Single inference: measured and modelled', hint: 'kWh; logarithmic scale', span: 6, tall: true, draw: P.benchDots },
+        { id: 'c-demand', title: 'Global demand by source and scope', hint: 'TWh per year; logarithmic scale', span: 6, tall: true, draw: P.demand },
+        { id: 'c-share', title: 'The corporate segment', hint: 'TWh per year, log scale', span: 5, draw: P.corpShare }
       ],
       table: {
         cols: [
@@ -963,8 +997,8 @@
     {
       id: 'method', name: 'Method',
       panels: [
-        { id: 'c-sankey', title: 'What the model counts', hint: 'Shares are indicative, after the paper', span: 5, tall: true, draw: P.sankey },
-        { id: 'c-tiers', title: 'How far to trust each criterion', hint: 'ILCD robustness tiers', span: 7, tall: true, draw: P.tiers }
+        { id: 'c-sankey', title: 'Scope of the model', hint: 'Shares are indicative and follow the published methodology', span: 5, tall: true, draw: P.sankey },
+        { id: 'c-tiers', title: 'Robustness of each criterion', hint: 'ILCD robustness tiers', span: 7, tall: true, draw: P.tiers }
       ],
       table: {
         cols: [
@@ -989,13 +1023,13 @@
   ];
 
   var BLURBS = {
-    explorer: 'Set adoption and efficiency, then read the 2030 footprint on all five criteria. The five presets are the paper\u2019s own scenarios.',
-    portfolio: 'A 100-use-case portfolio, and why the generative minority carries the bill.',
-    usecases: '192 clusters from the authors\u2019 workbook. The spread matters more than the average.',
-    footprint: 'Every criterion split into the part burned in operation and the part built into the hardware.',
-    sensitivity: 'Which lever moves the result, and where the curve stops being a straight line.',
-    benchmarks: 'This paper\u2019s per-inference figures against other measured studies and global demand estimates.',
-    method: 'Boundaries, exclusions, and how far to trust each criterion.'
+    explorer: 'Adoption and efficiency are set in the calculator, which reports the 2030 footprint on five criteria. The five presets reproduce the scenarios published in the source study.',
+    portfolio: 'A portfolio of 100 use cases, in which generative applications represent a minority of cases and most of the inference energy demand.',
+    usecases: 'Across the source workbook there are 192 clusters, and dispersion across them is more informative than the mean.',
+    footprint: 'Separating each criterion into an operational component and a component embodied in hardware.',
+    sensitivity: 'Sensitivity testing ranks the levers by influence and identifies where the response ceases to be linear.',
+    benchmarks: 'Per-inference estimates from this study compared with other measured studies and with global demand estimates.',
+    method: 'Method notes set out system boundaries and exclusions, together with the robustness of each criterion.'
   };
 
   /* ---------- render ---------- */
@@ -1013,16 +1047,16 @@
     var rMax = Math.round(Math.max.apply(null, D.inference.map(function (r) { return r.emb.res; })));
     var one = function (x) { return (Math.round(x * 10) / 10).toFixed(1); };
     var items = [
-      { go: 'explorer', t: '2030 energy index', v: one(d.high_2030_energy / 100), u: 'x', d: 'Against the 2024 portfolio by 2030. The intermediate path lands at ' + one(d.inter_2030_energy / 100) + ' times.' },
-      { go: 'portfolio', t: 'Generative use cases', v: Math.round(p.genai_share * p.use_cases), u: 'of 100', d: 'Almost all of the electricity spent answering queries goes to them.' },
-      { go: 'usecases', t: 'Largest cluster', v: Math.round(d.kwh_per_year_max / 1e6), u: 'GWh', d: 'Against a median cluster at ' + Math.round(d.kwh_per_year_median) + ' kWh a year.' },
-      { go: 'footprint', t: 'Embodied share', v: String(rMin), u: 'to ' + rMax + '%', d: 'of mineral depletion sits in the hardware, against ' + wMin + ' to ' + wMax + ' per cent of water.' },
-      { go: 'sensitivity', t: 'Efficiency gap', v: d.efficiency_wall, u: 'x', d: 'Against today’s fleet, to hold a 90 per cent carbon cut by 2030.' }
+      { go: 'explorer', t: 'Energy index, 2030, high adoption', v: one(d.high_2030_energy / 100), u: '×', d: 'Measured against the 2024 portfolio, where the intermediate trajectory reaches ' + one(d.inter_2030_energy / 100) + ' times.' },
+      { go: 'portfolio', t: 'Generative share of use cases', v: Math.round(p.genai_share * p.use_cases), u: 'of 100', d: 'Generative applications account for almost all of the electricity consumed in inference.' },
+      { go: 'usecases', t: 'Largest cluster, annual consumption', v: Math.round(d.kwh_per_year_max / 1e6), u: 'GWh', d: 'Median annual consumption across clusters is ' + Math.round(d.kwh_per_year_median) + ' kWh.' },
+      { go: 'footprint', t: 'Embodied share of mineral depletion', v: String(rMin), u: 'to ' + rMax + '%', d: 'Across the twelve archetypes, with operational use accounting for the remainder.' },
+      { go: 'sensitivity', t: 'Efficiency gain required', v: d.efficiency_wall, u: 'x', d: 'Hardware improvement needed for a 90 per cent reduction in emissions by 2030, relative to the current fleet.' }
     ];
     var GO = { explorer: 'Explorer', portfolio: 'Portfolio', usecases: 'Use cases', footprint: 'Footprint', sensitivity: 'Sensitivity' };
     el.innerHTML = items.map(function (i) {
       return '<button class="kpi" type="button" data-go="' + i.go + '"><div class="t">' + i.t + '</div>' +
-        '<div class="v">' + i.v + '<em>' + i.u + '</em></div><div class="d">' + i.d + '</div>' +
+        '<div class="v">' + i.v + (i.u ? ' <em>' + i.u + '</em>' : '') + '</div><div class="d">' + i.d + '</div>' +
         '<div class="go">' + GO[i.go] + ' \u2192</div></button>';
     }).join('');
   }
@@ -1171,12 +1205,16 @@
   }
 
   function build() {
-    document.getElementById('views').innerHTML = VIEWS.map(function (v) {
-      var cards = v.panels.map(function (p) {
+    document.getElementById('views').innerHTML = VIEWS.map(function (v, figIndex) {
+      var cards = v.panels.map(function (p, pi) {
         var cls = 'card s' + (p.span || 6);
         var h = p.tall ? 'plot tall' : p.short ? 'plot short' : (p.xtall ? 'plot xtall' : 'plot');
-        return '<article class="' + cls + '"><header><h2>' + p.title + '</h2><span class="hint">' + (p.hint || '') + '</span></header>' +
-          '<div id="' + p.id + '" class="' + h + '" role="img" aria-label="' + p.title + '"></div></article>';
+        return '<article class="' + cls + '"><header class="fighead">' +
+          '<p class="eyebrow">Figure ' + (figIndex + 1) + '.' + (pi + 1) + '</p>' +
+          '<h2>' + p.title + '</h2>' +
+          (p.hint ? '<p class="sub2">' + p.hint + '</p>' : '') + '</header>' +
+          '<div id="' + p.id + '" class="' + h + '" role="img" aria-label="' + p.title + '"></div>' +
+          '<p class="figsrc">' + (p.src || 'Source: authors\u2019 workbook, values at 2024 = 100') + '</p></article>';
       }).join('');
       var ctl = v.controls ? '<section class="card s12" id="ctl-' + v.id + '"><header><h2>Inputs</h2><span class="hint">Seven inputs, one calculator</span></header>' + controls() + '</section>' : '';
       var btxt = v.blurb || BLURBS[v.id] || '';

@@ -48,9 +48,14 @@ body{
 .wrap{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:16px 20px 60px}
 
 /* masthead */
-.mast{display:flex;align-items:flex-start;gap:18px;padding:4px 0 18px}
+.mast .eyebrow{margin:0 0 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fighead .eyebrow{white-space:nowrap}
+.mast{display:grid;grid-template-columns:1fr auto;gap:14px 18px;padding:4px 0 16px;align-items:start}
+.brand{grid-column:1;grid-row:1}
+.mast .btn{grid-column:2;grid-row:1}
+.hgroup{grid-column:1/-1;grid-row:2}
 .brand{display:flex;align-items:center;gap:9px;flex:0 0 auto;padding-top:4px}
-.mark{width:12px;height:12px;border-radius:3px;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.mark{width:11px;height:11px;border-radius:2px;background:var(--accent);flex:0 0 auto}
 .word{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);font-weight:600}
 .hgroup{flex:1 1 auto;min-width:0}
 h1{margin:0;font-family:var(--display);font-size:clamp(21px,2.2vw,27px);line-height:1.14;font-weight:600;letter-spacing:-.02em}
@@ -105,7 +110,13 @@ h1{margin:0;font-family:var(--display);font-size:clamp(21px,2.2vw,27px);line-hei
 .card.s4{grid-column:span 4} .card.s5{grid-column:span 5} .card.s6{grid-column:span 6}
 .card.s7{grid-column:span 7} .card.s8{grid-column:span 8} .card.s12{grid-column:span 12}
 .card>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
-.card h2{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.card>header.fighead{display:block}
+.card h2{margin:0;font-size:15.5px;font-weight:600;letter-spacing:-.012em;line-height:1.3}
+.fighead{margin:0 0 10px}
+.eyebrow{margin:0 0 5px;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.sub2{margin:4px 0 0;font-size:12.5px;color:var(--ink2);line-height:1.45}
+.figsrc{margin:10px 0 0;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--line) 50%,transparent);
+  font-size:9.8px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);line-height:1.5}
 .card .hint{font-size:11px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .plot{width:100%;height:250px}
 .plot.tall{height:320px}
@@ -213,8 +224,9 @@ footer p{margin:0 0 6px}
   <header class="mast">
     <div class="brand"><span class="mark"></span><span class="word">DashAI</span></div>
     <div class="hgroup">
-      <h1>The environmental footprint of corporate AI, use case by use case</h1>
-      <p class="sub">A few generative use cases, and the hardware behind them, carry most of the footprint.</p>
+      <p class="eyebrow" id="org">International Renewable Energy Agency &middot; Innovation and Technology Centre</p>
+      <h1>Environmental footprint of corporate artificial intelligence</h1>
+      <p class="sub">Energy demand, greenhouse gas emissions, water consumption, primary energy demand and mineral resource depletion for 100 enterprise use cases. Values are indexed to 2024 and projected to 2030 under five published scenarios; assumptions are adjustable in the calculator.</p>
     </div>
     <button class="btn" id="theme" type="button" aria-label="Switch to light theme"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><span id="theme-tx">Light</span></button>
   </header>
@@ -229,7 +241,7 @@ footer p{margin:0 0 6px}
   <main id="views"></main>
 
   <footer>
-    <p id="source">Source: Desroches, Chauvin, Ladan, Vateau, Gosset and Cordier, <em>Scientific Reports</em>, 2026, doi 10.1038/s41598-026-77711-2. Data: Supplementary Material 1.</p>
+    <p id="source">Source: Desroches, Chauvin, Ladan, Vateau, Gosset and Cordier, <em>Scientific Reports</em>, 2026, doi 10.1038/s41598-026-77711-2. Data: Supplementary Material 1. Prepared by the Innovation and Technology Centre, IRENA. The designations employed and the presentation of material do not imply the expression of any opinion concerning the legal status of any country, territory or area.</p>
     <p id="prov"></p>
     <p class="disclaimer">The designations employed and the presentation of materials herein do not imply the expression of any opinion on the part of any institution concerning the legal status of any region, country, territory, city or area or of its authorities, or concerning the delimitation of frontiers or boundaries.</p>
   </footer>
