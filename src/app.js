@@ -59,6 +59,9 @@
         return (Array.isArray(ax) ? ax : [ax]).map(function (x) {
           var y = Object.assign({}, x);
           y.axisLine = { show: false };
+          if (y.name && !y.nameLocation) { y.nameLocation = 'middle'; y.nameGap = Math.max(y.nameGap || 0, 30); }
+          if (y.type === 'log') y.axisLabel = Object.assign({}, y.axisLabel, { fontSize: 9,
+            formatter: logTick });
           y.axisTick = { show: false };
           var explicit = y.splitLine && y.splitLine.show === true;
           y.splitLine = (keepSplit || explicit)
@@ -80,8 +83,8 @@
         if (!Array.isArray(opt.grid)) o.grid = o.grid[0];
       }
       if (o.legend) {
-        var l = Object.assign({ type: 'scroll', icon: 'rect', itemGap: 14, itemWidth: 9, itemHeight: 9,
-          pageIconSize: 10, textStyle: { fontSize: 11, color: cv('--ink2') } },
+        var l = Object.assign({ type: 'plain', icon: 'rect', itemGap: 10, itemWidth: 8, itemHeight: 8,
+          textStyle: { fontSize: 10, color: cv('--ink2') } },
           Array.isArray(o.legend) ? o.legend[0] : o.legend);
         delete l.top; delete l.bottom;
         if (innerWidth < 760) { l.bottom = 0; l.left = 0; l.right = 0; }
@@ -110,7 +113,9 @@
       extraCssText: 'border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.35);'
     }, extra || {});
   }
-  function grid(o) { return Object.assign({ left: 44, right: 14, top: 26, bottom: 28, containLabel: true }, o || {}); }
+  function logTick(v) { return v >= 1 && v < 1e5 ? v.toLocaleString('en-GB') : (v > 0 ? '1e' + Math.round(Math.log10(v)) : '0'); }
+
+  function grid(o) { return Object.assign({ left: 44, right: 26, top: 26, bottom: 28, containLabel: true }, o || {}); }
 
   /* ---------- data helpers ---------- */
   var CRIT = ['energy', 'ghg', 'water', 'pe', 'res'];
@@ -119,6 +124,16 @@
   function archLabel(a) {
     return a.ai === 'genai' ? (a.usecase + ' · ' + a.size) : a.usecase;
   }
+  function cap(t) { return t ? t.charAt(0).toUpperCase() + t.slice(1) : ''; }
+  // The workbook ships a concatenated name field ("Gen AILowLowLowChat"). Rebuild it once.
+  (function normaliseClusters() {
+    if (!D.clusters) return;
+    D.clusters.forEach(function (r) {
+      r.name = (r.ai === 'genai' ? r.usecase + ' \u00b7 ' + cap(r.size) : r.usecase) +
+        ' \u00b7 ' + cap(r.users) + ' users';
+    });
+  })();
+
   function sortedClusters() {
     return D.clusters.slice().sort(function (a, b) { return b.kwh_year - a.kwh_year; });
   }
@@ -166,7 +181,7 @@
       color: colors, grid: grid({ right: 52, top: 14, bottom: 54 }),
       tooltip: tip(c),
       legend: { type: 'plain', bottom: 0, left: 'center', itemGap: 11, itemWidth: 12, itemHeight: 3, textStyle: { color: c.ink2, fontSize: 10 } },
-      xAxis: Object.assign({ type: 'category', data: [2024, 2025, 2026, 2027, 2028, 2029, 2030], boundaryGap: false }, axisBase(c)),
+      xAxis: Object.assign({ type: 'category', axisLabel: { interval: 19, color: cv('--ink2'), fontSize: 9 }, data: [2024, 2025, 2026, 2027, 2028, 2029, 2030], boundaryGap: false }, axisBase(c)),
       yAxis: Object.assign({ type: 'log', name: 'Index 2024 = 100', nameGap: 12, logBase: 10 }, axisBase(c)),
       series: series
     }, true);
@@ -399,9 +414,12 @@
         type: 'treemap', roam: false, nodeClick: false, breadcrumb: { show: false },
         width: '100%', height: '100%', top: 4, left: 0, right: 0, bottom: 0,
         itemStyle: { borderColor: c.surface, borderWidth: 2, gapWidth: 2 },
-        label: { show: true, fontSize: 10, color: '#fff', formatter: function (p) { return p.name.split(' · ')[0]; } },
+        label: { show: true, fontSize: 10, color: '#fff', overflow: 'truncate',
+          formatter: function (p) { return p.name.split(' · ')[0]; } },
         levels: [{ color: [c.accent, c.accent2, '#c9552f', '#a8442a', '#8a3120', '#6f3a2c'], colorMappingBy: 'value', itemStyle: { borderRadius: 2 } }],
-        data: cl.map(function (r) { return { name: archLabel(r) + ' · ' + r.users + ' users', value: r.kwh_year }; })
+        data: (function () { var tot = cl.reduce(function (a, r) { return a + r.kwh_year; }, 0);
+          return cl.map(function (r) { return { name: archLabel(r) + ' · ' + cap(r.users) + ' users', value: r.kwh_year,
+            label: { show: r.kwh_year / tot > 0.035 } }; }); })()
       }]
     }, true);
   };
@@ -446,12 +464,12 @@
       });
     }
     chart(id).setOption({
-      grid: grid({ bottom: 36, right: 26 }), tooltip: tip(c, {
+      grid: grid({ bottom: 46, right: 26, left: 62 }), tooltip: tip(c, {
         formatter: function (p) { return p.data[3] + '<br>' + fsci(p.data[0]) + ' kWh/yr<br>' + fsci(p.data[1]) + ' kg CO2e embodied<br>' + fnum(p.data[2]) + ' requests/day'; }
       }),
       legend: { top: 0, textStyle: { color: c.ink2, fontSize: 10.5 }, itemWidth: 10, itemHeight: 10 },
-      xAxis: Object.assign({ type: 'log', name: 'kWh per year' }, axisBase(c)),
-      yAxis: Object.assign({ type: 'log', name: 'Embodied GHG, kg CO2e' }, axisBase(c)),
+      xAxis: Object.assign({ type: 'log', name: 'Energy, kWh per year', nameLocation: 'middle', nameGap: 28 }, axisBase(c)),
+      yAxis: Object.assign({ type: 'log', name: 'Embodied GHG, kg CO2e', nameLocation: 'middle', nameGap: 54 }, axisBase(c)),
       series: [
         { name: 'Generative AI', type: 'scatter', symbolSize: 5, itemStyle: { color: c.accent, opacity: .75 }, data: bucket('genai') },
         { name: 'Traditional AI', type: 'scatter', symbolSize: 5, itemStyle: { color: c.slate, opacity: .8 }, data: bucket('trad') }
@@ -488,9 +506,9 @@
     });
     chart(id).setOption({
       grid: grid({ left: 74, bottom: 46, top: 16 }), tooltip: tip(c, { formatter: function (p) { return sizes[p.data[0]] + ' model, ' + usages[p.data[1]] + ' usage<br>' + (p.data[2] === null ? 'no data' : fsci(Math.pow(10, p.data[2])) + ' kWh/yr median'); } }),
-      xAxis: Object.assign({ type: 'category', data: sizes, splitArea: { show: false } }, axisBase(c)),
-      yAxis: Object.assign({ type: 'category', data: usages }, axisBase(c)),
-      visualMap: { min: 0, max: 5, calculable: false, orient: 'horizontal', left: 'center', bottom: 0, itemHeight: 70, itemWidth: 10, textStyle: { color: c.ink2, fontSize: 10 }, inRange: { color: ['#2a2019', '#7a3a22', c.accent, '#f2a37d'] }, show: false },
+      xAxis: Object.assign({ type: 'category', data: sizes, splitArea: { show: false }, name: 'Model size', nameLocation: 'middle', nameGap: 26 }, axisBase(c)),
+      yAxis: Object.assign({ type: 'category', data: usages, name: 'Usage intensity', nameLocation: 'middle', nameGap: 66 }, axisBase(c)),
+      visualMap: { min: 0, max: 5, calculable: false, orient: 'horizontal', left: 0, bottom: 0, itemHeight: 7, itemWidth: 110, text: ['higher', 'lower'], textGap: 8, textStyle: { color: c.ink2, fontSize: 9.5 }, inRange: { color: ['#2a2019', '#7a3a22', c.accent, '#f2a37d'] }, show: true },
       series: [{ type: 'heatmap', data: cells, label: { show: true, color: '#fff', fontSize: 9.5, formatter: function (p) { return p.data[2] === null ? '·' : Math.round(Math.pow(10, p.data[2])).toLocaleString('en-GB'); } }, itemStyle: { borderColor: c.surface, borderWidth: 2 } }]
     }, true);
   };
@@ -559,7 +577,7 @@
     chart(id).setOption({
       grid: grid({ left: 140, bottom: 26 }), tooltip: tip(c, { formatter: function (p) { return rows[p.dataIndex].usecase + ' ' + rows[p.dataIndex].size + '<br>' + fsci(rows[p.dataIndex].kwh) + ' kWh per inference<br>' + rows[p.dataIndex].driver; } }),
       xAxis: Object.assign({}, axisBase(c), { type: 'log', name: 'kWh per inference', nameLocation: 'middle', nameGap: 26,
-        axisLabel: { color: c.ink2, fontSize: 9.5, formatter: function (v) { return v > 0 ? '1e' + Math.round(Math.log10(v)) : '0'; } } }),
+        axisLabel: { color: c.ink2, fontSize: 9.5, formatter: logTick } }),
       yAxis: Object.assign({ type: 'category', data: rows.map(function (r) { return r.usecase + ' · ' + (r.size === 'na' ? 'classic' : r.size); }), axisLabel: { color: c.ink2, fontSize: 9.5 } }, axisBase(c)),
       legend: { data: ['Generative AI', 'Traditional AI'] },
       series: [
@@ -882,8 +900,8 @@
     {
       id: 'portfolio', name: 'Portfolio',
       panels: [
-        { id: 'c-mix', title: 'Composition of the 2024 portfolio', hint: 'Number of use cases by archetype', span: 5, draw: P.archetypeBars },
-        { id: 'c-wat2', title: 'Use cases and inference energy', hint: 'Share of total, per cent', span: 3, draw: P.genTradWaterfall },
+        { id: 'c-mix', title: 'Composition of the 2024 portfolio', hint: 'Number of use cases by archetype', span: 4, draw: P.archetypeBars },
+        { id: 'c-wat2', title: 'Use cases and inference energy', hint: 'Share of total, per cent', span: 4, draw: P.genTradWaterfall },
         { id: 'c-donut', title: 'Inference energy by AI category', hint: 'Per cent', span: 4, draw: P.energyDonut },
         { id: 'c-tree', title: 'Clusters with the largest footprint', hint: 'Annual consumption, kWh; 22 largest', span: 7, tall: true, draw: P.treemap },
         { id: 'c-pareto', title: 'Concentration of energy demand', hint: 'Cumulative share of energy, per cent', span: 5, tall: true, draw: P.pareto }
@@ -910,7 +928,7 @@
         { id: 'c-box', title: 'Distribution across use cases', hint: 'log10 kWh per year', span: 5, tall: true, draw: P.boxByUse },
         { id: 'c-heat', title: 'Model size and usage intensity', hint: 'Median annual consumption, kWh; darker cells denote lower values', span: 6, draw: P.heat },
         { id: 'c-front', title: 'Efficiency frontier', hint: 'One observation per cluster; columns are usage buckets', span: 6, draw: P.frontier },
-        { id: 'c-top', title: 'Fifteen largest clusters', hint: 'Annual consumption, kWh; logarithmic scale', span: 12, short: true, draw: P.topBars }
+        { id: 'c-top', title: 'Fifteen largest clusters', hint: 'Annual consumption, kWh; logarithmic scale', span: 12, xtall: true, draw: P.topBars }
       ],
       table: {
         cols: [
