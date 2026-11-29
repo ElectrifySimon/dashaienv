@@ -753,7 +753,12 @@
     chart(id).setOption({
       grid: grid({ left: 190, bottom: 26 }), tooltip: tip(c, { formatter: function (p) { var r = rows[p.dataIndex]; return r.label + '<br>' + fsci(r.kwh) + ' kWh<br>' + r.scope + '<br>' + r.source; } }),
       xAxis: Object.assign({ type: 'log', name: 'kWh per inference' }, axisBase(c)),
-      yAxis: Object.assign({ type: 'category', data: rows.map(function (r) { return r.label; }), axisLabel: { color: c.ink2, fontSize: 9.5 } }, axisBase(c)),
+      yAxis: Object.assign({ type: 'category', data: rows.map(function (r) {
+          if (innerWidth >= 760) return r.label;
+          var p = r.label.split(', ');
+          var sub = (p[1] || '').replace(' GenAI chat', '').replace(' chat', '');
+          return p[0] + '\n' + sub;
+        }), axisLabel: { color: c.ink2, fontSize: 9, lineHeight: 11 } }, axisBase(c)),
       series: [{
         type: 'scatter', symbolSize: 12,
         itemStyle: { color: function (p) { return rows[p.dataIndex].source.indexOf('This study') === 0 ? c.accent : c.slate; } },
@@ -797,7 +802,10 @@
     var c = C();
     chart(id).setOption({
       grid: grid({ bottom: 26 }), tooltip: tip(c),
-      xAxis: Object.assign({ type: 'category', data: ['Global 2000 corporate AI', 'AI data centres 2026', 'All data centres 2026'] }, axisBase(c)),
+      xAxis: Object.assign({ type: 'category',
+        data: innerWidth < 760 ? ['Global 2000\ncorporate AI', 'AI data\ncentres 2026', 'All data\ncentres 2026']
+                               : ['Global 2000 corporate AI', 'AI data centres 2026', 'All data centres 2026'],
+        axisLabel: { color: c.ink2, fontSize: 9.5, lineHeight: 11, interval: 0 } }, axisBase(c)),
       yAxis: Object.assign({ type: 'log', name: 'TWh per year' }, axisBase(c)),
       series: [{
         type: 'bar', barMaxWidth: 54, itemStyle: { color: function (p) { return p.dataIndex === 0 ? c.accent : c.line; }, borderRadius: [3, 3, 0, 0] },
