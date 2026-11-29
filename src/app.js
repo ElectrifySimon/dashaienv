@@ -188,7 +188,7 @@
       color: colors, grid: grid({ right: 52, top: 14, bottom: 54 }),
       tooltip: tip(c),
       legend: { type: 'plain', bottom: 0, left: 'center', itemGap: 11, itemWidth: 12, itemHeight: 3, textStyle: { color: c.ink2, fontSize: 10 } },
-      xAxis: Object.assign({ type: 'category', axisLabel: { interval: 19, color: cv('--ink2'), fontSize: 9 }, data: [2024, 2025, 2026, 2027, 2028, 2029, 2030], boundaryGap: false }, axisBase(c)),
+      xAxis: Object.assign({ type: 'category', data: [2024, 2025, 2026, 2027, 2028, 2029, 2030], boundaryGap: false }, axisBase(c)),
       yAxis: Object.assign({ type: 'log', name: 'Index 2024 = 100', nameGap: 12, logBase: 10 }, axisBase(c)),
       series: series
     }, true);
@@ -439,7 +439,7 @@
     cl.forEach(function (r, i) { cum += r.kwh_year; if (i % 2 === 0 || i === cl.length - 1) { xs.push(i + 1); ys.push(+(cum / total * 100).toFixed(2)); } });
     chart(id).setOption({
       grid: grid({ bottom: 28 }), tooltip: tip(c),
-      xAxis: Object.assign({ type: 'category', name: 'Clusters, ranked', data: xs }, axisBase(c)),
+      xAxis: Object.assign({}, axisBase(c), { type: 'category', name: 'Clusters, ranked', data: xs, axisLabel: { color: c.ink2, fontSize: 9, interval: 24 } }),
       yAxis: Object.assign({ type: 'value', name: 'Cumulative share (%)', max: 100 }, axisBase(c)),
       series: [{
         type: 'line', smooth: true, symbol: 'none', lineStyle: { width: 2.4, color: c.accent },
@@ -687,11 +687,19 @@
     chart(id).setOption({
       grid: grid({ left: 140, bottom: 26 }), tooltip: tip(c, { formatter: function (p) { return p.seriesName + ': ' + p.value.toFixed(1) + '% energy'; } }),
       legend: { top: 0, textStyle: { color: c.ink2, fontSize: 10.5 } },
-      xAxis: Object.assign({ type: 'value', name: 'Change in 2030 energy (%)' }, axisBase(c)),
+      xAxis: (function () {
+        var lo = Math.min.apply(null, rows.map(function (r) { return r.lo; }));
+        var hi = Math.max.apply(null, rows.map(function (r) { return r.hi; }));
+        var pad = Math.max(Math.abs(lo), Math.abs(hi)) * 0.08;
+        return Object.assign({ type: 'value', name: 'Change in 2030 energy (%)' }, axisBase(c), {
+          min: Math.floor((lo - pad) / 30) * 30, max: Math.ceil((hi + pad) / 30) * 30
+        });
+      })(),
       yAxis: Object.assign({ type: 'category', data: rows.map(function (r) { return r.label; }), axisLabel: { color: c.ink2, fontSize: 10.5 } }, axisBase(c)),
       series: [
         { name: 'Lower', type: 'bar', stack: 't', barMaxWidth: 14, itemStyle: { color: c.good }, data: rows.map(function (r) { return { value: r.lo, itemStyle: { color: c.good, borderRadius: [2, 0, 0, 2] } }; }) },
-        { name: 'Higher', type: 'bar', stack: 't', barMaxWidth: 14, data: rows.map(function (r) { return { value: r.hi, itemStyle: { color: c.accent, borderRadius: [0, 2, 2, 0] } }; }) }
+        { name: 'Higher', type: 'bar', stack: 't', barMaxWidth: 14, itemStyle: { color: c.accent },
+          data: rows.map(function (r) { return { value: r.hi, itemStyle: { color: c.accent, borderRadius: [0, 2, 2, 0] } }; }) }
       ]
     }, true);
   };
@@ -703,7 +711,7 @@
     for (var g = 20; g <= 70; g += 1) { xs.push(g); ys.push(+M.compute(Object.assign({}, M.defaults, { agent: g })).energy.toFixed(1)); }
     chart(id).setOption({
       grid: grid({ bottom: 30 }), tooltip: tip(c),
-      xAxis: Object.assign({ type: 'category', name: 'Agentic CAGR (%)', data: xs, axisLabel: { color: c.ink2, fontSize: 10, interval: 9 } }, axisBase(c)),
+      xAxis: Object.assign({}, axisBase(c), { type: 'category', name: 'Agentic CAGR (%)', data: xs, axisLabel: { color: c.ink2, fontSize: 9.5, interval: 9 } }),
       yAxis: Object.assign({ type: 'value', name: 'Energy index' }, axisBase(c)),
       series: [
         { name: 'Calculator', type: 'line', smooth: true, symbol: 'none', lineStyle: { width: 2.2, color: c.accent }, areaStyle: { color: c.accent, opacity: .07 }, data: ys },
@@ -822,6 +830,8 @@
       series: [{
         type: 'sankey', left: 8, right: 90, top: 8, bottom: 8, nodeGap: 8, nodeWidth: 10,
         label: { color: c.ink2, fontSize: 10.5 },
+        edgeLabel: { show: true, fontSize: 9, color: c.ink2,
+          formatter: function (p) { var v = p.value; return v >= 1 ? String(v) : Math.round(v * 100) + '%'; } },
         lineStyle: { color: 'gradient', opacity: .28, curveness: .5 },
         itemStyle: { borderWidth: 0 },
         data: [
@@ -1131,7 +1141,8 @@
     var html = '<div class="selwrap"><label for="scenario">Scenario</label><select class="scenario" id="scenario">' +
       '<option value="">Custom inputs</option>' +
       M.presets.map(function (p) { return '<option value="' + p.key + '">' + p.name + '</option>'; }).join('') +
-      '</select><span class="badge interp" id="srcbadge">interpolated</span></div><div class="controls">' +
+      '</select><span class="badge interp" id="srcbadge">interpolated</span>' +
+      '<span class="liveindex" id="liveindex"></span></div><div class="controls">' +
       ctl.map(function (c) {
         return '<div class="ctl"><label for="in-' + c.k + '">' + c.label + '</label><output id="o-' + c.k + '"></output>' +
           '<input type="range" id="in-' + c.k + '" min="' + c.min + '" max="' + c.max + '" step="' + c.step + '" value="' + STATE.input[c.k] + '" data-k="' + c.k + '" data-unit="' + c.unit + '"></div>';
@@ -1145,6 +1156,7 @@
         STATE.input[el.dataset.k] = parseFloat(el.value);
         STATE.preset = null;
         syncOutputs(root);
+        liveIndex(root);
         refreshLive();
       });
     });
@@ -1155,9 +1167,18 @@
       STATE.input = Object.assign({}, M.defaults, { gen: p.gen, agent: p.agent, size: p.size, tokens: p.tokens, hw: p.hw, pue: p.pue, grid: p.grid });
       STATE.preset = p.key;
       loadInputsToSliders(root);
+      liveIndex(root);
       refreshLive();
     });
     syncOutputs(root);
+    liveIndex(root);
+  }
+
+  function liveIndex(root) {
+    var el = root.querySelector('#liveindex');
+    if (!el) return;
+    var v = M.compute(STATE.input).energy / 100;
+    el.textContent = 'Energy index under these settings: ' + (Math.round(v * 10) / 10).toFixed(1) + '\u00d7';
   }
 
   function loadInputsToSliders(root) {
@@ -1330,22 +1351,27 @@
   }
 
   /* ---------- export ---------- */
-  function exportCsv() {
+  function exportData() {
     var view = VIEWS.filter(function (v) { return v.id === STATE.tab; })[0];
-    var cols = view.table.cols, rows = view.table.rows();
-    var lines = [cols.map(function (c) { return '"' + c.label + '"'; }).join(',')];
-    rows.forEach(function (r) {
-      lines.push(cols.map(function (c) {
-        var v = r[c.k];
-        if (v === undefined || v === null) return '';
-        if (typeof v === 'number') return (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(3) : +v.toFixed(4);
-        return '"' + String(v).replace(/"/g, '""') + '"';
-      }).join(','));
-    });
-    var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var out = M.compute(STATE.input);
+    var payload = {
+      meta: D.meta,
+      settings: { inputs: STATE.input, preset: STATE.preset || 'custom' },
+      summary: out,
+      archetypes: D.inference,
+      clusters: D.clusters,
+      benchmarks: D.benchmarks,
+      model: { criteria: D.model.criteria || [], defaults: M.defaults },
+      screen: {
+        tab: view.id,
+        columns: view.table ? view.table.cols.map(function (c) { return c.label; }) : [],
+        rows: view.table ? view.table.rows() : []
+      }
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 1)], { type: 'application/json' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'dashai-' + view.id + '.csv';
+    a.download = 'dashai-data.json';
     document.body.appendChild(a); a.click(); a.remove();
   }
 
@@ -1359,6 +1385,6 @@
     if (b) { show(b.dataset.go); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   });
   kpis(); tabs(); bg(); build(); helperStagger(); theme();
-  document.getElementById('dl').addEventListener('click', exportCsv);
+  document.getElementById('dl').addEventListener('click', exportData);
   addEventListener('resize', function () { Object.keys(CHARTS).forEach(function (k) { CHARTS[k].resize(); }); });
 })();
