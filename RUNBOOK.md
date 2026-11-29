@@ -24,7 +24,7 @@ Three of the eight views respond to input. The 2030 explorer takes seven sliders
 | Benchmarks | cross-study dots, global demand, corporate slice | no |
 | Method | boundary diagram, robustness tiers | no |
 
-Every view ends with a data table. Sorting works on any heading. Download data exports the table of the view you are on as a CSV with a byte-order mark for Excel.
+Every view ends with a data table. Sorting works on any heading. Download data exports `dashai-data.json`, about 76 KB: the model metadata, the current slider settings, the summary and archetype tables, the benchmarks, the calculator defaults, and the columns and rows of the table you are looking at. It replaced a CSV that only carried the visible table.
 
 ## 📣 The narrative layer
 
@@ -93,20 +93,54 @@ git add -A && git commit -m "..." && git push origin main
 
 Publish, then stage. Running `git add` before `publish.sh` commits the previous gated file.
 
+`publish.sh` formats the stylesheet with `%` formatting, so every literal per cent sign in a CSS value must be written `%%` or the build dies.
+
+## 📱 Phone behaviour
+
+Phone layout belongs to the chart wrapper, not to individual panels. It lives in `chart()`, `chrome()`, `grid()` and `wrapCat()` in `src/app.js`, roughly lines 52 to 130. A new panel inherits it and must not fight it.
+
+- No fixed left gutter on a phone: `grid()` clamps `left` to 10 and `containLabel` sizes the gutter from the labels. A hardcoded `left: 190` on a 332 px card leaves a sliver of plot.
+- Category labels wrap to two lines through `wrapCat()` instead of ending in an ellipsis.
+- Crowded x labels rotate about 32 degrees. More than eight categories get a coarser interval, never `interval: 0`.
+- Value-axis maxima round up to a 1, 2, 2.5 or 5 step and carry four or five ticks, so an odd maximum such as 2,600 stops printing ragged numbers.
+- Panels with three categories or fewer shrink their plot height, which is what removed the empty half-card under the concentration bars.
+- Value-axis names longer than 14 characters drop below 760 px; the card subtitle carries the unit.
+- Resize and rotation debounce 180 ms and redraw the active view. The options depend on `innerWidth`, so resizing the canvas alone leaves stale phone rules.
+- Series above about 50 categories stride-sample on phone; the 192-cluster cumulative curve shows every eighth point and five ticks.
+
+The written canon is `dashboard-designer`, section "Phone layout rules". `~/.hermes/skills/productivity/dashboard-designer/scripts/panel_audit.py` is the same sweep as `qa_full.py` with a CLI, and works on any dashboard.
+
+## 📌 State at last session
+
+- Branch `main`, commit `6fea9a1` and later, working tree clean after publish.
+- Live `https://electrifysimon.github.io/dashaienv/`, passphrase `compute`, cache-buster `?v=141`.
+- Gates: local 64/64, live 64/64, seven widths, prose.
+- Panels read at 390 in the last pass: 1.2, 1.3, 1.4, 7.1, 7.2, plus `c-top`, `c-box`, `c-ewat` and `c-pareto`; 1.4 again at 320, and one rotation test from 390 to 320. Figures 5.3, 6.1 and 8.1 were read when they were rebuilt. The other twenty have passed the harness only, so the next session should screenshot them before claiming phone QA.
+
 ## ✅ Verification
 
-Local sweep:
+Two harnesses, both Playwright against real Chrome.
+
+| Script | What it asserts |
+|---|---|
+| `scripts/qa_full.py` | every panel at 1440 and 390: canvas present, axis labels readable and unclipped, tick density, label fit, no overscaled value axis, no coincident scatter points, legend and series colours agree, edge values shown, console and network errors attributed by resource type |
+| `scripts/responsive.py` | page shell at seven widths: no horizontal overflow, nav wraps, KPI grid reflows, no element wider than the viewport |
+
+Neither one judges whether a chart looks right. That still needs a screenshot read.
 
 ```bash
-python3 -m http.server 8099 --bind 127.0.0.1
-python3 scripts/qa.py http://127.0.0.1:8099/build/index.html /tmp/dashai
+python3 -m http.server 8099 --bind 127.0.0.1     # separate terminal
+python3 scripts/responsive.py http://127.0.0.1:8099/build/index.html
+python3 scripts/qa_full.py http://127.0.0.1:8099/build/index.html
+python3 scripts/qa_full.py "https://electrifysimon.github.io/dashaienv/?v=141" --pass compute
+python3 ~/.hermes/skills/creative/humanizer/scripts/prose_tells.py build/index.html
 ```
 
-Pass condition: eight views, five KPIs, no plot without a canvas, a table on every view, no horizontal overflow at 1440 or 390, no console errors, the slider changes the output, the badge reads `interpolated` off a preset and `matches paper` on one.
+Pass condition, all four: `PASS all widths`, `panels checked: 64` then `PASS all panels` (32 panels across eight views, at two widths), the same count against the live URL once the gate is open, and `PASS` from the prose checker.
 
-Live sweep: open the URL with a cache-busting query, fill `input[type=password]` with `compute`, submit, wait four seconds, then count canvases per view. `curl` returns the gate shell and proves only that Pages built something.
+Live runs need `--pass`; the harness fills the Staticrypt form itself. `curl` only proves Pages served a gate shell.
 
-Last verified 29 November 2026: live gate opens, eight tabs, canvases per view 6, 5, 5, 7, 4, 4, 3, 2, zero page errors.
+Last run 29 November 2026: local 64/64, live 64/64 at `?v=141`, seven widths green, prose PASS, zero console errors, theme repaint confirmed at both widths.
 
 ## 🎨 Design
 
@@ -148,6 +182,10 @@ Two rules in the references conflict and the page takes a side. The design canon
 | Push rejected on a private email | GitHub blocks commits from a private address | use `{id}+{login}@users.noreply.github.com` and amend with `--reset-author` |
 | Pages API returns 422 | the branch does not exist yet | push before creating the site |
 | Preset and slider disagree | the preset sets inputs, and every number comes from the calculator | let the badge be the only thing that changes meaning |
+| KPI strip disappears after a live update | `host.innerHTML = kpis()` replaced five server-rendered `<button class="kpi">` nodes with markup that lost `.kpi .v` | keep the strip static and put live state in the separate `#liveindex` readout |
+| Theme probe times out | the control is `#theme` with an `aria-label`, not `#themeBtn` | select `#theme` |
+| A 404 fails the run with no URL | console text carries no resource identity | record responses and judge by resource type; non-asset misses go to `net_noise` |
+| Chart keeps its old geometry after rotation | options were built from `innerWidth` at first paint | debounce a redraw of the active view on resize; `chart.resize()` alone only rescales the canvas |
 
 ## 🔍 Adding literature
 
@@ -157,6 +195,7 @@ Two rules in the references conflict and the page takes a side. The design canon
 
 - The calculator's two breakthrough scenarios reach 4 per cent on resources.
 - Dark theme reads at 8 out of 10 on visual review; secondary text sits at the low end of acceptable contrast.
-- The 390 layout was checked for overflow and reviewed for panel stacking, not chart by chart.
+- Twenty of the 32 panels have passed the harness but were not read by eye at phone width. Do that before calling the mobile pass finished.
+- At 320 px a five-name horizontal bar chart has roughly 130 px of plot left after the labels. Acceptable, not generous; a sixth long name would need a different shape.
 - Benchmarks carries seven rows. The literature pass in the plan would take it to thirty plus.
 - Pre-training, end of life and rebound effects sit outside the source model and outside this page.
