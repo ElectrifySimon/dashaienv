@@ -104,11 +104,11 @@ def run(url, pw=None):
             # theme repaint: canvas pixels must change
             try:
                 before = pg.evaluate("() => { const c=document.querySelector('.plot canvas'); return c ? c.toDataURL().length : 0; }")
-                pg.click("#themeBtn")
+                pg.click("#theme")
                 pg.wait_for_timeout(900)
                 after = pg.evaluate("() => { const c=document.querySelector('.plot canvas'); return c ? c.toDataURL().length : 0; }")
                 report.setdefault("theme", []).append({"vp": tag, "before": before, "after": after, "repainted": before != after})
-                pg.click("#themeBtn")
+                pg.click("#theme")
                 pg.wait_for_timeout(700)
             except Exception as e:
                 report.setdefault("theme", []).append({"vp": tag, "error": str(e)[:120]})
