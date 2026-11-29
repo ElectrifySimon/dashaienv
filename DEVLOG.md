@@ -1,5 +1,14 @@
 # DashAI devlog
 
+## 2026-11-29, narrative pass
+
+Simon's read: good, but not clear what it does. Correct. The page opened on a KPI strip with no claim, so a first-time reader had to infer the point from four charts.
+
+A narrative layer now carries the argument. The h1 names the unit of analysis, one sentence of standfirst gives function and source, and a lead paragraph sets scope (five impacts, 100 use cases from 192 modelled combinations) before stating the finding in bold. Four numbered beats turn that finding into checkable claims, each one a button that jumps to the view that proves it. Under them, a line names the seven sliders, what the presets do, and what the label beside them means. Each view opens with a one-sentence blurb saying what it answers.
+
+Copy went through two review rounds. The first draft drew flags for jargon ("bill", "published ground", "badge", "tail") and for setting up questions without answering them. A second drew a flag for near-verbatim repetition between the standfirst and the paragraph. Both fixed: plain words, finding stated once, in the paragraph.
+
+
 ## 2026-11-29, first release
 
 Live at https://electrifysimon.github.io/dashaienv/, passphrase `compute`. Repo `ElectrifySimon/dashaienv`, branch `main`, Pages from the root.

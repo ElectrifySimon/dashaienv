@@ -26,7 +26,18 @@ Three of the eight views respond to input. The 2030 explorer takes seven sliders
 
 Every view ends with a data table. Sorting works on any heading. Download data exports the table of the view you are on as a CSV with a byte-order mark for Excel.
 
+## 📣 The narrative layer
+
+The page explains itself before it shows a chart. Four pieces carry that job, and they are the first thing to fix when the page reads as unclear.
+
+A subject line in the h1 names the unit of analysis: "The environmental footprint of corporate AI, use case by use case". One sentence of standfirst gives the function and the source. The lead paragraph then sets scope (five impacts, 100 use cases drawn from 192 modelled combinations) and states the finding in bold. Four numbered beats turn that finding into checkable claims, each a button that jumps to the view that proves it. Under them, a single line lists the seven sliders by name, says what the presets do, and explains what the label beside them means.
+
+Each view also carries a one-line blurb at the top of its grid, saying what that view answers. Blurbs run to one sentence and never repeat a panel title.
+
+Two rules for edits. Beats one and two compute their numbers from `data/dashaienv.json` at build time, so they stay true when the data is refreshed. Beats three and four hard-code 28 per cent, 89 per cent and 565x, so check them against the paper if the model changes. And keep the standfirst free of the finding: when the standfirst and the paragraph both state it, the opening reads as repetition and a reviewer will flag it.
+
 ## 🔢 Where the numbers come from
+
 
 `data/raw/SI1.xlsx` is Supplementary Material 1, 1.53 MB, sixteen sheets. Download it again with:
 
