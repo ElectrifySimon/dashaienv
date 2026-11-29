@@ -64,8 +64,33 @@
           var y = Object.assign({}, x);
           y.axisLine = { show: false };
           if (y.name && !y.nameLocation) { y.nameLocation = 'middle'; y.nameGap = Math.max(y.nameGap || 0, 30); }
+          if (innerWidth < 760 && !keepSplit && y.type === 'category' && (y.data || []).length <= 8) {
+            var longish = (y.data || []).some(function (d) { return String(d).length > 7; });
+            if (longish) {
+              y.axisLabel = Object.assign({ rotate: 32, interval: 0, fontSize: 8.5, width: 74, overflow: 'break' }, y.axisLabel || {});
+            }
+          }
           if (innerWidth < 760 && y.type === 'category') {
-            y.axisLabel = Object.assign({ color: cv('--ink2'), fontSize: 9, width: 84, overflow: 'truncate' }, y.axisLabel);
+            var cw = Math.round(innerWidth < 380 ? Math.min(104, innerWidth * 0.36) : Math.min(122, Math.max(78, innerWidth * 0.30)));
+            var base = { color: cv('--ink2'), fontSize: 9, width: cw, lineHeight: 11, overflow: 'truncate' };
+            y.axisLabel = Object.assign(base, y.axisLabel);
+            if (!(y.axisLabel && y.axisLabel.formatter) && (y.data || []).length <= 20) {
+              y.axisLabel.interval = 0;
+              y.axisLabel.formatter = function (v) { return wrapCat(v, cw, 9); };
+            }
+          }
+          if (innerWidth < 760 && y.name && String(y.name).length > 14 && y.type !== 'category') { delete y.name; y.nameLocation = undefined; }
+          if (innerWidth < 760 && (y.type === 'value' || y.type === 'log' || y.type === 'time')) {
+            if (!y.splitNumber && typeof y.interval !== 'number') y.splitNumber = 4;
+            // Odd maximums (2,600) produce ragged ticks on a phone; round to a nice step.
+            if (typeof y.max === 'number' && y.max > 0 && typeof y.interval !== 'number') {
+              var raw = y.max / 4, pw = Math.pow(10, Math.floor(Math.log10(raw))), nn = raw / pw;
+              var st = (nn <= 1 ? 1 : nn <= 2 ? 2 : nn <= 2.5 ? 2.5 : nn <= 5 ? 5 : 10) * pw;
+              y.interval = st;
+              y.max = Math.ceil(y.max / st) * st;
+            }
+            y.axisLabel = Object.assign({ showMaxLabel: true }, y.axisLabel || {});
+            y.axisLabel = Object.assign({ color: cv('--ink2'), fontSize: 8.5, hideOverlap: true }, y.axisLabel);
           }
           if (y.type === 'log') y.axisLabel = Object.assign({}, y.axisLabel, { fontSize: 9,
             formatter: logTick });
@@ -89,12 +114,25 @@
         });
         if (!Array.isArray(opt.grid)) o.grid = o.grid[0];
       }
+      // Two or three categories do not need a tall panel on a phone.
+      if (innerWidth < 760) {
+        var cats = 0;
+        [].concat(o.xAxis || [], o.yAxis || []).forEach(function (ax) {
+          if (ax && ax.type === 'category' && ax.data) cats = Math.max(cats, ax.data.length);
+        });
+        var el0 = c.getDom();
+        if (cats > 0 && cats <= 3 && !el0.dataset.h) {
+          el0.style.height = Math.max(150, cats * 58 + 62) + 'px';
+          el0.dataset.h = '1';
+          c.resize();
+        }
+      }
       if (o.legend) {
         var l = Object.assign({ type: 'plain', icon: 'rect', itemGap: 10, itemWidth: 8, itemHeight: 8,
           textStyle: { fontSize: 10, color: cv('--ink2') } },
           Array.isArray(o.legend) ? o.legend[0] : o.legend);
         delete l.top; delete l.bottom;
-        if (innerWidth < 760) { l.bottom = 0; l.left = 0; l.right = 0; }
+        if (innerWidth < 760) { l.bottom = 0; l.left = 0; l.right = 0; l.itemGap = 8; l.textStyle = Object.assign({}, l.textStyle, { fontSize: 9 }); }
         else { l.top = 0; l.left = 0; l.right = 0; l.padding = [0, 0, 6, 0]; }
         o.legend = l;
       }
@@ -120,11 +158,25 @@
       extraCssText: 'border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.35);'
     }, extra || {});
   }
+  // Long category names get two lines rather than an ellipsis on a phone.
+  function wrapCat(v, width, fs) {
+    var t = String(v);
+    var per = Math.max(6, Math.floor(width / (fs * 0.56)));
+    if (t.length <= per || t.indexOf(' ') < 0) return t;
+    var words = t.split(' '), mid = t.length / 2, best = 0, bestd = 1e9;
+    for (var i = 1; i < words.length; i++) {
+      var d = Math.abs(words.slice(0, i).join(' ').length - mid);
+      if (d < bestd) { bestd = d; best = i; }
+    }
+    return words.slice(0, best).join(' ') + '\n' + words.slice(best).join(' ');
+  }
   function logTick(v) { return v >= 1 && v < 1e5 ? v.toLocaleString('en-GB') : (v > 0 ? '1e' + Math.round(Math.log10(v)) : '0'); }
 
   function grid(o) {
     var g = Object.assign({ left: 44, right: 26, top: 26, bottom: 28, containLabel: true }, o || {});
-    if (innerWidth < 760 && g.left > 92) g.left = 92;
+    // Phones: let containLabel size the gutter from the wrapped labels instead of
+    // reserving a fixed 92px, which left the plot only ~180px wide on a 332px card.
+    if (innerWidth < 760) g.left = Math.min(g.left, 10);
     return g;
   }
 
@@ -218,9 +270,11 @@
       return { value: d, itemStyle: { color: s.bg, borderColor: c.surface, borderWidth: 2, borderRadius: 3 }, label: { color: s.fg } };
     });
     chart(id).setOption({
-      grid: grid({ left: 108, bottom: 34, top: 6, right: 8 }),
+      grid: grid({ left: 108, bottom: innerWidth < 760 ? 52 : 34, top: 6, right: 8 }),
       tooltip: tip(c, { formatter: function (p) { return SHORT[rows[p.data[1]].key] + '<br>' + ['Energy', 'GHG', 'Water', 'Primary energy', 'Resources'][p.data[0]] + ': index ' + p.data[2]; } }),
-      xAxis: Object.assign(Object.assign({ type: 'category', data: ['Energy', 'GHG', 'Water', 'Primary', 'Resources'], splitArea: { show: false } }, axisBase(c)), { axisLabel: { color: c.ink2, fontSize: 9.5, interval: 0, margin: 10 } }),
+      xAxis: Object.assign(Object.assign({ type: 'category', data: ['Energy', 'GHG', 'Water', 'Primary', 'Resources'], splitArea: { show: false } }, axisBase(c)), { axisLabel: innerWidth < 760
+          ? { color: c.ink2, fontSize: 8.5, interval: 0, margin: 6, rotate: 40, width: 46, overflow: 'break' }
+          : { color: c.ink2, fontSize: 9.5, interval: 0, margin: 10 } }),
       yAxis: Object.assign(Object.assign({ type: 'category', data: rows.map(function (s) { return SHORT[s.key]; }) }, axisBase(c)), { axisLabel: { color: c.ink2, fontSize: 10 } }),
       series: [{
         type: 'heatmap', data: cellsWithStyle,
@@ -440,15 +494,16 @@
     var total = cl.reduce(function (s, r) { return s + r.kwh_year; }, 0);
     var cum = 0;
     var xs = [], ys = [];
-    cl.forEach(function (r, i) { cum += r.kwh_year; if (i % 2 === 0 || i === cl.length - 1) { xs.push(i + 1); ys.push(+(cum / total * 100).toFixed(2)); } });
+    var stride = innerWidth < 760 ? 8 : 2;
+    cl.forEach(function (r, i) { cum += r.kwh_year; if (i % stride === 0 || i === cl.length - 1) { xs.push(i + 1); ys.push(+(cum / total * 100).toFixed(2)); } });
     chart(id).setOption({
       grid: grid({ bottom: 28 }), tooltip: tip(c),
-      xAxis: Object.assign({}, axisBase(c), { type: 'category', name: 'Clusters, ranked', data: xs, axisLabel: { color: c.ink2, fontSize: 9, interval: 24 } }),
+      xAxis: Object.assign({}, axisBase(c), { type: 'category', name: 'Clusters, ranked', data: xs, axisLabel: { color: c.ink2, fontSize: 9, interval: innerWidth < 760 ? Math.max(3, Math.round(xs.length / 5) - 1) : 24 } }),
       yAxis: Object.assign({ type: 'value', name: 'Cumulative share (%)', max: 100 }, axisBase(c)),
       series: [{
         type: 'line', smooth: true, symbol: 'none', lineStyle: { width: 2.4, color: c.accent },
         areaStyle: { color: c.accent, opacity: .10 }, data: ys,
-        markLine: { silent: true, symbol: 'none', lineStyle: { color: c.ink2, type: 'dashed' }, label: { color: c.ink2, fontSize: 10, formatter: '80 per cent' }, data: [{ yAxis: 80 }] }
+        markLine: { silent: true, symbol: 'none', lineStyle: { color: c.ink2, type: 'dashed' }, label: { color: c.ink2, fontSize: 9, position: innerWidth < 760 ? 'insideStartTop' : 'end', formatter: '80%' }, data: [{ yAxis: 80 }] }
       }]
     }, true);
   };
@@ -1419,5 +1474,14 @@
   });
   kpis(); tabs(); bg(); build(); helperStagger(); theme();
   document.getElementById('dl').addEventListener('click', exportData);
-  addEventListener('resize', function () { Object.keys(CHARTS).forEach(function (k) { CHARTS[k].resize(); }); });
+  // A rotation or a window drag changes the phone rules (label wrapping, tick
+  // density), not just the canvas size, so redraw the active view after the reflow.
+  var rz;
+  addEventListener('resize', function () {
+    clearTimeout(rz);
+    rz = setTimeout(function () {
+      Object.keys(CHARTS).forEach(function (k) { CHARTS[k].resize(); });
+      if (STATE.tab) show(STATE.tab, true);
+    }, 180);
+  });
 })();
