@@ -974,23 +974,10 @@
   };
 
   /* ---------- render ---------- */
-  function findings() {
-    var dv = D.derived, p = D.portfolio2024;
-    var wMin = Math.min.apply(null, D.inference.map(function (r) { return r.emb.water; }));
-    var wMax = Math.max.apply(null, D.inference.map(function (r) { return r.emb.water; }));
-    var rMin = Math.min.apply(null, D.inference.map(function (r) { return r.emb.res; }));
-    var rMax = Math.max.apply(null, D.inference.map(function (r) { return r.emb.res; }));
-    var beats = [
-      { n: '01', t: 'A few use cases carry the load', d: Math.round(p.genai_share * p.use_cases) + ' of ' + p.use_cases + ' use cases are generative, and they take ' + (p.genai_energy_share * 100).toFixed(1) + ' per cent of the electricity spent answering queries.', go: 'portfolio' },
-      { n: '02', t: 'The spread is extreme', d: 'The largest cluster uses ' + Math.round(dv.kwh_per_year_max / 1e6) + ' GWh a year. The median cluster uses ' + Math.round(dv.kwh_per_year_median) + ' kWh.', go: 'usecases' },
-      { n: '03', t: 'Hardware carries the hidden cost', d: 'Across the twelve archetypes, hardware accounts for ' + Math.round(wMin) + ' to ' + Math.round(wMax) + ' per cent of water impact and ' + Math.round(rMin) + ' to ' + Math.round(rMax) + ' per cent of mineral depletion.', go: 'footprint' },
-      { n: '04', t: 'Growth outruns efficiency', d: 'A 90 per cent carbon cut in 2030 would need hardware ' + dv.efficiency_wall + ' times more efficient than today.', go: 'explorer' }
-    ];
-    return '<header><h2>What the model says</h2><span class="hint">Four claims, each one checkable on the tab it names</span></header>' +
-      '<div class="beats">' + beats.map(function (b) {
-        return '<button class="beat" type="button" data-go="' + b.go + '"><span class="n">' + b.n + '</span>' +
-          '<span class="t">' + b.t + '</span><span class="d">' + b.d + '</span></button>';
-      }).join('') + '</div>';
+  function helperStagger() {
+    document.querySelectorAll('#kpis .kpi').forEach(function (el, i) { el.style.setProperty('--i', i); });
+    var cards = document.querySelectorAll('#views .card');
+    for (var i = 0; i < cards.length; i++) cards[i].style.setProperty('--i', i);
   }
 
   function kpis() {
@@ -1001,11 +988,11 @@
     var rMax = Math.round(Math.max.apply(null, D.inference.map(function (r) { return r.emb.res; })));
     var one = function (x) { return (Math.round(x * 10) / 10).toFixed(1); };
     var items = [
-      { go: 'explorer', t: 'High adoption multiplies energy', v: one(d.high_2030_energy / 100), u: 'x', d: 'by 2030. Intermediate path: ' + one(d.inter_2030_energy / 100) + 'x' },
-      { go: 'portfolio', t: 'Generative work is the minority', v: Math.round(p.genai_share * p.use_cases), u: 'of 100', d: 'use cases are generative. They still account for almost all query electricity' },
-      { go: 'usecases', t: 'A handful of clusters dominate', v: Math.round(d.kwh_per_year_max / 1e6), u: 'GWh', d: 'for the largest, against a ' + Math.round(d.kwh_per_year_median) + ' kWh median' },
-      { go: 'footprint', t: 'Hardware carries the minerals', v: String(rMin), u: 'to ' + rMax + '%', d: 'of mineral depletion is embodied across the twelve archetypes. Water runs ' + wMin + ' to ' + wMax + ' per cent' },
-      { go: 'sensitivity', t: 'Efficiency has to jump', v: d.efficiency_wall, u: 'x', d: 'to hold a 90 per cent carbon cut by 2030' }
+      { go: 'explorer', t: '2030 energy index', v: one(d.high_2030_energy / 100), u: 'x', d: 'Against the 2024 portfolio by 2030. The intermediate path lands at ' + one(d.inter_2030_energy / 100) + ' times.' },
+      { go: 'portfolio', t: 'Generative use cases', v: Math.round(p.genai_share * p.use_cases), u: 'of 100', d: 'Almost all of the electricity spent answering queries goes to them.' },
+      { go: 'usecases', t: 'Largest cluster', v: Math.round(d.kwh_per_year_max / 1e6), u: 'GWh', d: 'Against a median cluster at ' + Math.round(d.kwh_per_year_median) + ' kWh a year.' },
+      { go: 'footprint', t: 'Embodied share', v: String(rMin), u: 'to ' + rMax + '%', d: 'of mineral depletion sits in the hardware, against ' + wMin + ' to ' + wMax + ' per cent of water.' },
+      { go: 'sensitivity', t: 'Efficiency gap', v: d.efficiency_wall, u: 'x', d: 'Against today’s fleet, to hold a 90 per cent carbon cut by 2030.' }
     ];
     var GO = { explorer: 'Explorer', portfolio: 'Portfolio', usecases: 'Use cases', footprint: 'Footprint', sensitivity: 'Sensitivity' };
     el.innerHTML = items.map(function (i) {
@@ -1017,7 +1004,7 @@
 
   function tabs() {
     document.getElementById('tabs').innerHTML = VIEWS.map(function (v) {
-      return '<button class="tab" role="tab" id="tab-' + v.id + '" aria-controls="v-' + v.id + '" aria-selected="' + (v.id === STATE.tab) + '">' + v.name + '</button>';
+      return '<button class="tab" role="tab" id="tab-' + v.id + '" aria-controls="v-' + v.id + '" aria-selected="' + (v.id === STATE.tab) + '"><svg class="ic" aria-hidden="true"><use href="#i-' + v.id + '"/></svg>' + v.name + '</button>';
     }).join('');
     document.getElementById('tabs').addEventListener('click', function (e) {
       var b = e.target.closest('.tab');
@@ -1040,9 +1027,10 @@
       { k: 'pue', label: 'Data centre PUE', min: 1.04, max: 1.4, step: .01, unit: '' },
       { k: 'grid', label: 'Grid carbon intensity', min: .1, max: .9, step: .01, unit: 'kg/kWh' }
     ];
-    var html = '<div class="rowbtns" id="presets">' + M.presets.map(function (p) {
-      return '<button class="chip" data-preset="' + p.key + '" aria-pressed="false">' + p.name + '</button>';
-    }).join('') + '<span class="badge interp" id="srcbadge">interpolated</span></div><div class="controls">' +
+    var html = '<div class="selwrap"><label for="scenario">Scenario</label><select class="scenario" id="scenario">' +
+      '<option value="">Custom inputs</option>' +
+      M.presets.map(function (p) { return '<option value="' + p.key + '">' + p.name + '</option>'; }).join('') +
+      '</select><span class="badge interp" id="srcbadge">interpolated</span></div><div class="controls">' +
       ctl.map(function (c) {
         return '<div class="ctl"><label for="in-' + c.k + '">' + c.label + '</label><output id="o-' + c.k + '"></output>' +
           '<input type="range" id="in-' + c.k + '" min="' + c.min + '" max="' + c.max + '" step="' + c.step + '" value="' + STATE.input[c.k] + '" data-k="' + c.k + '" data-unit="' + c.unit + '"></div>';
@@ -1059,14 +1047,14 @@
         refreshLive();
       });
     });
-    root.querySelectorAll('[data-preset]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var p = presetByKey(b.dataset.preset);
-        STATE.input = Object.assign({}, M.defaults, { gen: p.gen, agent: p.agent, size: p.size, tokens: p.tokens, hw: p.hw, pue: p.pue, grid: p.grid });
-        STATE.preset = p.key;
-        loadInputsToSliders(root);
-        refreshLive();
-      });
+    var sel = root.querySelector('#scenario');
+    if (sel) sel.addEventListener('change', function () {
+      if (!sel.value) { STATE.preset = null; loadInputsToSliders(root); refreshLive(); return; }
+      var p = presetByKey(sel.value);
+      STATE.input = Object.assign({}, M.defaults, { gen: p.gen, agent: p.agent, size: p.size, tokens: p.tokens, hw: p.hw, pue: p.pue, grid: p.grid });
+      STATE.preset = p.key;
+      loadInputsToSliders(root);
+      refreshLive();
     });
     syncOutputs(root);
   }
@@ -1075,9 +1063,8 @@
     root.querySelectorAll('input[type=range]').forEach(function (el) {
       el.value = STATE.input[el.dataset.k];
     });
-    root.querySelectorAll('[data-preset]').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.dataset.preset === STATE.preset));
-    });
+    var sel = root.querySelector('#scenario');
+    if (sel) sel.value = STATE.preset || '';
     var badge = root.querySelector('#srcbadge');
     if (badge) {
       badge.textContent = STATE.preset ? 'matches paper' : 'interpolated';
@@ -1191,8 +1178,8 @@
       ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
       ctx.clearRect(0, 0, innerWidth, innerHeight);
       ctx.strokeStyle = c.accent;
-      for (var i = 0; i < 34; i++) {
-        ctx.globalAlpha = 0.018 + (i % 7) * 0.006;
+      for (var i = 0; i < 40; i++) {
+        ctx.globalAlpha = 0.04 + (i % 7) * 0.01;
         ctx.beginPath();
         for (var x = 0; x <= innerWidth; x += 12) {
           var y = 60 + i * 22
@@ -1264,7 +1251,7 @@
     var b = e.target.closest('[data-go]');
     if (b) { show(b.dataset.go); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   });
-  kpis(); tabs(); bg(); build(); theme();
+  kpis(); tabs(); bg(); build(); helperStagger(); theme();
   document.getElementById('dl').addEventListener('click', exportCsv);
   addEventListener('resize', function () { Object.keys(CHARTS).forEach(function (k) { CHARTS[k].resize(); }); });
 })();
