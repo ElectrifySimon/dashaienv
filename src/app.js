@@ -1261,7 +1261,7 @@
     ', DOI ' + D.meta.doi + '. Data: authors\u2019 supplementary workbook, ' + D.meta.cluster_count + ' clusters, ' +
     D.meta.region + '. Licence ' + D.meta.licence + '.';
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('.beat[data-go]');
+    var b = e.target.closest('[data-go]');
     if (b) { show(b.dataset.go); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   });
   kpis(); tabs(); bg(); build(); theme();
