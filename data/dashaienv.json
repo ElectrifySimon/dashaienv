@@ -1,0 +1,4204 @@
+{
+ "meta": {
+  "title": "AI environment",
+  "paper": "Desroches et al., Exploring the sustainable scaling of AI dilemma",
+  "journal": "Scientific Reports",
+  "doi": "10.1038/s41598-026-77711-2",
+  "published": "5 November 2026",
+  "licence": "CC BY-NC-ND 4.0",
+  "built": null,
+  "region": "EU-27 electricity and water factors",
+  "factors": {
+   "ghg_kg_per_kwh": 0.41,
+   "water_m3_per_kwh": 0.0136,
+   "pe_mj_per_kwh": 12.5,
+   "res_kg_sb_per_kwh": 2.97e-08,
+   "pue": 1.15,
+   "wue_l_per_kwh": 0.18
+  },
+  "units": {
+   "energy": "kWh",
+   "ghg": "kg CO2e",
+   "water": "m3",
+   "pe": "MJ",
+   "res": "kg Sb eq"
+  },
+  "criteria": [
+   "energy",
+   "ghg",
+   "water",
+   "pe",
+   "res"
+  ],
+  "cluster_expected": 192,
+  "cluster_count": 192
+ },
+ "clusters": [
+  {
+   "id": 1,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Low",
+   "size": "low",
+   "usecase": "Chat",
+   "name": "Gen AILowLowLowChat",
+   "req_day": 2.0,
+   "gpu_hours_day": 0.0032276288125558535,
+   "kwh_year": 0.04047571432432457,
+   "emb": {
+    "ghg": 0.0015614278,
+    "water": 0.0005342563,
+    "pe": 0.0230622918,
+    "res": 8.1e-09
+   }
+  },
+  {
+   "id": 2,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Low",
+   "size": "medium",
+   "usecase": "Chat",
+   "name": "Gen AILowLowMediumChat",
+   "req_day": 2.0,
+   "gpu_hours_day": 0.053843195440867,
+   "kwh_year": 0.6747398749875275,
+   "emb": {
+    "ghg": 0.0259415245,
+    "water": 0.0088668736,
+    "pe": 0.3842090154,
+    "res": 1.325e-07
+   }
+  },
+  {
+   "id": 3,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Low",
+   "size": "high",
+   "usecase": "Chat",
+   "name": "Gen AILowLowHighChat",
+   "req_day": 2.0,
+   "gpu_hours_day": 0.6008352175669909,
+   "kwh_year": 7.529102256248301,
+   "emb": {
+    "ghg": 0.2894122165,
+    "water": 0.0989157553,
+    "pe": 4.2870474064,
+    "res": 1.4776e-06
+   }
+  },
+  {
+   "id": 4,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Medium",
+   "size": "low",
+   "usecase": "Chat",
+   "name": "Gen AILowMediumLowChat",
+   "req_day": 10.0,
+   "gpu_hours_day": 0.016138144062779268,
+   "kwh_year": 0.20237857162162284,
+   "emb": {
+    "ghg": 0.007807139,
+    "water": 0.0026712816,
+    "pe": 0.1153114588,
+    "res": 4.03e-08
+   }
+  },
+  {
+   "id": 5,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Medium",
+   "size": "medium",
+   "usecase": "Chat",
+   "name": "Gen AILowMediumMediumChat",
+   "req_day": 10.0,
+   "gpu_hours_day": 0.269215977204335,
+   "kwh_year": 3.373699374937637,
+   "emb": {
+    "ghg": 0.1297076223,
+    "water": 0.0443343679,
+    "pe": 1.9210450768,
+    "res": 6.626e-07
+   }
+  },
+  {
+   "id": 6,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Medium",
+   "size": "high",
+   "usecase": "Chat",
+   "name": "Gen AILowMediumHighChat",
+   "req_day": 10.0,
+   "gpu_hours_day": 3.0041760878349546,
+   "kwh_year": 37.645511281241504,
+   "emb": {
+    "ghg": 1.4470610824,
+    "water": 0.4945787764,
+    "pe": 21.435237032,
+    "res": 7.3881e-06
+   }
+  },
+  {
+   "id": 7,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "High",
+   "size": "low",
+   "usecase": "Chat",
+   "name": "Gen AILowHighLowChat",
+   "req_day": 80.0,
+   "gpu_hours_day": 0.12910515250223414,
+   "kwh_year": 1.6190285729729827,
+   "emb": {
+    "ghg": 0.0624571123,
+    "water": 0.0213702526,
+    "pe": 0.9224916706,
+    "res": 3.221e-07
+   }
+  },
+  {
+   "id": 8,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "High",
+   "size": "medium",
+   "usecase": "Chat",
+   "name": "Gen AILowHighMediumChat",
+   "req_day": 80.0,
+   "gpu_hours_day": 2.15372781763468,
+   "kwh_year": 26.989594999501097,
+   "emb": {
+    "ghg": 1.0376609783,
+    "water": 0.3546749435,
+    "pe": 15.3683606142,
+    "res": 5.3008e-06
+   }
+  },
+  {
+   "id": 9,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "High",
+   "size": "high",
+   "usecase": "Chat",
+   "name": "Gen AILowHighHighChat",
+   "req_day": 80.0,
+   "gpu_hours_day": 24.033408702679637,
+   "kwh_year": 301.16409024993203,
+   "emb": {
+    "ghg": 11.5764886593,
+    "water": 3.9566302111,
+    "pe": 171.481896256,
+    "res": 5.91047e-05
+   }
+  },
+  {
+   "id": 10,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Very High",
+   "size": "low",
+   "usecase": "Chat",
+   "name": "Gen AILowVery HighLowChat",
+   "req_day": 960.0,
+   "gpu_hours_day": 1.5492618300268097,
+   "kwh_year": 19.428342875675796,
+   "emb": {
+    "ghg": 0.7494853475,
+    "water": 0.2564430313,
+    "pe": 11.0699000471,
+    "res": 3.8655e-06
+   }
+  },
+  {
+   "id": 11,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Very High",
+   "size": "medium",
+   "usecase": "Chat",
+   "name": "Gen AILowVery HighMediumChat",
+   "req_day": 960.0,
+   "gpu_hours_day": 25.844733811616162,
+   "kwh_year": 323.87513999401324,
+   "emb": {
+    "ghg": 12.4519317399,
+    "water": 4.2560993217,
+    "pe": 184.4203273709,
+    "res": 6.361e-05
+   }
+  },
+  {
+   "id": 12,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Very High",
+   "size": "high",
+   "usecase": "Chat",
+   "name": "Gen AILowVery HighHighChat",
+   "req_day": 960.0,
+   "gpu_hours_day": 288.4009044321557,
+   "kwh_year": 3613.969082999185,
+   "emb": {
+    "ghg": 138.9178639112,
+    "water": 47.4795625332,
+    "pe": 2057.7827550717,
+    "res": 0.0007092558
+   }
+  },
+  {
+   "id": 13,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Low",
+   "size": "low",
+   "usecase": "Chat",
+   "name": "Gen AIMediumLowLowChat",
+   "req_day": 20.0,
+   "gpu_hours_day": 0.032276288125558536,
+   "kwh_year": 0.4047571432432457,
+   "emb": {
+    "ghg": 0.0156142781,
+    "water": 0.0053425632,
+    "pe": 0.2306229176,
+    "res": 8.05e-08
+   }
+  },
+  {
+   "id": 14,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Low",
+   "size": "medium",
+   "usecase": "Chat",
+   "name": "Gen AIMediumLowMediumChat",
+   "req_day": 20.0,
+   "gpu_hours_day": 0.53843195440867,
+   "kwh_year": 6.747398749875274,
+   "emb": {
+    "ghg": 0.2594152446,
+    "water": 0.0886687359,
+    "pe": 3.8420901536,
+    "res": 1.3252e-06
+   }
+  },
+  {
+   "id": 15,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Low",
+   "size": "high",
+   "usecase": "Chat",
+   "name": "Gen AIMediumLowHighChat",
+   "req_day": 20.0,
+   "gpu_hours_day": 6.008352175669909,
+   "kwh_year": 75.29102256248301,
+   "emb": {
+    "ghg": 2.8941221648,
+    "water": 0.9891575528,
+    "pe": 42.870474064,
+    "res": 1.47762e-05
+   }
+  },
+  {
+   "id": 16,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Medium",
+   "size": "low",
+   "usecase": "Chat",
+   "name": "Gen AIMediumMediumLowChat",
+   "req_day": 100.0,
+   "gpu_hours_day": 0.1613814406277927,
+   "kwh_year": 2.023785716216229,
+   "emb": {
+    "ghg": 0.0780713904,
+    "water": 0.0267128158,
+    "pe": 1.1531145882,
+    "res": 4.027e-07
+   }
+  },
+  {
+   "id": 17,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Medium",
+   "size": "medium",
+   "usecase": "Chat",
+   "name": "Gen AIMediumMediumMediumChat",
+   "req_day": 100.0,
+   "gpu_hours_day": 2.69215977204335,
+   "kwh_year": 33.73699374937637,
+   "emb": {
+    "ghg": 1.2970762229,
+    "water": 0.4433436793,
+    "pe": 19.2104507678,
+    "res": 6.626e-06
+   }
+  },
+  {
+   "id": 18,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Medium",
+   "size": "high",
+   "usecase": "Chat",
+   "name": "Gen AIMediumMediumHighChat",
+   "req_day": 100.0,
+   "gpu_hours_day": 30.041760878349542,
+   "kwh_year": 376.45511281241494,
+   "emb": {
+    "ghg": 14.4706108241,
+    "water": 4.9457877639,
+    "pe": 214.35237032,
+    "res": 7.38808e-05
+   }
+  },
+  {
+   "id": 19,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "High",
+   "size": "low",
+   "usecase": "Chat",
+   "name": "Gen AIMediumHighLowChat",
+   "req_day": 800.0,
+   "gpu_hours_day": 1.2910515250223416,
+   "kwh_year": 16.190285729729833,
+   "emb": {
+    "ghg": 0.6245711229,
+    "water": 0.2137025261,
+    "pe": 9.2249167059,
+    "res": 3.2213e-06
+   }
+  },
+  {
+   "id": 20,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "High",
+   "size": "medium",
+   "usecase": "Chat",
+   "name": "Gen AIMediumHighMediumChat",
+   "req_day": 800.0,
+   "gpu_hours_day": 21.5372781763468,
+   "kwh_year": 269.89594999501094,
+   "emb": {
+    "ghg": 10.3766097833,
+    "water": 3.5467494348,
+    "pe": 153.6836061424,
+    "res": 5.30083e-05
+   }
+  },
+  {
+   "id": 21,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "High",
+   "size": "high",
+   "usecase": "Chat",
+   "name": "Gen AIMediumHighHighChat",
+   "req_day": 800.0,
+   "gpu_hours_day": 240.33408702679634,
+   "kwh_year": 3011.6409024993195,
+   "emb": {
+    "ghg": 115.7648865926,
+    "water": 39.566302111,
+    "pe": 1714.8189625598,
+    "res": 0.0005910465
+   }
+  },
+  {
+   "id": 22,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Very High",
+   "size": "low",
+   "usecase": "Chat",
+   "name": "Gen AIMediumVery HighLowChat",
+   "req_day": 9600.0,
+   "gpu_hours_day": 15.492618300268095,
+   "kwh_year": 194.2834287567579,
+   "emb": {
+    "ghg": 7.4948534749,
+    "water": 2.5644303132,
+    "pe": 110.699000471,
+    "res": 3.86553e-05
+   }
+  },
+  {
+   "id": 23,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Very High",
+   "size": "medium",
+   "usecase": "Chat",
+   "name": "Gen AIMediumVery HighMediumChat",
+   "req_day": 9600.0,
+   "gpu_hours_day": 258.4473381161616,
+   "kwh_year": 3238.7513999401317,
+   "emb": {
+    "ghg": 124.5193173993,
+    "water": 42.5609932171,
+    "pe": 1844.2032737089,
+    "res": 0.0006360997
+   }
+  },
+  {
+   "id": 24,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Very High",
+   "size": "high",
+   "usecase": "Chat",
+   "name": "Gen AIMediumVery HighHighChat",
+   "req_day": 9600.0,
+   "gpu_hours_day": 2884.0090443215568,
+   "kwh_year": 36139.69082999184,
+   "emb": {
+    "ghg": 1389.1786391116,
+    "water": 474.7956253319,
+    "pe": 20577.8275507171,
+    "res": 0.0070925582
+   }
+  },
+  {
+   "id": 25,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Low",
+   "size": "low",
+   "usecase": "Chat",
+   "name": "Gen AIHighLowLowChat",
+   "req_day": 200.0,
+   "gpu_hours_day": 0.3227628812555854,
+   "kwh_year": 4.047571432432458,
+   "emb": {
+    "ghg": 0.1561427807,
+    "water": 0.0534256315,
+    "pe": 2.3062291765,
+    "res": 8.053e-07
+   }
+  },
+  {
+   "id": 26,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Low",
+   "size": "medium",
+   "usecase": "Chat",
+   "name": "Gen AIHighLowMediumChat",
+   "req_day": 200.0,
+   "gpu_hours_day": 5.3843195440867,
+   "kwh_year": 67.47398749875273,
+   "emb": {
+    "ghg": 2.5941524458,
+    "water": 0.8866873587,
+    "pe": 38.4209015356,
+    "res": 1.32521e-05
+   }
+  },
+  {
+   "id": 27,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Low",
+   "size": "high",
+   "usecase": "Chat",
+   "name": "Gen AIHighLowHighChat",
+   "req_day": 200.0,
+   "gpu_hours_day": 60.083521756699085,
+   "kwh_year": 752.9102256248299,
+   "emb": {
+    "ghg": 28.9412216482,
+    "water": 9.8915755277,
+    "pe": 428.7047406399,
+    "res": 0.0001477616
+   }
+  },
+  {
+   "id": 28,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Medium",
+   "size": "low",
+   "usecase": "Chat",
+   "name": "Gen AIHighMediumLowChat",
+   "req_day": 1000.0,
+   "gpu_hours_day": 1.6138144062779267,
+   "kwh_year": 20.237857162162282,
+   "emb": {
+    "ghg": 0.7807139036,
+    "water": 0.2671281576,
+    "pe": 11.5311458824,
+    "res": 4.0266e-06
+   }
+  },
+  {
+   "id": 29,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Medium",
+   "size": "medium",
+   "usecase": "Chat",
+   "name": "Gen AIHighMediumMediumChat",
+   "req_day": 1000.0,
+   "gpu_hours_day": 26.921597720433496,
+   "kwh_year": 337.3699374937637,
+   "emb": {
+    "ghg": 12.9707622291,
+    "water": 4.4334367934,
+    "pe": 192.104507678,
+    "res": 6.62604e-05
+   }
+  },
+  {
+   "id": 30,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Medium",
+   "size": "high",
+   "usecase": "Chat",
+   "name": "Gen AIHighMediumHighChat",
+   "req_day": 1000.0,
+   "gpu_hours_day": 300.41760878349544,
+   "kwh_year": 3764.5511281241497,
+   "emb": {
+    "ghg": 144.7061082408,
+    "water": 49.4578776387,
+    "pe": 2143.5237031997,
+    "res": 0.0007388081
+   }
+  },
+  {
+   "id": 31,
+   "ai": "genai",
+   "users": "High",
+   "usage": "High",
+   "size": "low",
+   "usecase": "Chat",
+   "name": "Gen AIHighHighLowChat",
+   "req_day": 8000.0,
+   "gpu_hours_day": 12.910515250223414,
+   "kwh_year": 161.90285729729825,
+   "emb": {
+    "ghg": 6.2457112291,
+    "water": 2.137025261,
+    "pe": 92.2491670592,
+    "res": 3.22128e-05
+   }
+  },
+  {
+   "id": 32,
+   "ai": "genai",
+   "users": "High",
+   "usage": "High",
+   "size": "medium",
+   "usecase": "Chat",
+   "name": "Gen AIHighHighMediumChat",
+   "req_day": 8000.0,
+   "gpu_hours_day": 215.37278176346797,
+   "kwh_year": 2698.9594999501096,
+   "emb": {
+    "ghg": 103.7660978328,
+    "water": 35.4674943476,
+    "pe": 1536.8360614241,
+    "res": 0.0005300831
+   }
+  },
+  {
+   "id": 33,
+   "ai": "genai",
+   "users": "High",
+   "usage": "High",
+   "size": "high",
+   "usecase": "Chat",
+   "name": "Gen AIHighHighHighChat",
+   "req_day": 8000.0,
+   "gpu_hours_day": 2403.3408702679635,
+   "kwh_year": 30116.409024993198,
+   "emb": {
+    "ghg": 1157.6488659263,
+    "water": 395.6630211099,
+    "pe": 17148.1896255976,
+    "res": 0.0059104651
+   }
+  },
+  {
+   "id": 34,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Very High",
+   "size": "low",
+   "usecase": "Chat",
+   "name": "Gen AIHighVery HighLowChat",
+   "req_day": 96000.0,
+   "gpu_hours_day": 154.92618300268097,
+   "kwh_year": 1942.8342875675792,
+   "emb": {
+    "ghg": 74.948534749,
+    "water": 25.6443031321,
+    "pe": 1106.9900047104,
+    "res": 0.0003865534
+   }
+  },
+  {
+   "id": 35,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Very High",
+   "size": "medium",
+   "usecase": "Chat",
+   "name": "Gen AIHighVery HighMediumChat",
+   "req_day": 96000.0,
+   "gpu_hours_day": 2584.473381161616,
+   "kwh_year": 32387.513999401323,
+   "emb": {
+    "ghg": 1245.1931739931,
+    "water": 425.6099321706,
+    "pe": 18442.032737089,
+    "res": 0.0063609971
+   }
+  },
+  {
+   "id": 36,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Very High",
+   "size": "high",
+   "usecase": "Chat",
+   "name": "Gen AIHighVery HighHighChat",
+   "req_day": 96000.0,
+   "gpu_hours_day": 28840.090443215566,
+   "kwh_year": 361396.90829991834,
+   "emb": {
+    "ghg": 13891.7863911157,
+    "water": 4747.9562533193,
+    "pe": 205778.2755071714,
+    "res": 0.0709255817
+   }
+  },
+  {
+   "id": 37,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Low",
+   "size": "low",
+   "usecase": "Chat",
+   "name": "Gen AIVery HighLowLowChat",
+   "req_day": 2000.0,
+   "gpu_hours_day": 3.2276288125558534,
+   "kwh_year": 40.475714324324564,
+   "emb": {
+    "ghg": 1.5614278073,
+    "water": 0.5342563153,
+    "pe": 23.0622917648,
+    "res": 8.0532e-06
+   }
+  },
+  {
+   "id": 38,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Low",
+   "size": "medium",
+   "usecase": "Chat",
+   "name": "Gen AIVery HighLowMediumChat",
+   "req_day": 2000.0,
+   "gpu_hours_day": 53.84319544086699,
+   "kwh_year": 674.7398749875274,
+   "emb": {
+    "ghg": 25.9415244582,
+    "water": 8.8668735869,
+    "pe": 384.209015356,
+    "res": 0.0001325208
+   }
+  },
+  {
+   "id": 39,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Low",
+   "size": "high",
+   "usecase": "Chat",
+   "name": "Gen AIVery HighLowHighChat",
+   "req_day": 2000.0,
+   "gpu_hours_day": 600.8352175669909,
+   "kwh_year": 7529.102256248299,
+   "emb": {
+    "ghg": 289.4122164816,
+    "water": 98.9157552775,
+    "pe": 4287.0474063994,
+    "res": 0.0014776163
+   }
+  },
+  {
+   "id": 40,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Medium",
+   "size": "low",
+   "usecase": "Chat",
+   "name": "Gen AIVery HighMediumLowChat",
+   "req_day": 10000.0,
+   "gpu_hours_day": 16.13814406277927,
+   "kwh_year": 202.37857162162288,
+   "emb": {
+    "ghg": 7.8071390364,
+    "water": 2.6712815763,
+    "pe": 115.311458824,
+    "res": 4.0266e-05
+   }
+  },
+  {
+   "id": 41,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Medium",
+   "size": "medium",
+   "usecase": "Chat",
+   "name": "Gen AIVery HighMediumMediumChat",
+   "req_day": 10000.0,
+   "gpu_hours_day": 269.215977204335,
+   "kwh_year": 3373.6993749376375,
+   "emb": {
+    "ghg": 129.707622291,
+    "water": 44.3343679344,
+    "pe": 1921.0450767801,
+    "res": 0.0006626039
+   }
+  },
+  {
+   "id": 42,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Medium",
+   "size": "high",
+   "usecase": "Chat",
+   "name": "Gen AIVery HighMediumHighChat",
+   "req_day": 10000.0,
+   "gpu_hours_day": 3004.1760878349546,
+   "kwh_year": 37645.51128124151,
+   "emb": {
+    "ghg": 1447.0610824079,
+    "water": 494.5787763874,
+    "pe": 21435.237031997,
+    "res": 0.0073880814
+   }
+  },
+  {
+   "id": 43,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "High",
+   "size": "low",
+   "usecase": "Chat",
+   "name": "Gen AIVery HighHighLowChat",
+   "req_day": 80000.0,
+   "gpu_hours_day": 129.10515250223415,
+   "kwh_year": 1619.028572972983,
+   "emb": {
+    "ghg": 62.4571122908,
+    "water": 21.3702526101,
+    "pe": 922.491670592,
+    "res": 0.0003221278
+   }
+  },
+  {
+   "id": 44,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "High",
+   "size": "medium",
+   "usecase": "Chat",
+   "name": "Gen AIVery HighHighMediumChat",
+   "req_day": 80000.0,
+   "gpu_hours_day": 2153.72781763468,
+   "kwh_year": 26989.5949995011,
+   "emb": {
+    "ghg": 1037.6609783276,
+    "water": 354.6749434755,
+    "pe": 15368.3606142409,
+    "res": 0.0053008309
+   }
+  },
+  {
+   "id": 45,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "High",
+   "size": "high",
+   "usecase": "Chat",
+   "name": "Gen AIVery HighHighHighChat",
+   "req_day": 80000.0,
+   "gpu_hours_day": 24033.408702679637,
+   "kwh_year": 301164.0902499321,
+   "emb": {
+    "ghg": 11576.4886592631,
+    "water": 3956.6302110994,
+    "pe": 171481.8962559762,
+    "res": 0.0591046514
+   }
+  },
+  {
+   "id": 46,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Very High",
+   "size": "low",
+   "usecase": "Chat",
+   "name": "Gen AIVery HighVery HighLowChat",
+   "req_day": 960000.0,
+   "gpu_hours_day": 1549.2618300268095,
+   "kwh_year": 19428.34287567579,
+   "emb": {
+    "ghg": 749.4853474898,
+    "water": 256.443031321,
+    "pe": 11069.9000471037,
+    "res": 0.0038655342
+   }
+  },
+  {
+   "id": 47,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Very High",
+   "size": "medium",
+   "usecase": "Chat",
+   "name": "Gen AIVery HighVery HighMediumChat",
+   "req_day": 960000.0,
+   "gpu_hours_day": 25844.73381161616,
+   "kwh_year": 323875.1399940132,
+   "emb": {
+    "ghg": 12451.9317399313,
+    "water": 4256.0993217063,
+    "pe": 184420.3273708904,
+    "res": 0.0636099711
+   }
+  },
+  {
+   "id": 48,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Very High",
+   "size": "high",
+   "usecase": "Chat",
+   "name": "Gen AIVery HighVery HighHighChat",
+   "req_day": 960000.0,
+   "gpu_hours_day": 288400.9044321557,
+   "kwh_year": 3613969.0829991857,
+   "emb": {
+    "ghg": 138917.8639111572,
+    "water": 47479.5625331933,
+    "pe": 2057782.7550717145,
+    "res": 0.7092558169
+   }
+  },
+  {
+   "id": 49,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Low",
+   "size": "low",
+   "usecase": "RAG",
+   "name": "Gen AILowLowLowRAG",
+   "req_day": 2.0,
+   "gpu_hours_day": 0.005354840631516235,
+   "kwh_year": 0.06768311779478002,
+   "emb": {
+    "ghg": 0.0026978272,
+    "water": 0.0009320464,
+    "pe": 0.0388186981,
+    "res": 1.6e-08
+   }
+  },
+  {
+   "id": 50,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Low",
+   "size": "medium",
+   "usecase": "RAG",
+   "name": "Gen AILowLowMediumRAG",
+   "req_day": 2.0,
+   "gpu_hours_day": 0.09158703703703704,
+   "kwh_year": 1.1482596146841728,
+   "emb": {
+    "ghg": 0.0442334539,
+    "water": 0.0151280722,
+    "pe": 0.6540933512,
+    "res": 2.28e-07
+   }
+  },
+  {
+   "id": 51,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Low",
+   "size": "high",
+   "usecase": "RAG",
+   "name": "Gen AILowLowHighRAG",
+   "req_day": 2.0,
+   "gpu_hours_day": 1.0384924389827614,
+   "kwh_year": 13.013940471383833,
+   "emb": {
+    "ghg": 0.5003311874,
+    "water": 0.171012928,
+    "pe": 7.410350492,
+    "res": 2.5565e-06
+   }
+  },
+  {
+   "id": 52,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Medium",
+   "size": "low",
+   "usecase": "RAG",
+   "name": "Gen AILowMediumLowRAG",
+   "req_day": 10.0,
+   "gpu_hours_day": 0.026774203157581174,
+   "kwh_year": 0.33841558897390006,
+   "emb": {
+    "ghg": 0.013489136,
+    "water": 0.004660232,
+    "pe": 0.1940934906,
+    "res": 7.98e-08
+   }
+  },
+  {
+   "id": 53,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Medium",
+   "size": "medium",
+   "usecase": "RAG",
+   "name": "Gen AILowMediumMediumRAG",
+   "req_day": 10.0,
+   "gpu_hours_day": 0.4579351851851851,
+   "kwh_year": 5.741298073420864,
+   "emb": {
+    "ghg": 0.2211672697,
+    "water": 0.075640361,
+    "pe": 3.2704667562,
+    "res": 1.1401e-06
+   }
+  },
+  {
+   "id": 54,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Medium",
+   "size": "high",
+   "usecase": "RAG",
+   "name": "Gen AILowMediumHighRAG",
+   "req_day": 10.0,
+   "gpu_hours_day": 5.192462194913807,
+   "kwh_year": 65.06970235691915,
+   "emb": {
+    "ghg": 2.5016559371,
+    "water": 0.8550646401,
+    "pe": 37.0517524598,
+    "res": 1.27827e-05
+   }
+  },
+  {
+   "id": 55,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "High",
+   "size": "low",
+   "usecase": "RAG",
+   "name": "Gen AILowHighLowRAG",
+   "req_day": 80.0,
+   "gpu_hours_day": 0.2141936252606494,
+   "kwh_year": 2.7073247117912005,
+   "emb": {
+    "ghg": 0.1079130876,
+    "water": 0.0372818562,
+    "pe": 1.5527479249,
+    "res": 6.386e-07
+   }
+  },
+  {
+   "id": 56,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "High",
+   "size": "medium",
+   "usecase": "RAG",
+   "name": "Gen AILowHighMediumRAG",
+   "req_day": 80.0,
+   "gpu_hours_day": 3.663481481481481,
+   "kwh_year": 45.93038458736691,
+   "emb": {
+    "ghg": 1.7693381573,
+    "water": 0.6051228878,
+    "pe": 26.1637340499,
+    "res": 9.1207e-06
+   }
+  },
+  {
+   "id": 57,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "High",
+   "size": "high",
+   "usecase": "RAG",
+   "name": "Gen AILowHighHighRAG",
+   "req_day": 80.0,
+   "gpu_hours_day": 41.539697559310454,
+   "kwh_year": 520.5576188553532,
+   "emb": {
+    "ghg": 20.0132474971,
+    "water": 6.8405171212,
+    "pe": 296.4140196783,
+    "res": 0.0001022612
+   }
+  },
+  {
+   "id": 58,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Very High",
+   "size": "low",
+   "usecase": "RAG",
+   "name": "Gen AILowVery HighLowRAG",
+   "req_day": 960.0,
+   "gpu_hours_day": 2.570323503127793,
+   "kwh_year": 32.48789654149441,
+   "emb": {
+    "ghg": 1.2949570516,
+    "water": 0.4473822748,
+    "pe": 18.6329750993,
+    "res": 7.6635e-06
+   }
+  },
+  {
+   "id": 59,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Very High",
+   "size": "medium",
+   "usecase": "RAG",
+   "name": "Gen AILowVery HighMediumRAG",
+   "req_day": 960.0,
+   "gpu_hours_day": 43.96177777777777,
+   "kwh_year": 551.1646150484028,
+   "emb": {
+    "ghg": 21.2320578876,
+    "water": 7.2614746531,
+    "pe": 313.964808599,
+    "res": 0.0001094483
+   }
+  },
+  {
+   "id": 60,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Very High",
+   "size": "high",
+   "usecase": "RAG",
+   "name": "Gen AILowVery HighHighRAG",
+   "req_day": 960.0,
+   "gpu_hours_day": 498.47637071172545,
+   "kwh_year": 6246.6914262642385,
+   "emb": {
+    "ghg": 240.158969965,
+    "water": 82.0862054539,
+    "pe": 3556.968236139,
+    "res": 0.0012271347
+   }
+  },
+  {
+   "id": 61,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Low",
+   "size": "low",
+   "usecase": "RAG",
+   "name": "Gen AIMediumLowLowRAG",
+   "req_day": 20.0,
+   "gpu_hours_day": 0.05354840631516235,
+   "kwh_year": 0.6768311779478001,
+   "emb": {
+    "ghg": 0.0269782719,
+    "water": 0.0093204641,
+    "pe": 0.3881869812,
+    "res": 1.597e-07
+   }
+  },
+  {
+   "id": 62,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Low",
+   "size": "medium",
+   "usecase": "RAG",
+   "name": "Gen AIMediumLowMediumRAG",
+   "req_day": 20.0,
+   "gpu_hours_day": 0.9158703703703702,
+   "kwh_year": 11.482596146841727,
+   "emb": {
+    "ghg": 0.4423345393,
+    "water": 0.1512807219,
+    "pe": 6.5409335125,
+    "res": 2.2802e-06
+   }
+  },
+  {
+   "id": 63,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Low",
+   "size": "high",
+   "usecase": "RAG",
+   "name": "Gen AIMediumLowHighRAG",
+   "req_day": 20.0,
+   "gpu_hours_day": 10.384924389827614,
+   "kwh_year": 130.1394047138383,
+   "emb": {
+    "ghg": 5.0033118743,
+    "water": 1.7101292803,
+    "pe": 74.1035049196,
+    "res": 2.55653e-05
+   }
+  },
+  {
+   "id": 64,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Medium",
+   "size": "low",
+   "usecase": "RAG",
+   "name": "Gen AIMediumMediumLowRAG",
+   "req_day": 100.0,
+   "gpu_hours_day": 0.2677420315758117,
+   "kwh_year": 3.3841558897390005,
+   "emb": {
+    "ghg": 0.1348913595,
+    "water": 0.0466023203,
+    "pe": 1.9409349062,
+    "res": 7.983e-07
+   }
+  },
+  {
+   "id": 65,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Medium",
+   "size": "medium",
+   "usecase": "RAG",
+   "name": "Gen AIMediumMediumMediumRAG",
+   "req_day": 100.0,
+   "gpu_hours_day": 4.579351851851851,
+   "kwh_year": 57.41298073420863,
+   "emb": {
+    "ghg": 2.2116726966,
+    "water": 0.7564036097,
+    "pe": 32.7046675624,
+    "res": 1.14009e-05
+   }
+  },
+  {
+   "id": 66,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Medium",
+   "size": "high",
+   "usecase": "RAG",
+   "name": "Gen AIMediumMediumHighRAG",
+   "req_day": 100.0,
+   "gpu_hours_day": 51.924621949138064,
+   "kwh_year": 650.6970235691915,
+   "emb": {
+    "ghg": 25.0165593713,
+    "water": 8.5506464014,
+    "pe": 370.5175245978,
+    "res": 0.0001278265
+   }
+  },
+  {
+   "id": 67,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "High",
+   "size": "low",
+   "usecase": "RAG",
+   "name": "Gen AIMediumHighLowRAG",
+   "req_day": 800.0,
+   "gpu_hours_day": 2.141936252606494,
+   "kwh_year": 27.073247117912004,
+   "emb": {
+    "ghg": 1.0791308763,
+    "water": 0.3728185623,
+    "pe": 15.5274792494,
+    "res": 6.3863e-06
+   }
+  },
+  {
+   "id": 68,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "High",
+   "size": "medium",
+   "usecase": "RAG",
+   "name": "Gen AIMediumHighMediumRAG",
+   "req_day": 800.0,
+   "gpu_hours_day": 36.63481481481481,
+   "kwh_year": 459.30384587366905,
+   "emb": {
+    "ghg": 17.693381573,
+    "water": 6.0512288776,
+    "pe": 261.6373404992,
+    "res": 9.12069e-05
+   }
+  },
+  {
+   "id": 69,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "High",
+   "size": "high",
+   "usecase": "RAG",
+   "name": "Gen AIMediumHighHighRAG",
+   "req_day": 800.0,
+   "gpu_hours_day": 415.3969755931045,
+   "kwh_year": 5205.576188553532,
+   "emb": {
+    "ghg": 200.1324749708,
+    "water": 68.4051712116,
+    "pe": 2964.1401967825,
+    "res": 0.0010226123
+   }
+  },
+  {
+   "id": 70,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Very High",
+   "size": "low",
+   "usecase": "RAG",
+   "name": "Gen AIMediumVery HighLowRAG",
+   "req_day": 9600.0,
+   "gpu_hours_day": 25.70323503127793,
+   "kwh_year": 324.87896541494416,
+   "emb": {
+    "ghg": 12.9495705161,
+    "water": 4.4738227481,
+    "pe": 186.329750993,
+    "res": 7.66354e-05
+   }
+  },
+  {
+   "id": 71,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Very High",
+   "size": "medium",
+   "usecase": "RAG",
+   "name": "Gen AIMediumVery HighMediumRAG",
+   "req_day": 9600.0,
+   "gpu_hours_day": 439.6177777777777,
+   "kwh_year": 5511.646150484028,
+   "emb": {
+    "ghg": 212.3205788757,
+    "water": 72.6147465314,
+    "pe": 3139.6480859901,
+    "res": 0.0010944832
+   }
+  },
+  {
+   "id": 72,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Very High",
+   "size": "high",
+   "usecase": "RAG",
+   "name": "Gen AIMediumVery HighHighRAG",
+   "req_day": 9600.0,
+   "gpu_hours_day": 4984.763707117254,
+   "kwh_year": 62466.91426264238,
+   "emb": {
+    "ghg": 2401.5896996495,
+    "water": 820.8620545392,
+    "pe": 35569.6823613903,
+    "res": 0.0122713471
+   }
+  },
+  {
+   "id": 73,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Low",
+   "size": "low",
+   "usecase": "RAG",
+   "name": "Gen AIHighLowLowRAG",
+   "req_day": 200.0,
+   "gpu_hours_day": 0.5354840631516234,
+   "kwh_year": 6.768311779478001,
+   "emb": {
+    "ghg": 0.2697827191,
+    "water": 0.0932046406,
+    "pe": 3.8818698124,
+    "res": 1.5966e-06
+   }
+  },
+  {
+   "id": 74,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Low",
+   "size": "medium",
+   "usecase": "RAG",
+   "name": "Gen AIHighLowMediumRAG",
+   "req_day": 200.0,
+   "gpu_hours_day": 9.158703703703702,
+   "kwh_year": 114.82596146841726,
+   "emb": {
+    "ghg": 4.4233453932,
+    "water": 1.5128072194,
+    "pe": 65.4093351248,
+    "res": 2.28017e-05
+   }
+  },
+  {
+   "id": 75,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Low",
+   "size": "high",
+   "usecase": "RAG",
+   "name": "Gen AIHighLowHighRAG",
+   "req_day": 200.0,
+   "gpu_hours_day": 103.84924389827613,
+   "kwh_year": 1301.394047138383,
+   "emb": {
+    "ghg": 50.0331187427,
+    "water": 17.1012928029,
+    "pe": 741.0350491956,
+    "res": 0.0002556531
+   }
+  },
+  {
+   "id": 76,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Medium",
+   "size": "low",
+   "usecase": "RAG",
+   "name": "Gen AIHighMediumLowRAG",
+   "req_day": 1000.0,
+   "gpu_hours_day": 2.677420315758117,
+   "kwh_year": 33.84155889739001,
+   "emb": {
+    "ghg": 1.3489135954,
+    "water": 0.4660232029,
+    "pe": 19.4093490618,
+    "res": 7.9829e-06
+   }
+  },
+  {
+   "id": 77,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Medium",
+   "size": "medium",
+   "usecase": "RAG",
+   "name": "Gen AIHighMediumMediumRAG",
+   "req_day": 1000.0,
+   "gpu_hours_day": 45.79351851851852,
+   "kwh_year": 574.1298073420863,
+   "emb": {
+    "ghg": 22.1167269662,
+    "water": 7.564036097,
+    "pe": 327.046675624,
+    "res": 0.0001140087
+   }
+  },
+  {
+   "id": 78,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Medium",
+   "size": "high",
+   "usecase": "RAG",
+   "name": "Gen AIHighMediumHighRAG",
+   "req_day": 1000.0,
+   "gpu_hours_day": 519.2462194913807,
+   "kwh_year": 6506.970235691914,
+   "emb": {
+    "ghg": 250.1655937135,
+    "water": 85.5064640145,
+    "pe": 3705.1752459782,
+    "res": 0.0012782653
+   }
+  },
+  {
+   "id": 79,
+   "ai": "genai",
+   "users": "High",
+   "usage": "High",
+   "size": "low",
+   "usecase": "RAG",
+   "name": "Gen AIHighHighLowRAG",
+   "req_day": 8000.0,
+   "gpu_hours_day": 21.419362526064937,
+   "kwh_year": 270.73247117912007,
+   "emb": {
+    "ghg": 10.7913087634,
+    "water": 3.7281856234,
+    "pe": 155.2747924942,
+    "res": 6.38629e-05
+   }
+  },
+  {
+   "id": 80,
+   "ai": "genai",
+   "users": "High",
+   "usage": "High",
+   "size": "medium",
+   "usecase": "RAG",
+   "name": "Gen AIHighHighMediumRAG",
+   "req_day": 8000.0,
+   "gpu_hours_day": 366.34814814814814,
+   "kwh_year": 4593.038458736691,
+   "emb": {
+    "ghg": 176.9338157298,
+    "water": 60.5122887762,
+    "pe": 2616.3734049917,
+    "res": 0.0009120693
+   }
+  },
+  {
+   "id": 81,
+   "ai": "genai",
+   "users": "High",
+   "usage": "High",
+   "size": "high",
+   "usecase": "RAG",
+   "name": "Gen AIHighHighHighRAG",
+   "req_day": 8000.0,
+   "gpu_hours_day": 4153.969755931045,
+   "kwh_year": 52055.761885535314,
+   "emb": {
+    "ghg": 2001.3247497079,
+    "water": 684.051712116,
+    "pe": 29641.4019678252,
+    "res": 0.0102261226
+   }
+  },
+  {
+   "id": 82,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Very High",
+   "size": "low",
+   "usecase": "RAG",
+   "name": "Gen AIHighVery HighLowRAG",
+   "req_day": 96000.0,
+   "gpu_hours_day": 257.0323503127793,
+   "kwh_year": 3248.789654149441,
+   "emb": {
+    "ghg": 129.4957051606,
+    "water": 44.7382274809,
+    "pe": 1863.2975099302,
+    "res": 0.0007663543
+   }
+  },
+  {
+   "id": 83,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Very High",
+   "size": "medium",
+   "usecase": "RAG",
+   "name": "Gen AIHighVery HighMediumRAG",
+   "req_day": 96000.0,
+   "gpu_hours_day": 4396.177777777777,
+   "kwh_year": 55116.461504840285,
+   "emb": {
+    "ghg": 2123.205788757,
+    "water": 726.1474653144,
+    "pe": 31396.4808599009,
+    "res": 0.0109448317
+   }
+  },
+  {
+   "id": 84,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Very High",
+   "size": "high",
+   "usecase": "RAG",
+   "name": "Gen AIHighVery HighHighRAG",
+   "req_day": 96000.0,
+   "gpu_hours_day": 49847.63707117255,
+   "kwh_year": 624669.1426264239,
+   "emb": {
+    "ghg": 24015.8969964952,
+    "water": 8208.620545392,
+    "pe": 355696.823613903,
+    "res": 0.1227134708
+   }
+  },
+  {
+   "id": 85,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Low",
+   "size": "low",
+   "usecase": "RAG",
+   "name": "Gen AIVery HighLowLowRAG",
+   "req_day": 2000.0,
+   "gpu_hours_day": 5.354840631516234,
+   "kwh_year": 67.68311779478002,
+   "emb": {
+    "ghg": 2.6978271908,
+    "water": 0.9320464059,
+    "pe": 38.8186981235,
+    "res": 1.59657e-05
+   }
+  },
+  {
+   "id": 86,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Low",
+   "size": "medium",
+   "usecase": "RAG",
+   "name": "Gen AIVery HighLowMediumRAG",
+   "req_day": 2000.0,
+   "gpu_hours_day": 91.58703703703704,
+   "kwh_year": 1148.2596146841727,
+   "emb": {
+    "ghg": 44.2334539324,
+    "water": 15.128072194,
+    "pe": 654.0933512479,
+    "res": 0.0002280173
+   }
+  },
+  {
+   "id": 87,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Low",
+   "size": "high",
+   "usecase": "RAG",
+   "name": "Gen AIVery HighLowHighRAG",
+   "req_day": 2000.0,
+   "gpu_hours_day": 1038.4924389827613,
+   "kwh_year": 13013.940471383828,
+   "emb": {
+    "ghg": 500.331187427,
+    "water": 171.012928029,
+    "pe": 7410.3504919563,
+    "res": 0.0025565306
+   }
+  },
+  {
+   "id": 88,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Medium",
+   "size": "low",
+   "usecase": "RAG",
+   "name": "Gen AIVery HighMediumLowRAG",
+   "req_day": 10000.0,
+   "gpu_hours_day": 26.774203157581173,
+   "kwh_year": 338.41558897390007,
+   "emb": {
+    "ghg": 13.4891359542,
+    "water": 4.6602320293,
+    "pe": 194.0934906177,
+    "res": 7.98286e-05
+   }
+  },
+  {
+   "id": 89,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Medium",
+   "size": "medium",
+   "usecase": "RAG",
+   "name": "Gen AIVery HighMediumMediumRAG",
+   "req_day": 10000.0,
+   "gpu_hours_day": 457.93518518518516,
+   "kwh_year": 5741.298073420864,
+   "emb": {
+    "ghg": 221.1672696622,
+    "water": 75.6403609702,
+    "pe": 3270.4667562397,
+    "res": 0.0011400866
+   }
+  },
+  {
+   "id": 90,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Medium",
+   "size": "high",
+   "usecase": "RAG",
+   "name": "Gen AIVery HighMediumHighRAG",
+   "req_day": 10000.0,
+   "gpu_hours_day": 5192.462194913807,
+   "kwh_year": 65069.70235691916,
+   "emb": {
+    "ghg": 2501.6559371349,
+    "water": 855.064640145,
+    "pe": 37051.7524597816,
+    "res": 0.0127826532
+   }
+  },
+  {
+   "id": 91,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "High",
+   "size": "low",
+   "usecase": "RAG",
+   "name": "Gen AIVery HighHighLowRAG",
+   "req_day": 80000.0,
+   "gpu_hours_day": 214.19362526064938,
+   "kwh_year": 2707.3247117912006,
+   "emb": {
+    "ghg": 107.9130876339,
+    "water": 37.2818562341,
+    "pe": 1552.7479249418,
+    "res": 0.0006386286
+   }
+  },
+  {
+   "id": 92,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "High",
+   "size": "medium",
+   "usecase": "RAG",
+   "name": "Gen AIVery HighHighMediumRAG",
+   "req_day": 80000.0,
+   "gpu_hours_day": 3663.4814814814813,
+   "kwh_year": 45930.38458736691,
+   "emb": {
+    "ghg": 1769.3381572975,
+    "water": 605.122887762,
+    "pe": 26163.7340499174,
+    "res": 0.0091206931
+   }
+  },
+  {
+   "id": 93,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "High",
+   "size": "high",
+   "usecase": "RAG",
+   "name": "Gen AIVery HighHighHighRAG",
+   "req_day": 80000.0,
+   "gpu_hours_day": 41539.69755931046,
+   "kwh_year": 520557.61885535327,
+   "emb": {
+    "ghg": 20013.2474970794,
+    "water": 6840.51712116,
+    "pe": 296414.0196782525,
+    "res": 0.1022612257
+   }
+  },
+  {
+   "id": 94,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Very High",
+   "size": "low",
+   "usecase": "RAG",
+   "name": "Gen AIVery HighVery HighLowRAG",
+   "req_day": 960000.0,
+   "gpu_hours_day": 2570.3235031277923,
+   "kwh_year": 32487.896541494407,
+   "emb": {
+    "ghg": 1294.9570516063,
+    "water": 447.3822748087,
+    "pe": 18632.9750993019,
+    "res": 0.0076635428
+   }
+  },
+  {
+   "id": 95,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Very High",
+   "size": "medium",
+   "usecase": "RAG",
+   "name": "Gen AIVery HighVery HighMediumRAG",
+   "req_day": 960000.0,
+   "gpu_hours_day": 43961.77777777777,
+   "kwh_year": 551164.6150484027,
+   "emb": {
+    "ghg": 21232.0578875703,
+    "water": 7261.4746531438,
+    "pe": 313964.8085990092,
+    "res": 0.1094483169
+   }
+  },
+  {
+   "id": 96,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Very High",
+   "size": "high",
+   "usecase": "RAG",
+   "name": "Gen AIVery HighVery HighHighRAG",
+   "req_day": 960000.0,
+   "gpu_hours_day": 498476.3707117255,
+   "kwh_year": 6246691.426264239,
+   "emb": {
+    "ghg": 240158.9699649523,
+    "water": 82086.2054539197,
+    "pe": 3556968.236139029,
+    "res": 1.227134708
+   }
+  },
+  {
+   "id": 97,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Low",
+   "size": "low",
+   "usecase": "Agents",
+   "name": "Gen AILowLowLowAgents",
+   "req_day": 2.0,
+   "gpu_hours_day": 0.017211326148121455,
+   "kwh_year": 0.21602362415465534,
+   "emb": {
+    "ghg": 0.0083331551,
+    "water": 0.0028506818,
+    "pe": 0.123121807,
+    "res": 4.54e-08
+   }
+  },
+  {
+   "id": 98,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Low",
+   "size": "medium",
+   "usecase": "Agents",
+   "name": "Gen AILowLowMediumAgents",
+   "req_day": 2.0,
+   "gpu_hours_day": 0.29613047617888066,
+   "kwh_year": 3.7111622222515117,
+   "emb": {
+    "ghg": 0.1426806749,
+    "water": 0.0487679101,
+    "pe": 2.1132355979,
+    "res": 7.313e-07
+   }
+  },
+  {
+   "id": 99,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Low",
+   "size": "high",
+   "usecase": "Agents",
+   "name": "Gen AILowLowHighAgents",
+   "req_day": 2.0,
+   "gpu_hours_day": 3.3248544907046385,
+   "kwh_year": 41.66413248257403,
+   "emb": {
+    "ghg": 1.6015319556,
+    "water": 0.5473733731,
+    "pe": 23.7234600282,
+    "res": 8.1791e-06
+   }
+  },
+  {
+   "id": 100,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Medium",
+   "size": "low",
+   "usecase": "Agents",
+   "name": "Gen AILowMediumLowAgents",
+   "req_day": 10.0,
+   "gpu_hours_day": 0.08605663074060728,
+   "kwh_year": 1.0801181207732768,
+   "emb": {
+    "ghg": 0.0416657757,
+    "water": 0.0142534091,
+    "pe": 0.6156090349,
+    "res": 2.269e-07
+   }
+  },
+  {
+   "id": 101,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Medium",
+   "size": "medium",
+   "usecase": "Agents",
+   "name": "Gen AILowMediumMediumAgents",
+   "req_day": 10.0,
+   "gpu_hours_day": 1.4806523808944032,
+   "kwh_year": 18.55581111125756,
+   "emb": {
+    "ghg": 0.7134033743,
+    "water": 0.2438395505,
+    "pe": 10.5661779893,
+    "res": 3.6563e-06
+   }
+  },
+  {
+   "id": 102,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Medium",
+   "size": "high",
+   "usecase": "Agents",
+   "name": "Gen AILowMediumHighAgents",
+   "req_day": 10.0,
+   "gpu_hours_day": 16.624272453523194,
+   "kwh_year": 208.32066241287018,
+   "emb": {
+    "ghg": 8.0076597782,
+    "water": 2.7368668655,
+    "pe": 118.6173001412,
+    "res": 4.08956e-05
+   }
+  },
+  {
+   "id": 103,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "High",
+   "size": "low",
+   "usecase": "Agents",
+   "name": "Gen AILowHighLowAgents",
+   "req_day": 80.0,
+   "gpu_hours_day": 0.6884530459248582,
+   "kwh_year": 8.640944966186215,
+   "emb": {
+    "ghg": 0.3333262057,
+    "water": 0.114027273,
+    "pe": 4.9248722793,
+    "res": 1.815e-06
+   }
+  },
+  {
+   "id": 104,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "High",
+   "size": "medium",
+   "usecase": "Agents",
+   "name": "Gen AILowHighMediumAgents",
+   "req_day": 80.0,
+   "gpu_hours_day": 11.845219047155226,
+   "kwh_year": 148.4464888900605,
+   "emb": {
+    "ghg": 5.7072269944,
+    "water": 1.9507164038,
+    "pe": 84.5294239147,
+    "res": 2.92503e-05
+   }
+  },
+  {
+   "id": 105,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "High",
+   "size": "high",
+   "usecase": "Agents",
+   "name": "Gen AILowHighHighAgents",
+   "req_day": 80.0,
+   "gpu_hours_day": 132.99417962818555,
+   "kwh_year": 1666.5652993029614,
+   "emb": {
+    "ghg": 64.0612782256,
+    "water": 21.8949349244,
+    "pe": 948.9384011294,
+    "res": 0.000327165
+   }
+  },
+  {
+   "id": 106,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Very High",
+   "size": "low",
+   "usecase": "Agents",
+   "name": "Gen AILowVery HighLowAgents",
+   "req_day": 960.0,
+   "gpu_hours_day": 8.261436551098297,
+   "kwh_year": 103.69133959423453,
+   "emb": {
+    "ghg": 3.9999144686,
+    "water": 1.3683272756,
+    "pe": 59.0984673511,
+    "res": 2.17799e-05
+   }
+  },
+  {
+   "id": 107,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Very High",
+   "size": "medium",
+   "usecase": "Agents",
+   "name": "Gen AILowVery HighMediumAgents",
+   "req_day": 960.0,
+   "gpu_hours_day": 142.1426285658627,
+   "kwh_year": 1781.3578666807257,
+   "emb": {
+    "ghg": 68.4867239324,
+    "water": 23.4085968457,
+    "pe": 1014.3530869759,
+    "res": 0.0003510041
+   }
+  },
+  {
+   "id": 108,
+   "ai": "genai",
+   "users": "Low",
+   "usage": "Very High",
+   "size": "high",
+   "usecase": "Agents",
+   "name": "Gen AILowVery HighHighAgents",
+   "req_day": 960.0,
+   "gpu_hours_day": 1595.9301555382267,
+   "kwh_year": 19998.78359163554,
+   "emb": {
+    "ghg": 768.7353387066,
+    "water": 262.7392190927,
+    "pe": 11387.2608135524,
+    "res": 0.0039259796
+   }
+  },
+  {
+   "id": 109,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Low",
+   "size": "low",
+   "usecase": "Agents",
+   "name": "Gen AIMediumLowLowAgents",
+   "req_day": 20.0,
+   "gpu_hours_day": 0.17211326148121456,
+   "kwh_year": 2.1602362415465537,
+   "emb": {
+    "ghg": 0.0833315514,
+    "water": 0.0285068182,
+    "pe": 1.2312180698,
+    "res": 4.537e-07
+   }
+  },
+  {
+   "id": 110,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Low",
+   "size": "medium",
+   "usecase": "Agents",
+   "name": "Gen AIMediumLowMediumAgents",
+   "req_day": 20.0,
+   "gpu_hours_day": 2.9613047617888064,
+   "kwh_year": 37.11162222251512,
+   "emb": {
+    "ghg": 1.4268067486,
+    "water": 0.487679101,
+    "pe": 21.1323559787,
+    "res": 7.3126e-06
+   }
+  },
+  {
+   "id": 111,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Low",
+   "size": "high",
+   "usecase": "Agents",
+   "name": "Gen AIMediumLowHighAgents",
+   "req_day": 20.0,
+   "gpu_hours_day": 33.24854490704639,
+   "kwh_year": 416.64132482574036,
+   "emb": {
+    "ghg": 16.0153195564,
+    "water": 5.4737337311,
+    "pe": 237.2346002823,
+    "res": 8.17912e-05
+   }
+  },
+  {
+   "id": 112,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Medium",
+   "size": "low",
+   "usecase": "Agents",
+   "name": "Gen AIMediumMediumLowAgents",
+   "req_day": 100.0,
+   "gpu_hours_day": 0.8605663074060727,
+   "kwh_year": 10.801181207732766,
+   "emb": {
+    "ghg": 0.4166577571,
+    "water": 0.1425340912,
+    "pe": 6.1560903491,
+    "res": 2.2687e-06
+   }
+  },
+  {
+   "id": 113,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Medium",
+   "size": "medium",
+   "usecase": "Agents",
+   "name": "Gen AIMediumMediumMediumAgents",
+   "req_day": 100.0,
+   "gpu_hours_day": 14.806523808944034,
+   "kwh_year": 185.55811111257563,
+   "emb": {
+    "ghg": 7.134033743,
+    "water": 2.4383955048,
+    "pe": 105.6617798933,
+    "res": 3.65629e-05
+   }
+  },
+  {
+   "id": 114,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Medium",
+   "size": "high",
+   "usecase": "Agents",
+   "name": "Gen AIMediumMediumHighAgents",
+   "req_day": 100.0,
+   "gpu_hours_day": 166.24272453523193,
+   "kwh_year": 2083.2066241287016,
+   "emb": {
+    "ghg": 80.0765977819,
+    "water": 27.3686686555,
+    "pe": 1186.1730014117,
+    "res": 0.0004089562
+   }
+  },
+  {
+   "id": 115,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "High",
+   "size": "low",
+   "usecase": "Agents",
+   "name": "Gen AIMediumHighLowAgents",
+   "req_day": 800.0,
+   "gpu_hours_day": 6.884530459248581,
+   "kwh_year": 86.40944966186213,
+   "emb": {
+    "ghg": 3.3332620572,
+    "water": 1.1402727297,
+    "pe": 49.2487227926,
+    "res": 1.81499e-05
+   }
+  },
+  {
+   "id": 116,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "High",
+   "size": "medium",
+   "usecase": "Agents",
+   "name": "Gen AIMediumHighMediumAgents",
+   "req_day": 800.0,
+   "gpu_hours_day": 118.45219047155227,
+   "kwh_year": 1484.464888900605,
+   "emb": {
+    "ghg": 57.0722699437,
+    "water": 19.507164038,
+    "pe": 845.2942391466,
+    "res": 0.0002925034
+   }
+  },
+  {
+   "id": 117,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "High",
+   "size": "high",
+   "usecase": "Agents",
+   "name": "Gen AIMediumHighHighAgents",
+   "req_day": 800.0,
+   "gpu_hours_day": 1329.9417962818554,
+   "kwh_year": 16665.652993029613,
+   "emb": {
+    "ghg": 640.6127822555,
+    "water": 218.9493492439,
+    "pe": 9489.3840112936,
+    "res": 0.0032716497
+   }
+  },
+  {
+   "id": 118,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Very High",
+   "size": "low",
+   "usecase": "Agents",
+   "name": "Gen AIMediumVery HighLowAgents",
+   "req_day": 9600.0,
+   "gpu_hours_day": 82.61436551098298,
+   "kwh_year": 1036.9133959423457,
+   "emb": {
+    "ghg": 39.9991446863,
+    "water": 13.6832727559,
+    "pe": 590.9846735112,
+    "res": 0.0002177992
+   }
+  },
+  {
+   "id": 119,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Very High",
+   "size": "medium",
+   "usecase": "Agents",
+   "name": "Gen AIMediumVery HighMediumAgents",
+   "req_day": 9600.0,
+   "gpu_hours_day": 1421.4262856586272,
+   "kwh_year": 17813.578666807258,
+   "emb": {
+    "ghg": 684.867239324,
+    "water": 234.0859684565,
+    "pe": 10143.5308697588,
+    "res": 0.0035100408
+   }
+  },
+  {
+   "id": 120,
+   "ai": "genai",
+   "users": "Medium",
+   "usage": "Very High",
+   "size": "high",
+   "usecase": "Agents",
+   "name": "Gen AIMediumVery HighHighAgents",
+   "req_day": 9600.0,
+   "gpu_hours_day": 15959.301555382264,
+   "kwh_year": 199987.83591635537,
+   "emb": {
+    "ghg": 7687.3533870664,
+    "water": 2627.3921909267,
+    "pe": 113872.6081355235,
+    "res": 0.0392597958
+   }
+  },
+  {
+   "id": 121,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Low",
+   "size": "low",
+   "usecase": "Agents",
+   "name": "Gen AIHighLowLowAgents",
+   "req_day": 200.0,
+   "gpu_hours_day": 1.7211326148121453,
+   "kwh_year": 21.60236241546553,
+   "emb": {
+    "ghg": 0.8333155143,
+    "water": 0.2850681824,
+    "pe": 12.3121806981,
+    "res": 4.5375e-06
+   }
+  },
+  {
+   "id": 122,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Low",
+   "size": "medium",
+   "usecase": "Agents",
+   "name": "Gen AIHighLowMediumAgents",
+   "req_day": 200.0,
+   "gpu_hours_day": 29.613047617888068,
+   "kwh_year": 371.11622222515126,
+   "emb": {
+    "ghg": 14.2680674859,
+    "water": 4.8767910095,
+    "pe": 211.3235597866,
+    "res": 7.31259e-05
+   }
+  },
+  {
+   "id": 123,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Low",
+   "size": "high",
+   "usecase": "Agents",
+   "name": "Gen AIHighLowHighAgents",
+   "req_day": 200.0,
+   "gpu_hours_day": 332.48544907046386,
+   "kwh_year": 4166.413248257403,
+   "emb": {
+    "ghg": 160.1531955639,
+    "water": 54.737337311,
+    "pe": 2372.3460028234,
+    "res": 0.0008179124
+   }
+  },
+  {
+   "id": 124,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Medium",
+   "size": "low",
+   "usecase": "Agents",
+   "name": "Gen AIHighMediumLowAgents",
+   "req_day": 1000.0,
+   "gpu_hours_day": 8.605663074060727,
+   "kwh_year": 108.01181207732766,
+   "emb": {
+    "ghg": 4.1665775715,
+    "water": 1.4253409121,
+    "pe": 61.5609034907,
+    "res": 2.26874e-05
+   }
+  },
+  {
+   "id": 125,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Medium",
+   "size": "medium",
+   "usecase": "Agents",
+   "name": "Gen AIHighMediumMediumAgents",
+   "req_day": 1000.0,
+   "gpu_hours_day": 148.06523808944033,
+   "kwh_year": 1855.5811111257558,
+   "emb": {
+    "ghg": 71.3403374296,
+    "water": 24.3839550476,
+    "pe": 1056.6177989332,
+    "res": 0.0003656293
+   }
+  },
+  {
+   "id": 126,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Medium",
+   "size": "high",
+   "usecase": "Agents",
+   "name": "Gen AIHighMediumHighAgents",
+   "req_day": 1000.0,
+   "gpu_hours_day": 1662.4272453523192,
+   "kwh_year": 20832.06624128702,
+   "emb": {
+    "ghg": 800.7659778194,
+    "water": 273.6866865549,
+    "pe": 11861.730014117,
+    "res": 0.0040895621
+   }
+  },
+  {
+   "id": 127,
+   "ai": "genai",
+   "users": "High",
+   "usage": "High",
+   "size": "low",
+   "usecase": "Agents",
+   "name": "Gen AIHighHighLowAgents",
+   "req_day": 8000.0,
+   "gpu_hours_day": 68.84530459248582,
+   "kwh_year": 864.0944966186213,
+   "emb": {
+    "ghg": 33.332620572,
+    "water": 11.4027272966,
+    "pe": 492.487227926,
+    "res": 0.0001814993
+   }
+  },
+  {
+   "id": 128,
+   "ai": "genai",
+   "users": "High",
+   "usage": "High",
+   "size": "medium",
+   "usecase": "Agents",
+   "name": "Gen AIHighHighMediumAgents",
+   "req_day": 8000.0,
+   "gpu_hours_day": 1184.5219047155226,
+   "kwh_year": 14844.648889006046,
+   "emb": {
+    "ghg": 570.7226994366,
+    "water": 195.0716403805,
+    "pe": 8452.9423914657,
+    "res": 0.002925034
+   }
+  },
+  {
+   "id": 129,
+   "ai": "genai",
+   "users": "High",
+   "usage": "High",
+   "size": "high",
+   "usecase": "Agents",
+   "name": "Gen AIHighHighHighAgents",
+   "req_day": 8000.0,
+   "gpu_hours_day": 13299.417962818554,
+   "kwh_year": 166656.52993029615,
+   "emb": {
+    "ghg": 6406.1278225553,
+    "water": 2189.493492439,
+    "pe": 94893.8401129363,
+    "res": 0.0327164965
+   }
+  },
+  {
+   "id": 130,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Very High",
+   "size": "low",
+   "usecase": "Agents",
+   "name": "Gen AIHighVery HighLowAgents",
+   "req_day": 96000.0,
+   "gpu_hours_day": 826.1436551098298,
+   "kwh_year": 10369.133959423454,
+   "emb": {
+    "ghg": 399.9914468635,
+    "water": 136.8327275591,
+    "pe": 5909.8467351116,
+    "res": 0.0021779921
+   }
+  },
+  {
+   "id": 131,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Very High",
+   "size": "medium",
+   "usecase": "Agents",
+   "name": "Gen AIHighVery HighMediumAgents",
+   "req_day": 96000.0,
+   "gpu_hours_day": 14214.26285658627,
+   "kwh_year": 178135.7866680725,
+   "emb": {
+    "ghg": 6848.6723932398,
+    "water": 2340.8596845654,
+    "pe": 101435.3086975884,
+    "res": 0.0351004084
+   }
+  },
+  {
+   "id": 132,
+   "ai": "genai",
+   "users": "High",
+   "usage": "Very High",
+   "size": "high",
+   "usecase": "Agents",
+   "name": "Gen AIHighVery HighHighAgents",
+   "req_day": 96000.0,
+   "gpu_hours_day": 159593.01555382265,
+   "kwh_year": 1999878.3591635542,
+   "emb": {
+    "ghg": 76873.5338706636,
+    "water": 26273.9219092674,
+    "pe": 1138726.0813552353,
+    "res": 0.3925979584
+   }
+  },
+  {
+   "id": 133,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Low",
+   "size": "low",
+   "usecase": "Agents",
+   "name": "Gen AIVery HighLowLowAgents",
+   "req_day": 2000.0,
+   "gpu_hours_day": 17.211326148121454,
+   "kwh_year": 216.02362415465532,
+   "emb": {
+    "ghg": 8.333155143,
+    "water": 2.8506818241,
+    "pe": 123.1218069815,
+    "res": 4.53748e-05
+   }
+  },
+  {
+   "id": 134,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Low",
+   "size": "medium",
+   "usecase": "Agents",
+   "name": "Gen AIVery HighLowMediumAgents",
+   "req_day": 2000.0,
+   "gpu_hours_day": 296.13047617888066,
+   "kwh_year": 3711.1622222515116,
+   "emb": {
+    "ghg": 142.6806748592,
+    "water": 48.7679100951,
+    "pe": 2113.2355978664,
+    "res": 0.0007312585
+   }
+  },
+  {
+   "id": 135,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Low",
+   "size": "high",
+   "usecase": "Agents",
+   "name": "Gen AIVery HighLowHighAgents",
+   "req_day": 2000.0,
+   "gpu_hours_day": 3324.8544907046385,
+   "kwh_year": 41664.13248257404,
+   "emb": {
+    "ghg": 1601.5319556388,
+    "water": 547.3733731097,
+    "pe": 23723.4600282341,
+    "res": 0.0081791241
+   }
+  },
+  {
+   "id": 136,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Medium",
+   "size": "low",
+   "usecase": "Agents",
+   "name": "Gen AIVery HighMediumLowAgents",
+   "req_day": 10000.0,
+   "gpu_hours_day": 86.05663074060726,
+   "kwh_year": 1080.1181207732764,
+   "emb": {
+    "ghg": 41.6657757149,
+    "water": 14.2534091207,
+    "pe": 615.6090349075,
+    "res": 0.0002268742
+   }
+  },
+  {
+   "id": 137,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Medium",
+   "size": "medium",
+   "usecase": "Agents",
+   "name": "Gen AIVery HighMediumMediumAgents",
+   "req_day": 10000.0,
+   "gpu_hours_day": 1480.6523808944032,
+   "kwh_year": 18555.811111257557,
+   "emb": {
+    "ghg": 713.4033742958,
+    "water": 243.8395504756,
+    "pe": 10566.1779893321,
+    "res": 0.0036562925
+   }
+  },
+  {
+   "id": 138,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Medium",
+   "size": "high",
+   "usecase": "Agents",
+   "name": "Gen AIVery HighMediumHighAgents",
+   "req_day": 10000.0,
+   "gpu_hours_day": 16624.272453523194,
+   "kwh_year": 208320.6624128702,
+   "emb": {
+    "ghg": 8007.6597781941,
+    "water": 2736.8668655487,
+    "pe": 118617.3001411703,
+    "res": 0.0408956207
+   }
+  },
+  {
+   "id": 139,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "High",
+   "size": "low",
+   "usecase": "Agents",
+   "name": "Gen AIVery HighHighLowAgents",
+   "req_day": 80000.0,
+   "gpu_hours_day": 688.4530459248581,
+   "kwh_year": 8640.94496618621,
+   "emb": {
+    "ghg": 333.3262057195,
+    "water": 114.0272729659,
+    "pe": 4924.8722792596,
+    "res": 0.0018149934
+   }
+  },
+  {
+   "id": 140,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "High",
+   "size": "medium",
+   "usecase": "Agents",
+   "name": "Gen AIVery HighHighMediumAgents",
+   "req_day": 80000.0,
+   "gpu_hours_day": 11845.219047155226,
+   "kwh_year": 148446.48889006046,
+   "emb": {
+    "ghg": 5707.2269943665,
+    "water": 1950.7164038045,
+    "pe": 84529.423914657,
+    "res": 0.0292503403
+   }
+  },
+  {
+   "id": 141,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "High",
+   "size": "high",
+   "usecase": "Agents",
+   "name": "Gen AIVery HighHighHighAgents",
+   "req_day": 80000.0,
+   "gpu_hours_day": 132994.17962818555,
+   "kwh_year": 1666565.2993029617,
+   "emb": {
+    "ghg": 64061.278225553,
+    "water": 21894.9349243895,
+    "pe": 948938.4011293628,
+    "res": 0.3271649654
+   }
+  },
+  {
+   "id": 142,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Very High",
+   "size": "low",
+   "usecase": "Agents",
+   "name": "Gen AIVery HighVery HighLowAgents",
+   "req_day": 960000.0,
+   "gpu_hours_day": 8261.436551098297,
+   "kwh_year": 103691.33959423455,
+   "emb": {
+    "ghg": 3999.9144686346,
+    "water": 1368.3272755909,
+    "pe": 59098.4673511157,
+    "res": 0.0217799207
+   }
+  },
+  {
+   "id": 143,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Very High",
+   "size": "medium",
+   "usecase": "Agents",
+   "name": "Gen AIVery HighVery HighMediumAgents",
+   "req_day": 960000.0,
+   "gpu_hours_day": 142142.62856586272,
+   "kwh_year": 1781357.8666807257,
+   "emb": {
+    "ghg": 68486.7239323979,
+    "water": 23408.5968456541,
+    "pe": 1014353.0869758839,
+    "res": 0.3510040835
+   }
+  },
+  {
+   "id": 144,
+   "ai": "genai",
+   "users": "Very High",
+   "usage": "Very High",
+   "size": "high",
+   "usecase": "Agents",
+   "name": "Gen AIVery HighVery HighHighAgents",
+   "req_day": 960000.0,
+   "gpu_hours_day": 1595930.1555382265,
+   "kwh_year": 19998783.59163554,
+   "emb": {
+    "ghg": 768735.3387066353,
+    "water": 262739.2190926742,
+    "pe": 11387260.813552354,
+    "res": 3.9259795844
+   }
+  },
+  {
+   "id": 145,
+   "ai": "trad",
+   "users": "Low",
+   "usage": "Low",
+   "size": "na",
+   "usecase": "Tabular",
+   "name": "Classic AILowLowNATabular",
+   "req_day": 2.0,
+   "gpu_hours_day": 0.0,
+   "kwh_year": 0.4002997040060563,
+   "emb": {
+    "ghg": 0.0211145352,
+    "water": 0.0067658846,
+    "pe": 0.3152153645,
+    "res": 4.8798e-06
+   }
+  },
+  {
+   "id": 146,
+   "ai": "trad",
+   "users": "Low",
+   "usage": "Low",
+   "size": "na",
+   "usecase": "CV",
+   "name": "Classic AILowLowNACV",
+   "req_day": 2.0,
+   "gpu_hours_day": 0.0008576894127648116,
+   "kwh_year": 8.610592720922268,
+   "emb": {
+    "ghg": 0.2054682107,
+    "water": 0.072637466,
+    "pe": 2.7321495649,
+    "res": 4.8935e-06
+   }
+  },
+  {
+   "id": 147,
+   "ai": "trad",
+   "users": "Low",
+   "usage": "Low",
+   "size": "na",
+   "usecase": "NLP",
+   "name": "Classic AILowLowNANLP",
+   "req_day": 2.0,
+   "gpu_hours_day": 0.00011962867495385839,
+   "kwh_year": 0.1785660476077477,
+   "emb": {
+    "ghg": 0.0069563023,
+    "water": 0.002369736,
+    "pe": 0.1029923197,
+    "res": 1.273e-07
+   }
+  },
+  {
+   "id": 148,
+   "ai": "trad",
+   "users": "Low",
+   "usage": "Medium",
+   "size": "na",
+   "usecase": "Tabular",
+   "name": "Classic AILowMediumNATabular",
+   "req_day": 10.0,
+   "gpu_hours_day": 0.0,
+   "kwh_year": 0.4003607293577203,
+   "emb": {
+    "ghg": 0.0211193012,
+    "water": 0.0067676315,
+    "pe": 0.3152661786,
+    "res": 4.8804e-06
+   }
+  },
+  {
+   "id": 149,
+   "ai": "trad",
+   "users": "Low",
+   "usage": "Medium",
+   "size": "na",
+   "usecase": "CV",
+   "name": "Classic AILowMediumNACV",
+   "req_day": 10.0,
+   "gpu_hours_day": 0.004288447063824058,
+   "kwh_year": 9.216861503393043,
+   "emb": {
+    "ghg": 0.3327976738,
+    "water": 0.1271413903,
+    "pe": 3.3676992793,
+    "res": 7.08e-06
+   }
+  },
+  {
+   "id": 150,
+   "ai": "trad",
+   "users": "Low",
+   "usage": "Medium",
+   "size": "na",
+   "usecase": "NLP",
+   "name": "Classic AILowMediumNANLP",
+   "req_day": 10.0,
+   "gpu_hours_day": 0.000598143374769292,
+   "kwh_year": 0.1850127206922899,
+   "emb": {
+    "ghg": 0.0072414228,
+    "water": 0.0024704124,
+    "pe": 0.106815438,
+    "res": 1.325e-07
+   }
+  },
+  {
+   "id": 151,
+   "ai": "trad",
+   "users": "Low",
+   "usage": "High",
+   "size": "na",
+   "usecase": "Tabular",
+   "name": "Classic AILowHighNATabular",
+   "req_day": 80.0,
+   "gpu_hours_day": 0.0,
+   "kwh_year": 0.4008947011847804,
+   "emb": {
+    "ghg": 0.0211610036,
+    "water": 0.0067829168,
+    "pe": 0.3157108025,
+    "res": 4.8863e-06
+   }
+  },
+  {
+   "id": 152,
+   "ai": "trad",
+   "users": "Low",
+   "usage": "High",
+   "size": "na",
+   "usecase": "CV",
+   "name": "Classic AILowHighNACV",
+   "req_day": 80.0,
+   "gpu_hours_day": 0.034307576510592463,
+   "kwh_year": 14.521713350012323,
+   "emb": {
+    "ghg": 1.4469304751,
+    "water": 0.6040507281,
+    "pe": 8.9287592803,
+    "res": 2.62118e-05
+   }
+  },
+  {
+   "id": 153,
+   "ai": "trad",
+   "users": "Low",
+   "usage": "High",
+   "size": "na",
+   "usecase": "NLP",
+   "name": "Classic AILowHighNANLP",
+   "req_day": 80.0,
+   "gpu_hours_day": 0.004785146998154336,
+   "kwh_year": 0.24142111018203438,
+   "emb": {
+    "ghg": 0.0097362269,
+    "water": 0.0033513312,
+    "pe": 0.140267723,
+    "res": 1.777e-07
+   }
+  },
+  {
+   "id": 154,
+   "ai": "trad",
+   "users": "Low",
+   "usage": "Very High",
+   "size": "na",
+   "usecase": "Tabular",
+   "name": "Classic AILowVery HighNATabular",
+   "req_day": 960.0,
+   "gpu_hours_day": 0.0,
+   "kwh_year": 0.40760748986782125,
+   "emb": {
+    "ghg": 0.0216852619,
+    "water": 0.0069750755,
+    "pe": 0.3213003597,
+    "res": 4.96e-06
+   }
+  },
+  {
+   "id": 155,
+   "ai": "trad",
+   "users": "Low",
+   "usage": "Very High",
+   "size": "na",
+   "usecase": "CV",
+   "name": "Classic AILowVery HighNACV",
+   "req_day": 960.0,
+   "gpu_hours_day": 0.41169091812710956,
+   "kwh_year": 81.21127942179757,
+   "emb": {
+    "ghg": 15.4531714066,
+    "water": 6.5994824023,
+    "pe": 78.8392278642,
+    "res": 0.000266725
+   }
+  },
+  {
+   "id": 156,
+   "ai": "trad",
+   "users": "Low",
+   "usage": "Very High",
+   "size": "na",
+   "usecase": "NLP",
+   "name": "Classic AILowVery HighNANLP",
+   "req_day": 960.0,
+   "gpu_hours_day": 0.05742176397785202,
+   "kwh_year": 0.9505551494816791,
+   "emb": {
+    "ghg": 0.0410994789,
+    "water": 0.0144257384,
+    "pe": 0.5608107341,
+    "res": 7.459e-07
+   }
+  },
+  {
+   "id": 157,
+   "ai": "trad",
+   "users": "Medium",
+   "usage": "Low",
+   "size": "na",
+   "usecase": "Tabular",
+   "name": "Classic AIMediumLowNATabular",
+   "req_day": 20.0,
+   "gpu_hours_day": 0.0,
+   "kwh_year": 0.40043701104730034,
+   "emb": {
+    "ghg": 0.0211252587,
+    "water": 0.0067698151,
+    "pe": 0.3153296963,
+    "res": 4.8813e-06
+   }
+  },
+  {
+   "id": 158,
+   "ai": "trad",
+   "users": "Medium",
+   "usage": "Low",
+   "size": "na",
+   "usecase": "CV",
+   "name": "Classic AIMediumLowNACV",
+   "req_day": 20.0,
+   "gpu_hours_day": 0.008576894127648116,
+   "kwh_year": 9.974697481481511,
+   "emb": {
+    "ghg": 0.4919595025,
+    "water": 0.1952712957,
+    "pe": 4.1621364223,
+    "res": 9.8131e-06
+   }
+  },
+  {
+   "id": 159,
+   "ai": "trad",
+   "users": "Medium",
+   "usage": "Low",
+   "size": "na",
+   "usecase": "NLP",
+   "name": "Classic AIMediumLowNANLP",
+   "req_day": 20.0,
+   "gpu_hours_day": 0.001196286749538584,
+   "kwh_year": 0.1930710620479677,
+   "emb": {
+    "ghg": 0.0075978234,
+    "water": 0.0025962579,
+    "pe": 0.1115943358,
+    "res": 1.389e-07
+   }
+  },
+  {
+   "id": 160,
+   "ai": "trad",
+   "users": "Medium",
+   "usage": "Medium",
+   "size": "na",
+   "usecase": "Tabular",
+   "name": "Classic AIMediumMediumNATabular",
+   "req_day": 100.0,
+   "gpu_hours_day": 0.0,
+   "kwh_year": 0.4010472645639404,
+   "emb": {
+    "ghg": 0.0211729185,
+    "water": 0.006787284,
+    "pe": 0.3158378379,
+    "res": 4.888e-06
+   }
+  },
+  {
+   "id": 161,
+   "ai": "trad",
+   "users": "Medium",
+   "usage": "Medium",
+   "size": "na",
+   "usecase": "CV",
+   "name": "Classic AIMediumMediumNACV",
+   "req_day": 100.0,
+   "gpu_hours_day": 0.042884470638240586,
+   "kwh_year": 16.03738530618926,
+   "emb": {
+    "ghg": 1.7652541327,
+    "water": 0.7403105388,
+    "pe": 10.5176335663,
+    "res": 3.1678e-05
+   }
+  },
+  {
+   "id": 162,
+   "ai": "trad",
+   "users": "Medium",
+   "usage": "Medium",
+   "size": "na",
+   "usecase": "NLP",
+   "name": "Classic AIMediumMediumNANLP",
+   "req_day": 100.0,
+   "gpu_hours_day": 0.005981433747692919,
+   "kwh_year": 0.25753779289338996,
+   "emb": {
+    "ghg": 0.0104490281,
+    "water": 0.0036030222,
+    "pe": 0.1498255187,
+    "res": 1.906e-07
+   }
+  },
+  {
+   "id": 163,
+   "ai": "trad",
+   "users": "Medium",
+   "usage": "High",
+   "size": "na",
+   "usecase": "Tabular",
+   "name": "Classic AIMediumHighNATabular",
+   "req_day": 800.0,
+   "gpu_hours_day": 0.0,
+   "kwh_year": 0.40638698283454106,
+   "emb": {
+    "ghg": 0.0215899422,
+    "water": 0.0069401375,
+    "pe": 0.3202840766,
+    "res": 4.9466e-06
+   }
+  },
+  {
+   "id": 164,
+   "ai": "trad",
+   "users": "Medium",
+   "usage": "High",
+   "size": "na",
+   "usecase": "CV",
+   "name": "Classic AIMediumHighNACV",
+   "req_day": 800.0,
+   "gpu_hours_day": 0.3430757651059247,
+   "kwh_year": 69.08590377238207,
+   "emb": {
+    "ghg": 12.9065821464,
+    "water": 5.5094039161,
+    "pe": 66.1282335762,
+    "res": 0.0002229953
+   }
+  },
+  {
+   "id": 165,
+   "ai": "trad",
+   "users": "Medium",
+   "usage": "High",
+   "size": "na",
+   "usecase": "NLP",
+   "name": "Classic AIMediumHighNANLP",
+   "req_day": 800.0,
+   "gpu_hours_day": 0.047851469981543354,
+   "kwh_year": 0.8216216877908347,
+   "emb": {
+    "ghg": 0.0353970694,
+    "water": 0.0124122098,
+    "pe": 0.4843483684,
+    "res": 6.426e-07
+   }
+  },
+  {
+   "id": 166,
+   "ai": "trad",
+   "users": "Medium",
+   "usage": "Very High",
+   "size": "na",
+   "usecase": "Tabular",
+   "name": "Classic AIMediumVery HighNATabular",
+   "req_day": 9600.0,
+   "gpu_hours_day": 0.0,
+   "kwh_year": 0.4735148696649495,
+   "emb": {
+    "ghg": 0.026832526,
+    "water": 0.008861724,
+    "pe": 0.3761796487,
+    "res": 5.6831e-06
+   }
+  },
+  {
+   "id": 167,
+   "ai": "trad",
+   "users": "Medium",
+   "usage": "Very High",
+   "size": "na",
+   "usecase": "CV",
+   "name": "Classic AIMediumVery HighNACV",
+   "req_day": 9600.0,
+   "gpu_hours_day": 4.116909181271096,
+   "kwh_year": 735.9815644902345,
+   "emb": {
+    "ghg": 152.9689914615,
+    "water": 65.463720659,
+    "pe": 765.2329194152,
+    "res": 0.0026281275
+   }
+  },
+  {
+   "id": 168,
+   "ai": "trad",
+   "users": "Medium",
+   "usage": "Very High",
+   "size": "na",
+   "usecase": "NLP",
+   "name": "Classic AIMediumVery HighNANLP",
+   "req_day": 9600.0,
+   "gpu_hours_day": 0.5742176397785203,
+   "kwh_year": 7.912962080787285,
+   "emb": {
+    "ghg": 0.3490295891,
+    "water": 0.1231562823,
+    "pe": 4.6897784796,
+    "res": 6.3244e-06
+   }
+  },
+  {
+   "id": 169,
+   "ai": "trad",
+   "users": "High",
+   "usage": "Low",
+   "size": "na",
+   "usecase": "Tabular",
+   "name": "Classic AIHighLowNATabular",
+   "req_day": 200.0,
+   "gpu_hours_day": 0.0,
+   "kwh_year": 0.4018100814597405,
+   "emb": {
+    "ghg": 0.0212324933,
+    "water": 0.0068091203,
+    "pe": 0.3164730148,
+    "res": 4.8963e-06
+   }
+  },
+  {
+   "id": 170,
+   "ai": "trad",
+   "users": "High",
+   "usage": "Low",
+   "size": "na",
+   "usecase": "CV",
+   "name": "Classic AIHighLowNACV",
+   "req_day": 200.0,
+   "gpu_hours_day": 0.08576894127648117,
+   "kwh_year": 23.615745087073947,
+   "emb": {
+    "ghg": 3.3568724203,
+    "water": 1.4216095927,
+    "pe": 18.4620049962,
+    "res": 5.9009e-05
+   }
+  },
+  {
+   "id": 171,
+   "ai": "trad",
+   "users": "High",
+   "usage": "Low",
+   "size": "na",
+   "usecase": "NLP",
+   "name": "Classic AIHighLowNANLP",
+   "req_day": 200.0,
+   "gpu_hours_day": 0.011962867495385839,
+   "kwh_year": 0.33812120645016774,
+   "emb": {
+    "ghg": 0.014013034,
+    "water": 0.0048614776,
+    "pe": 0.1976144972,
+    "res": 2.552e-07
+   }
+  },
+  {
+   "id": 172,
+   "ai": "trad",
+   "users": "High",
+   "usage": "Medium",
+   "size": "na",
+   "usecase": "Tabular",
+   "name": "Classic AIHighMediumNATabular",
+   "req_day": 1000.0,
+   "gpu_hours_day": 0.0,
+   "kwh_year": 0.40791261662614126,
+   "emb": {
+    "ghg": 0.0217090919,
+    "water": 0.0069838099,
+    "pe": 0.3215544305,
+    "res": 4.9633e-06
+   }
+  },
+  {
+   "id": 173,
+   "ai": "trad",
+   "users": "High",
+   "usage": "Medium",
+   "size": "na",
+   "usecase": "CV",
+   "name": "Classic AIHighMediumNACV",
+   "req_day": 1000.0,
+   "gpu_hours_day": 0.4288447063824058,
+   "kwh_year": 84.24262333415145,
+   "emb": {
+    "ghg": 16.0898187217,
+    "water": 6.8720020239,
+    "pe": 82.0169764362,
+    "res": 0.0002776574
+   }
+  },
+  {
+   "id": 174,
+   "ai": "trad",
+   "users": "High",
+   "usage": "Medium",
+   "size": "na",
+   "usecase": "NLP",
+   "name": "Classic AIHighMediumNANLP",
+   "req_day": 1000.0,
+   "gpu_hours_day": 0.0598143374769292,
+   "kwh_year": 0.9827885149043905,
+   "emb": {
+    "ghg": 0.0425250812,
+    "water": 0.0149291206,
+    "pe": 0.5799263255,
+    "res": 7.717e-07
+   }
+  },
+  {
+   "id": 175,
+   "ai": "trad",
+   "users": "High",
+   "usage": "High",
+   "size": "na",
+   "usecase": "Tabular",
+   "name": "Classic AIHighHighNATabular",
+   "req_day": 8000.0,
+   "gpu_hours_day": 0.0,
+   "kwh_year": 0.46130979933214794,
+   "emb": {
+    "ghg": 0.025879329,
+    "water": 0.0085123447,
+    "pe": 0.3660168174,
+    "res": 5.5492e-06
+   }
+  },
+  {
+   "id": 176,
+   "ai": "trad",
+   "users": "High",
+   "usage": "High",
+   "size": "na",
+   "usecase": "CV",
+   "name": "Classic AIHighHighNACV",
+   "req_day": 8000.0,
+   "gpu_hours_day": 3.4307576510592463,
+   "kwh_year": 614.7278079960796,
+   "emb": {
+    "ghg": 127.5030988587,
+    "water": 54.5629357966,
+    "pe": 638.1229765354,
+    "res": 0.0021908307
+   }
+  },
+  {
+   "id": 177,
+   "ai": "trad",
+   "users": "High",
+   "usage": "High",
+   "size": "na",
+   "usecase": "NLP",
+   "name": "Classic AIHighHighNANLP",
+   "req_day": 8000.0,
+   "gpu_hours_day": 0.4785146998154336,
+   "kwh_year": 6.623627463878839,
+   "emb": {
+    "ghg": 0.2920054946,
+    "water": 0.1030209964,
+    "pe": 3.925154823,
+    "res": 5.2914e-06
+   }
+  },
+  {
+   "id": 178,
+   "ai": "trad",
+   "users": "High",
+   "usage": "Very High",
+   "size": "na",
+   "usecase": "Tabular",
+   "name": "Classic AIHighVery HighNATabular",
+   "req_day": 96000.0,
+   "gpu_hours_day": 0.0,
+   "kwh_year": 1.132588667636232,
+   "emb": {
+    "ghg": 0.078305167,
+    "water": 0.0277282096,
+    "pe": 0.9249725388,
+    "res": 1.29149e-05
+   }
+  },
+  {
+   "id": 179,
+   "ai": "trad",
+   "users": "High",
+   "usage": "Very High",
+   "size": "na",
+   "usecase": "CV",
+   "name": "Classic AIHighVery HighNACV",
+   "req_day": 96000.0,
+   "gpu_hours_day": 41.16909181271096,
+   "kwh_year": 7283.6844151746045,
+   "emb": {
+    "ghg": 1528.1271920098,
+    "water": 654.1061032254,
+    "pe": 7629.1698349258,
+    "res": 0.0262421523
+   }
+  },
+  {
+   "id": 180,
+   "ai": "trad",
+   "users": "High",
+   "usage": "Very High",
+   "size": "na",
+   "usecase": "NLP",
+   "name": "Classic AIHighVery HighNANLP",
+   "req_day": 96000.0,
+   "gpu_hours_day": 5.742176397785203,
+   "kwh_year": 77.53703139384331,
+   "emb": {
+    "ghg": 3.4283306909,
+    "water": 1.2104617214,
+    "pe": 45.9794559349,
+    "res": 6.21102e-05
+   }
+  },
+  {
+   "id": 181,
+   "ai": "trad",
+   "users": "Very High",
+   "usage": "Low",
+   "size": "na",
+   "usecase": "Tabular",
+   "name": "Classic AIVery HighLowNATabular",
+   "req_day": 2000.0,
+   "gpu_hours_day": 0.0,
+   "kwh_year": 0.4155407855841422,
+   "emb": {
+    "ghg": 0.02230484,
+    "water": 0.007202172,
+    "pe": 0.3279062,
+    "res": 5.047e-06
+   }
+  },
+  {
+   "id": 182,
+   "ai": "trad",
+   "users": "Very High",
+   "usage": "Low",
+   "size": "na",
+   "usecase": "CV",
+   "name": "Classic AIVery HighLowNACV",
+   "req_day": 2000.0,
+   "gpu_hours_day": 0.8576894127648116,
+   "kwh_year": 160.02622114299834,
+   "emb": {
+    "ghg": 32.0060015984,
+    "water": 13.6849925629,
+    "pe": 161.460690736,
+    "res": 0.0005509679
+   }
+  },
+  {
+   "id": 183,
+   "ai": "trad",
+   "users": "Very High",
+   "usage": "Low",
+   "size": "na",
+   "usecase": "NLP",
+   "name": "Classic AIVery HighLowNANLP",
+   "req_day": 2000.0,
+   "gpu_hours_day": 0.1196286749538584,
+   "kwh_year": 1.788622650472169,
+   "emb": {
+    "ghg": 0.0781651403,
+    "water": 0.0275136742,
+    "pe": 1.0578161108,
+    "res": 1.4174e-06
+   }
+  },
+  {
+   "id": 184,
+   "ai": "trad",
+   "users": "Very High",
+   "usage": "Medium",
+   "size": "na",
+   "usecase": "Tabular",
+   "name": "Classic AIVery HighMediumNATabular",
+   "req_day": 10000.0,
+   "gpu_hours_day": 0.0,
+   "kwh_year": 0.4765661372481499,
+   "emb": {
+    "ghg": 0.0270708253,
+    "water": 0.0089490689,
+    "pe": 0.3787203565,
+    "res": 5.7166e-06
+   }
+  },
+  {
+   "id": 185,
+   "ai": "trad",
+   "users": "Very High",
+   "usage": "Medium",
+   "size": "na",
+   "usecase": "CV",
+   "name": "Classic AIVery HighMediumNACV",
+   "req_day": 10000.0,
+   "gpu_hours_day": 4.288447063824058,
+   "kwh_year": 766.2950036137734,
+   "emb": {
+    "ghg": 159.3354646122,
+    "water": 68.1889168746,
+    "pe": 797.0104051352,
+    "res": 0.0027374516
+   }
+  },
+  {
+   "id": 186,
+   "ai": "trad",
+   "users": "Very High",
+   "usage": "Medium",
+   "size": "na",
+   "usecase": "NLP",
+   "name": "Classic AIVery HighMediumNANLP",
+   "req_day": 10000.0,
+   "gpu_hours_day": 0.5981433747692919,
+   "kwh_year": 8.235295735014393,
+   "emb": {
+    "ghg": 0.3632856127,
+    "water": 0.1281901038,
+    "pe": 4.8809343937,
+    "res": 6.5827e-06
+   }
+  },
+  {
+   "id": 187,
+   "ai": "trad",
+   "users": "Very High",
+   "usage": "High",
+   "size": "na",
+   "usecase": "Tabular",
+   "name": "Classic AIVery HighHighNATabular",
+   "req_day": 80000.0,
+   "gpu_hours_day": 0.0,
+   "kwh_year": 1.0105379643082166,
+   "emb": {
+    "ghg": 0.0687731964,
+    "water": 0.024234416,
+    "pe": 0.8233442258,
+    "res": 1.15757e-05
+   }
+  },
+  {
+   "id": 188,
+   "ai": "trad",
+   "users": "Very High",
+   "usage": "High",
+   "size": "na",
+   "usecase": "CV",
+   "name": "Classic AIVery HighHighNACV",
+   "req_day": 80000.0,
+   "gpu_hours_day": 34.30757651059246,
+   "kwh_year": 6071.1468502330545,
+   "emb": {
+    "ghg": 1273.4682659823,
+    "water": 545.098254602,
+    "pe": 6358.0704061275,
+    "res": 0.0218691847
+   }
+  },
+  {
+   "id": 189,
+   "ai": "trad",
+   "users": "Very High",
+   "usage": "High",
+   "size": "na",
+   "usecase": "NLP",
+   "name": "Classic AIVery HighHighNANLP",
+   "req_day": 80000.0,
+   "gpu_hours_day": 4.785146998154335,
+   "kwh_year": 64.64368522475885,
+   "emb": {
+    "ghg": 2.8580897461,
+    "water": 1.0091088623,
+    "pe": 38.3332193691,
+    "res": 5.17795e-05
+   }
+  },
+  {
+   "id": 190,
+   "ai": "trad",
+   "users": "Very High",
+   "usage": "Very High",
+   "size": "na",
+   "usecase": "Tabular",
+   "name": "Classic AIVery HighVery HighNATabular",
+   "req_day": 960000.0,
+   "gpu_hours_day": 0.0,
+   "kwh_year": 7.723326647349058,
+   "emb": {
+    "ghg": 0.5930315762,
+    "water": 0.2163930653,
+    "pe": 6.4129014394,
+    "res": 8.52324e-05
+   }
+  },
+  {
+   "id": 191,
+   "ai": "trad",
+   "users": "Very High",
+   "usage": "Very High",
+   "size": "na",
+   "usecase": "CV",
+   "name": "Classic AIVery HighVery HighNACV",
+   "req_day": 960000.0,
+   "gpu_hours_day": 411.69091812710957,
+   "kwh_year": 72760.7129220183,
+   "emb": {
+    "ghg": 15279.709197493,
+    "water": 6540.5299288898,
+    "pe": 76268.5389900313,
+    "res": 0.2623824007
+   }
+  },
+  {
+   "id": 192,
+   "ai": "trad",
+   "users": "Very High",
+   "usage": "Very High",
+   "size": "na",
+   "usecase": "NLP",
+   "name": "Classic AIVery HighVery HighNANLP",
+   "req_day": 960000.0,
+   "gpu_hours_day": 57.42176397785203,
+   "kwh_year": 773.7777245244038,
+   "emb": {
+    "ghg": 34.2213417091,
+    "water": 12.0835161121,
+    "pe": 458.8762304875,
+    "res": 0.0006199675
+   }
+  }
+ ],
+ "archetypes": [
+  {
+   "key": "genai|high|Agents",
+   "ai": "genai",
+   "size": "high",
+   "usecase": "Agents",
+   "n": 16,
+   "kwh_median": 20415.424916461277,
+   "kwh_max": 19998783.59163554,
+   "ghg": 784.750658263,
+   "water": 268.21295282380004,
+   "res": 0.00400777085,
+   "pe": 11624.4954138347
+  },
+  {
+   "key": "genai|high|RAG",
+   "ai": "genai",
+   "size": "high",
+   "usecase": "RAG",
+   "n": 16,
+   "kwh_median": 6376.830830978077,
+   "kwh_max": 6246691.426264239,
+   "ghg": 245.16228183925,
+   "water": 83.7963347342,
+   "res": 0.0012527,
+   "pe": 3631.0717410586003
+  },
+  {
+   "key": "genai|high|Chat",
+   "ai": "genai",
+   "size": "high",
+   "usecase": "Chat",
+   "n": 16,
+   "kwh_median": 3689.2601055616674,
+   "kwh_max": 3613969.0829991857,
+   "ghg": 141.81198607599998,
+   "water": 48.46872008595,
+   "res": 0.00072403195,
+   "pe": 2100.6532291357
+  },
+  {
+   "key": "genai|medium|Agents",
+   "ai": "genai",
+   "size": "medium",
+   "usecase": "Agents",
+   "n": 16,
+   "kwh_median": 1818.4694889032407,
+   "kwh_max": 1781357.8666807257,
+   "ghg": 69.913530681,
+   "water": 23.89627594665,
+   "res": 0.00035831670000000004,
+   "pe": 1035.48544295455
+  },
+  {
+   "key": "genai|medium|RAG",
+   "ai": "genai",
+   "size": "medium",
+   "usecase": "RAG",
+   "n": 16,
+   "kwh_median": 562.6472111952446,
+   "kwh_max": 551164.6150484027,
+   "ghg": 21.6743924269,
+   "water": 7.41275537505,
+   "res": 0.00011172849999999999,
+   "pe": 320.5057421115
+  },
+  {
+   "key": "genai|medium|Chat",
+   "ai": "genai",
+   "size": "medium",
+   "usecase": "Chat",
+   "n": 16,
+   "kwh_median": 330.62253874388847,
+   "kwh_max": 323875.1399940132,
+   "ghg": 12.7113469845,
+   "water": 4.3447680575500005,
+   "res": 6.49352e-05,
+   "pe": 188.26241752445
+  },
+  {
+   "key": "genai|low|Agents",
+   "ai": "genai",
+   "size": "low",
+   "usecase": "Agents",
+   "n": 16,
+   "kwh_median": 105.85157583578109,
+   "kwh_max": 103691.33959423455,
+   "ghg": 4.08324602005,
+   "water": 1.39683409385,
+   "res": 2.223365e-05,
+   "pe": 60.3296854209
+  },
+  {
+   "key": "trad|na|CV",
+   "ai": "trad",
+   "size": "na",
+   "usecase": "CV",
+   "n": 16,
+   "kwh_median": 82.7269513779745,
+   "kwh_max": 72760.7129220183,
+   "ghg": 15.771495064149999,
+   "water": 6.7357422131,
+   "res": 0.0002721912,
+   "pe": 80.4281021502
+  },
+  {
+   "key": "genai|low|RAG",
+   "ai": "genai",
+   "size": "low",
+   "usecase": "RAG",
+   "n": 16,
+   "kwh_median": 33.16472771944221,
+   "kwh_max": 32487.896541494407,
+   "ghg": 1.3219353235,
+   "water": 0.45670273885,
+   "res": 7.8232e-06,
+   "pe": 19.02116208055
+  },
+  {
+   "key": "genai|low|Chat",
+   "ai": "genai",
+   "size": "low",
+   "usecase": "Chat",
+   "n": 16,
+   "kwh_median": 19.83310001891904,
+   "kwh_max": 19428.34287567579,
+   "ghg": 0.76509962555,
+   "water": 0.26178559445000005,
+   "res": 3.946049999999999e-06,
+   "pe": 11.300522964750002
+  },
+  {
+   "key": "trad|na|NLP",
+   "ai": "trad",
+   "size": "na",
+   "usecase": "NLP",
+   "n": 16,
+   "kwh_median": 0.9666718321930348,
+   "kwh_max": 773.7777245244038,
+   "ghg": 0.04181228005,
+   "water": 0.0146774295,
+   "res": 7.588e-07,
+   "pe": 0.5703685298000001
+  },
+  {
+   "key": "trad|na|Tabular",
+   "ai": "trad",
+   "size": "na",
+   "usecase": "Tabular",
+   "n": 16,
+   "kwh_median": 0.4077600532469813,
+   "kwh_max": 7.723326647349058,
+   "ghg": 0.0216971769,
+   "water": 0.0069794427,
+   "res": 4.96165e-06,
+   "pe": 0.32142739509999996
+  }
+ ],
+ "inference": [
+  {
+   "ai": "genai",
+   "size": "low",
+   "usecase": "Chat",
+   "kwh": 9.31e-05,
+   "driver": "Compute (99.9%)",
+   "emb": {
+    "ghg": 5.3,
+    "water": 28.1,
+    "res": 88.9
+   }
+  },
+  {
+   "ai": "genai",
+   "size": "medium",
+   "usecase": "Chat",
+   "kwh": 0.00155,
+   "driver": "Compute (100%)",
+   "emb": {
+    "ghg": 5.3,
+    "water": 28.1,
+    "res": 88.9
+   }
+  },
+  {
+   "ai": "genai",
+   "size": "high",
+   "usecase": "Chat",
+   "kwh": 0.0173,
+   "driver": "Compute (100%)",
+   "emb": {
+    "ghg": 5.3,
+    "water": 28.1,
+    "res": 88.9
+   }
+  },
+  {
+   "ai": "genai",
+   "size": "low",
+   "usecase": "RAG",
+   "kwh": 0.000156,
+   "driver": "Compute (98.7%)",
+   "emb": {
+    "ghg": 5.3,
+    "water": 28.0,
+    "res": 89.4
+   }
+  },
+  {
+   "ai": "genai",
+   "size": "medium",
+   "usecase": "RAG",
+   "kwh": 0.00264,
+   "driver": "Compute (100%)",
+   "emb": {
+    "ghg": 5.3,
+    "water": 28.1,
+    "res": 88.9
+   }
+  },
+  {
+   "ai": "genai",
+   "size": "high",
+   "usecase": "RAG",
+   "kwh": 0.0299,
+   "driver": "Compute (100%)",
+   "emb": {
+    "ghg": 5.3,
+    "water": 28.1,
+    "res": 88.9
+   }
+  },
+  {
+   "ai": "genai",
+   "size": "low",
+   "usecase": "Agents",
+   "kwh": 0.000497,
+   "driver": "Compute (100%)",
+   "emb": {
+    "ghg": 5.3,
+    "water": 28.1,
+    "res": 89.4
+   }
+  },
+  {
+   "ai": "genai",
+   "size": "medium",
+   "usecase": "Agents",
+   "kwh": 0.00854,
+   "driver": "Compute (100%)",
+   "emb": {
+    "ghg": 5.3,
+    "water": 28.1,
+    "res": 88.9
+   }
+  },
+  {
+   "ai": "genai",
+   "size": "high",
+   "usecase": "Agents",
+   "kwh": 0.0958,
+   "driver": "Compute (100%)",
+   "emb": {
+    "ghg": 5.3,
+    "water": 28.1,
+    "res": 88.9
+   }
+  },
+  {
+   "ai": "trad",
+   "size": "na",
+   "usecase": "Tabular",
+   "kwh": 3.46e-08,
+   "driver": "Compute (86.4%)",
+   "emb": {
+    "ghg": 6.2,
+    "water": 30.3,
+    "res": 99.8
+   }
+  },
+  {
+   "ai": "trad",
+   "size": "na",
+   "usecase": "Computer vision",
+   "kwh": 0.000317,
+   "driver": "Storage + network (91.8%)",
+   "emb": {
+    "ghg": 0.5,
+    "water": 3.1,
+    "res": 69.5
+   }
+  },
+  {
+   "ai": "trad",
+   "size": "na",
+   "usecase": "NLP",
+   "kwh": 3.7e-06,
+   "driver": "Compute (97.3%)",
+   "emb": {
+    "ghg": 5.3,
+    "water": 27.8,
+    "res": 96.6
+   }
+  }
+ ],
+ "scenarios": [
+  {
+   "key": "steady",
+   "name": "Steady ascent",
+   "usage": "growth",
+   "eff": "low",
+   "energy": 552,
+   "ghg": 421,
+   "water": 475,
+   "pe": 419,
+   "res": 535
+  },
+  {
+   "key": "high",
+   "name": "High adoption, no boundaries",
+   "usage": "explosion",
+   "eff": "low",
+   "energy": 2440,
+   "ghg": 1862,
+   "water": 2102,
+   "pe": 1852,
+   "res": 2363
+  },
+  {
+   "key": "limited",
+   "name": "Limited growth, efficiency breakthrough",
+   "usage": "growth",
+   "eff": "high",
+   "energy": 30,
+   "ghg": 17,
+   "water": 22,
+   "pe": 17,
+   "res": 25
+  },
+  {
+   "key": "tech",
+   "name": "Technological breakthrough",
+   "usage": "explosion",
+   "eff": "high",
+   "energy": 402,
+   "ghg": 227,
+   "water": 288,
+   "pe": 225,
+   "res": 325
+  },
+  {
+   "key": "inter",
+   "name": "Intermediate",
+   "usage": "high growth",
+   "eff": "median",
+   "energy": 755,
+   "ghg": 576,
+   "water": 650,
+   "pe": 573,
+   "res": 732
+  }
+ ],
+ "sensitivity": [
+  {
+   "group": "base",
+   "label": "2024 portfolio",
+   "param": "none",
+   "value": null,
+   "energy": 100,
+   "ghg": 100,
+   "water": 100,
+   "pe": 100,
+   "res": 100
+  },
+  {
+   "group": "base",
+   "label": "Intermediate",
+   "param": "none",
+   "value": null,
+   "energy": 755,
+   "ghg": 576,
+   "water": 650,
+   "pe": 573,
+   "res": 732
+  },
+  {
+   "group": "size",
+   "label": "Model size -10%",
+   "param": "model_size",
+   "value": -10,
+   "energy": 680,
+   "ghg": 519,
+   "water": 585,
+   "pe": 516,
+   "res": 658
+  },
+  {
+   "group": "size",
+   "label": "Model size +10%",
+   "param": "model_size",
+   "value": 10,
+   "energy": 831,
+   "ghg": 634,
+   "water": 716,
+   "pe": 631,
+   "res": 805
+  },
+  {
+   "group": "agents",
+   "label": "Agents CAGR 25%",
+   "param": "agent_cagr",
+   "value": 25,
+   "energy": 512,
+   "ghg": 391,
+   "water": 441,
+   "pe": 389,
+   "res": 497
+  },
+  {
+   "group": "agents",
+   "label": "Agents CAGR 35%",
+   "param": "agent_cagr",
+   "value": 35,
+   "energy": 612,
+   "ghg": 467,
+   "water": 527,
+   "pe": 464,
+   "res": 593
+  },
+  {
+   "group": "agents",
+   "label": "Agents CAGR 45%",
+   "param": "agent_cagr",
+   "value": 45,
+   "energy": 755,
+   "ghg": 576,
+   "water": 650,
+   "pe": 573,
+   "res": 732
+  },
+  {
+   "group": "agents",
+   "label": "Agents CAGR 55%",
+   "param": "agent_cagr",
+   "value": 55,
+   "energy": 958,
+   "ghg": 731,
+   "water": 825,
+   "pe": 727,
+   "res": 927
+  },
+  {
+   "group": "agents",
+   "label": "Agents CAGR 65%",
+   "param": "agent_cagr",
+   "value": 65,
+   "energy": 1237,
+   "ghg": 944,
+   "water": 1066,
+   "pe": 939,
+   "res": 1198
+  },
+  {
+   "group": "tokens",
+   "label": "Output tokens -10%",
+   "param": "tokens",
+   "value": -10,
+   "energy": 680,
+   "ghg": 519,
+   "water": 585,
+   "pe": 516,
+   "res": 658
+  },
+  {
+   "group": "tokens",
+   "label": "Output tokens +10%",
+   "param": "tokens",
+   "value": 10,
+   "energy": 831,
+   "ghg": 634,
+   "water": 716,
+   "pe": 631,
+   "res": 805
+  }
+ ],
+ "offset": [
+  {
+   "key": "inter",
+   "name": "Intermediate",
+   "pue": 1.15,
+   "grid": 0.75,
+   "hw": 4.4,
+   "energy": 755,
+   "ghg": 576,
+   "water": 650,
+   "pe": 573,
+   "res": 732
+  },
+  {
+   "key": "high",
+   "name": "High adoption, no boundaries",
+   "pue": 1.15,
+   "grid": 0.75,
+   "hw": 4.4,
+   "energy": 2440,
+   "ghg": 1862,
+   "water": 2102,
+   "pe": 1852,
+   "res": 2363
+  }
+ ],
+ "offset_cut": [
+  {
+   "key": "inter",
+   "name": "Intermediate, 90 per cent cut",
+   "hw": 175
+  },
+  {
+   "key": "high",
+   "name": "High adoption, 90 per cent cut",
+   "hw": 565
+  }
+ ],
+ "portfolio2024": {
+  "use_cases": 100,
+  "genai_share": 0.29,
+  "trad_share": 0.71,
+  "energy_kwh": 3900000.0,
+  "ghg_kg": 2480000.0,
+  "water_m3": 160000.0,
+  "res_kg_sb": 0.76,
+  "genai_energy_share": 0.999,
+  "mix": [
+   {
+    "usecase": "Chat",
+    "ai": "genai",
+    "n": 8.7
+   },
+   {
+    "usecase": "RAG",
+    "ai": "genai",
+    "n": 14.5
+   },
+   {
+    "usecase": "Agents",
+    "ai": "genai",
+    "n": 5.8
+   },
+   {
+    "usecase": "Tabular",
+    "ai": "trad",
+    "n": 56.09
+   },
+   {
+    "usecase": "CV",
+    "ai": "trad",
+    "n": 7.81
+   },
+   {
+    "usecase": "NLP",
+    "ai": "trad",
+    "n": 7.1
+   }
+  ],
+  "global_2000_twh": 7.8
+ },
+ "eco_score": [
+  {
+   "grade": "A",
+   "limit": 1e-08
+  },
+  {
+   "grade": "B",
+   "limit": 1e-07
+  },
+  {
+   "grade": "C",
+   "limit": 1e-06
+  },
+  {
+   "grade": "D",
+   "limit": 1e-05
+  },
+  {
+   "grade": "E",
+   "limit": 0.0001
+  },
+  {
+   "grade": "F",
+   "limit": 0.001
+  },
+  {
+   "grade": "G",
+   "limit": 0.01
+  }
+ ],
+ "benchmarks": [
+  {
+   "label": "This study, small GenAI chat",
+   "kwh": 9.31e-05,
+   "year": 2026,
+   "scope": "Modelled, 1 inference",
+   "source": "Desroches et al., Scientific Reports"
+  },
+  {
+   "label": "Luccioni, OPT-6.7B",
+   "kwh": 8.2e-05,
+   "year": 2024,
+   "scope": "Measured, 1 inference",
+   "source": "Luccioni et al., FAccT 2024"
+  },
+  {
+   "label": "Luccioni, Bloomz-7B",
+   "kwh": 0.000104,
+   "year": 2024,
+   "scope": "Measured, 1 inference",
+   "source": "Luccioni et al., FAccT 2024"
+  },
+  {
+   "label": "Luccioni, BLOOM-175B",
+   "kwh": 0.004,
+   "year": 2024,
+   "scope": "Measured, 1 inference",
+   "source": "Luccioni et al., FAccT 2024"
+  },
+  {
+   "label": "This study, medium GenAI chat",
+   "kwh": 0.00155,
+   "year": 2026,
+   "scope": "Modelled, 1 inference",
+   "source": "Desroches et al., Scientific Reports"
+  },
+  {
+   "label": "LLM-Perf, Llama-3-8B, 208 tokens",
+   "kwh": 0.00059,
+   "year": 2024,
+   "scope": "Measured, 1 inference",
+   "source": "LLM-Perf Leaderboard, Hugging Face"
+  },
+  {
+   "label": "This study, large GenAI chat",
+   "kwh": 0.0173,
+   "year": 2026,
+   "scope": "Modelled, 1 inference",
+   "source": "Desroches et al., Scientific Reports"
+  }
+ ],
+ "model": {
+  "ref": {
+   "gen": 40.0,
+   "agent": 45.0,
+   "size": 0.0,
+   "tokens": 0.0,
+   "hw": 4.4,
+   "pue": 1.15,
+   "grid": 0.41
+  },
+  "ref_index": {
+   "energy": 755,
+   "ghg": 576,
+   "water": 650,
+   "pe": 573,
+   "res": 732
+  },
+  "gen_multiplier": {
+   "anchor": 47.0,
+   "factor": 2.55
+  },
+  "agent_points": [
+   [
+    25,
+    512
+   ],
+   [
+    35,
+    612
+   ],
+   [
+    45,
+    755
+   ],
+   [
+    55,
+    958
+   ],
+   [
+    65,
+    1237
+   ]
+  ],
+  "criteria_ratio": {
+   "ghg": 0.763,
+   "water": 0.861,
+   "pe": 0.759,
+   "res": 0.969
+  },
+  "ref_grid": 0.41,
+  "note": "Multipliers anchored on Table 4 and Table 5. Every coefficient is a published ratio."
+ },
+ "derived": {
+  "cluster_count": 192,
+  "genai_clusters": 144,
+  "trad_clusters": 48,
+  "kwh_per_year_median": 198.33100018919038,
+  "kwh_per_year_max": 19998783.59163554,
+  "high_2030_energy": 2440,
+  "inter_2030_energy": 755,
+  "efficiency_wall": 565,
+  "smallest_inference": 3.46e-08,
+  "largest_inference": 0.0958
+ }
+}
