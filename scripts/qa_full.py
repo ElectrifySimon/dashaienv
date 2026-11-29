@@ -34,6 +34,35 @@ PANEL_PROBE = """(tid) => {
     const x = (opt.xAxis && opt.xAxis[0]) || {}, y = (opt.yAxis && opt.yAxis[0]) || {};
     const catsX = x.type === 'category' && x.data ? x.data.length : 0;
     const catsY = y.type === 'category' && y.data ? y.data.length : 0;
+    // a value axis whose headroom dwarfs the data wastes the canvas
+    function overscaled(ax, dim) {
+      if (!ax || ax.type !== 'value' || typeof ax.max !== 'number' || ax.max <= 0) return null;
+      let m = 0;
+      (opt.series || []).forEach(s => {
+        (s.data || []).forEach(d => {
+          const v = Array.isArray(d) ? d[dim] : (dim === 1 && typeof d === 'number' ? d : (d && d.value));
+          if (typeof v === 'number' && isFinite(v)) m = Math.max(m, v);
+        });
+      });
+      if (!m) return null;
+      const slack = (ax.max - m) / ax.max;
+      return slack > 0.5 ? (dim === 0 ? 'x' : 'y') + '-axis-overscaled: data ' + m.toFixed(1) + ' of ' + ax.max : null;
+    }
+    [overscaled(x, 0), overscaled(y, 1)].filter(Boolean).forEach(i => r.issues.push(i));
+
+    // points drawn on the same coordinate hide each other
+    (opt.series || []).forEach(s => {
+      if (s.type !== 'scatter' || !s.data || s.data.length < 3) return;
+      const seen = {};
+      let dup = 0;
+      s.data.forEach(d => {
+        const a = Array.isArray(d) ? d : [d.value];
+        const k = String(a[0]) + '|' + String(a[1]);
+        if (seen[k]) dup++; else seen[k] = 1;
+      });
+      if (dup) r.issues.push('coincident-points:' + dup + ' of ' + s.data.length);
+    });
+
     const xi = x.axisLabel && x.axisLabel.interval;
     const yi = y.axisLabel && y.axisLabel.interval;
     // x: 13-20 categories must all render; above 20 an explicit numeric interval is fine

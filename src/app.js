@@ -15,6 +15,10 @@
     };
   }
   var RAMP = ['#f6c9a8', '#ec9b6d', '#e2673a', '#b8492a', '#8a3120'];
+  // Second measure uses a warm neutral, not the slate that marks traditional AI.
+  function CV_GHG() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'rgba(214,203,188,.62)' : 'rgba(93,84,73,.52)';
+  }
 
   /* ---------- format ---------- */
   function fnum(v, d) {
@@ -598,15 +602,44 @@
 
   P.tradeoff = function (id) {
     var c = C();
+    // Twelve published rows collapse to six archetypes: size classes share the
+    // same embodied shares, so a scatter stacks nine points on one coordinate.
+    var agg = {}, order = [];
+    D.inference.forEach(function (r) {
+      var k = r.usecase;
+      if (!agg[k]) { agg[k] = { usecase: k, water: 0, ghg: 0, n: 0 }; order.push(k); }
+      agg[k].water += r.emb.water; agg[k].ghg += r.emb.ghg; agg[k].n += 1;
+    });
+    var rows = order.map(function (k) {
+      var a = agg[k];
+      return { usecase: k, water: a.water / a.n, ghg: a.ghg / a.n, n: a.n };
+    }).sort(function (a, b) { return a.water - b.water; });
+    var top = Math.max.apply(null, rows.map(function (r) { return r.water; }));
+    var step = top > 24 ? 10 : 5;
+    var xmax = Math.ceil((top * 1.15) / step) * step;
+    var xint = xmax / (xmax / step);
     chart(id).setOption({
-      grid: grid({ bottom: 36 }), tooltip: tip(c, { formatter: function (p) { return p.data[2] + '<br>water ' + p.data[0] + '%<br>GHG ' + p.data[1] + '%'; } }),
-      xAxis: Object.assign({ type: 'value', name: 'Embodied water share (%)', min: 0, max: 100 }, axisBase(c)),
-      yAxis: Object.assign({ type: 'value', name: 'Embodied GHG share (%)', min: 0, max: 40 }, axisBase(c)),
-      series: [{
-        type: 'scatter', symbolSize: 12, itemStyle: { color: c.accent, opacity: .8 },
-        label: { show: true, position: 'top', color: c.ink2, fontSize: 9, formatter: function (p) { return p.data[2]; } },
-        data: D.inference.map(function (r) { return [r.emb.water, r.emb.ghg, r.usecase]; })
-      }]
+      grid: grid({ left: 96, right: 44, top: 34, bottom: 30 }),
+      legend: { top: 0, left: 0, itemGap: 14, itemWidth: 8, itemHeight: 8, icon: 'roundRect',
+        textStyle: { color: c.ink2, fontSize: 10 } },
+      tooltip: tip(c, { formatter: function (p) {
+        var r = rows[p.dataIndex];
+        return r.usecase + ' (n = ' + r.n + ')<br>water ' + r.water.toFixed(1) + '%<br>GHG ' + r.ghg.toFixed(1) + '%';
+      } }),
+      xAxis: Object.assign({ type: 'value', name: 'Share of impact, %', min: 0, max: xmax, interval: step }, axisBase(c)),
+      yAxis: Object.assign({ type: 'category', data: rows.map(function (r) { return r.usecase; }) }, axisBase(c)),
+      series: [
+        { name: 'Embodied water', type: 'bar', barMaxWidth: 9, barGap: '12%',
+          itemStyle: { color: c.accent, borderRadius: [0, 2, 2, 0] },
+          label: { show: true, position: 'right', distance: 5, color: c.ink2, fontSize: 9,
+            formatter: function (p) { return p.value.toFixed(1) + '%'; } },
+          data: rows.map(function (r) { return r.water; }) },
+        { name: 'Embodied GHG', type: 'bar', barMaxWidth: 9,
+          itemStyle: { color: CV_GHG(), borderRadius: [0, 2, 2, 0] },
+          label: { show: true, position: 'right', distance: 5, color: c.ink2, fontSize: 9,
+            formatter: function (p) { return p.value.toFixed(1) + '%'; } },
+          data: rows.map(function (r) { return r.ghg; }) }
+      ]
     }, true);
   };
 
@@ -985,7 +1018,7 @@
       panels: [
         { id: 'c-split', title: 'Embodied and operational impact', hint: 'Share of total impact across twelve archetypes', span: 4, draw: P.embSplit },
         { id: 'c-inf', title: 'Energy per inference', hint: 'kWh per inference; logarithmic scale', span: 8, draw: P.inferenceBars },
-        { id: 'c-trade', title: 'Origin of water and carbon impacts', hint: 'Embodied share by archetype, per cent', span: 6, tall: true, draw: P.tradeoff },
+        { id: 'c-trade', title: 'Origin of water and carbon impacts', hint: 'Embodied share by archetype; size classes share one value', span: 6, tall: true, draw: P.tradeoff },
         { id: 'c-ladder', title: 'A to G classification of archetypes', hint: 'Archetypes positioned against the published thresholds', span: 6, tall: true, draw: P.ladder }
       ],
       table: {
