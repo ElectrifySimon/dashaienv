@@ -802,10 +802,10 @@
     var c = C();
     chart(id).setOption({
       grid: grid({ bottom: 26 }), tooltip: tip(c),
-      xAxis: Object.assign({ type: 'category',
-        data: innerWidth < 760 ? ['Global 2000\ncorporate AI', 'AI data\ncentres 2026', 'All data\ncentres 2026']
+      xAxis: Object.assign({}, axisBase(c), { type: 'category',
+        data: innerWidth < 760 ? ['G2000 2024', 'AI centres 2026', 'All centres 2026']
                                : ['Global 2000 corporate AI', 'AI data centres 2026', 'All data centres 2026'],
-        axisLabel: { color: c.ink2, fontSize: 9.5, lineHeight: 11, interval: 0 } }, axisBase(c)),
+        axisLabel: { color: c.ink2, fontSize: 8.5, interval: 0, margin: 10 } }),
       yAxis: Object.assign({ type: 'log', name: 'TWh per year' }, axisBase(c)),
       series: [{
         type: 'bar', barMaxWidth: 54, itemStyle: { color: function (p) { return p.dataIndex === 0 ? c.accent : c.line; }, borderRadius: [3, 3, 0, 0] },
@@ -1209,7 +1209,8 @@
       return '<tr>' + t.cols.map(function (c) {
         var v = r[c.k];
         var cls = c.num ? ' class="num"' : '';
-        var txt = typeof v === 'number' ? tnum(v) : (v === undefined || v === null ? '·' : v);
+        var isYear = c.k === 'year' || c.year;
+        var txt = typeof v === 'number' ? (isYear ? String(v) : tnum(v)) : (v === undefined || v === null ? '·' : v);
         return '<td' + cls + '>' + txt + '</td>';
       }).join('') + '</tr>';
     }).join('');
