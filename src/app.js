@@ -50,6 +50,31 @@
     var el = document.getElementById(id);
     if (!el) return null;
     var c = echarts.init(el, null, { renderer: 'canvas' });
+    // Phone hardening applied centrally: legends below the plot, room for them in the grid,
+    // tooltips confined to the canvas. A per-chart legend.top would win the merge, so delete it.
+    var raw = c.setOption.bind(c);
+    c.setOption = function (opt, notMerge, lazy) {
+      var o = Object.assign({}, opt);
+      if (o.grid) {
+        var arr = Array.isArray(o.grid) ? o.grid : [o.grid];
+        o.grid = arr.map(function (g) {
+          var x = Object.assign({}, g);
+          var need = (o.legend || innerWidth < 760) ? 58 : 34;
+          x.bottom = Math.max(x.bottom || 34, need);
+          return x;
+        });
+        if (!Array.isArray(opt.grid)) o.grid = o.grid[0];
+      }
+      if (o.legend) {
+        var l = Object.assign({ type: 'scroll', itemGap: 12, itemWidth: 10, itemHeight: 8, pageIconSize: 10 },
+          Array.isArray(o.legend) ? o.legend[0] : o.legend);
+        delete l.top;
+        l.bottom = 0; l.left = 0; l.right = 0;
+        o.legend = l;
+      }
+      if (o.tooltip) o.tooltip = Object.assign({ confine: true }, o.tooltip);
+      return raw(o, notMerge, lazy);
+    };
     CHARTS[id] = c;
     return c;
   }
@@ -1115,8 +1140,9 @@
         return '<td' + cls + '>' + txt + '</td>';
       }).join('') + '</tr>';
     }).join('');
-    host.innerHTML = '<div class="tblwrap"><table><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
-      '<p class="note">' + rows.length + ' rows. Select a heading to sort. Download data exports this table.</p>';
+    host.innerHTML = '<p class="swipe">Swipe the table sideways for the remaining columns.</p>' +
+      '<div class="tblwrap"><table><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
+      '<p class="note">' + rows.length + ' rows.</p>';
     host.querySelectorAll('th').forEach(function (th) {
       th.addEventListener('click', function () {
         var k = th.dataset.k;
