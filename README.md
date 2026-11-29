@@ -8,12 +8,7 @@ Eight views, 32 chart panels, eight sortable tables. Three surfaces respond to i
 
 ## 🧭 What the page shows
 
-The source paper models a typical large company's AI portfolio across five criteria: electricity, greenhouse gases, water, primary energy and abiotic resource depletion. It forecasts 2030 under five scenarios. This page turns that model into something you can query.
-
-- 192 use-case clusters, extracted from the authors' workbook, filterable and sortable.
-- Twelve inference archetypes with their operational and embodied split.
-- Five scenarios indexed to 2024, presented as a fan, a heatmap and a table.
-- A calculator anchored to the published sensitivity rows, so moving a slider gives a defensible number and a badge tells you whether you are on a published point or between points.
+The source paper models a typical large company's AI portfolio across five criteria: electricity, greenhouse gases, water, primary energy and abiotic resource depletion. It forecasts 2030 under five scenarios, and this page turns that model into something you can query. Inside the browser sit 192 use-case clusters lifted from the authors' workbook, twelve inference archetypes with their operational and embodied split, and the five scenarios indexed to 2024 as a fan, a heatmap and a table. A calculator anchored to the published sensitivity rows sits on top, so moving a slider returns a defensible number and a badge tells you whether that number sits on a published point or between two of them.
 
 ## 🛠 Build
 

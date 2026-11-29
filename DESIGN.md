@@ -18,7 +18,9 @@ Two themes, one set of roles. Body is the page, surface is a card, surface2 is a
 | accent2 | #f2a37d | #e08a5f |
 | slate | #7391a4 | #4e6b7d |
 
-Two hues carry the two AI families: ember for generative, slate for traditional. That is a real categorical split, not decoration. The five impact criteria use one warm ramp, `<` in `RAMP`.
+Two hues carry the two AI families: ember for generative, slate for traditional. That is a real categorical split, so two hues earn their place; the five impact criteria sit on one warm ramp because they are a sequence of magnitudes, and giving each criterion its own colour would read as five unrelated categories.
+
+Light theme is the same contract with the ink and surface roles swapped, and every chart reads its colours from CSS custom properties at paint time, so a theme switch repaints the charts and leaves their state alone.
 
 ## ✍️ Type
 
@@ -44,17 +46,16 @@ Two levels, one light source. `e1` for controls, `e2` for cards. Radius 10px con
 
 ## 🧩 Components
 
-- **Tab**: text, 2px accent underline on the selected item, sticky strip with the page action at the right.
-- **Card**: surface, 12px radius, `e2`, 16px padding, no border.
-- **Table**: sticky head, hairline rows, monospace numerals, right aligned except the first column, sorted heading in accent with a caret.
-- **Slider**: native range with accent fill, 28px hit height, value in monospace at the right of the row.
-- **Badge**: `matches paper` in green, `interpolated` in amber, uppercase micro type.
+| Component | Spec |
+|---|---|
+| Tab | text, 2px accent underline when selected, sticky strip with the page action at the right |
+| Card | surface, 12px radius, `e2`, 16px padding, no border |
+| Table | sticky head, hairline rows, monospace numerals right aligned except the first column, sorted heading in accent with a caret |
+| Slider | native range with accent fill, 28px hit height, value in monospace at the right of the row |
+| Badge | `matches paper` in green, `interpolated` in amber, uppercase micro type |
 
 ## 📜 Rules
 
-- Every panel answers a question no other panel on the tab answers. A panel that repeats gets cut.
-- Panel titles are noun phrases; the hint carries the unit or the caveat.
-- No sentence captions above a table and no instruction line above a chart.
-- Provenance, licence and date sit in the footer.
-- Charts initialise when their tab opens, so the first paint stays fast with 32 panels.
-- Nothing animates on a data mark. The contour field is the only motion, and it stops under reduced motion.
+Each panel has to answer a question that no other panel on the tab answers, and a panel that repeats another gets cut at review. Panel titles are noun phrases while the hint carries the unit or the caveat, so no sentence caption sits above a table and no instruction line sits above a chart. Provenance, licence and date live in the footer, where they belong.
+
+Charts initialise when their tab opens, which keeps the first paint fast with 32 panels on the page. Nothing animates on a data mark; the contour field is the only motion, and it stops under reduced motion.
