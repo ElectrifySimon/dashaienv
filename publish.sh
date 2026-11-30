@@ -35,7 +35,7 @@ css = """<style>
 %s
 :root{--bg:#0c0b0a;--sur:#16130f;--ink:#f4efe8;--ink2:#a39889;--line:#332c25;--acc:#e2673a;--acc-ink:#1a0d07}
 html.staticrypt-html,body.staticrypt-body{background:var(--bg)!important;color:var(--ink)!important;color-scheme:dark;
-  margin:0;min-height:100vh;font-family:'Instrument Sans',system-ui,-apple-system,sans-serif;
+  margin:0;min-height:100vh;font-family:'Roboto',system-ui,-apple-system,sans-serif;
   background-image:radial-gradient(62%% 46%% at 50%% 0%%,rgba(226,103,58,.11),transparent 72%%)!important;background-repeat:no-repeat!important}
 body.staticrypt-body{display:flex!important;align-items:center!important;justify-content:center!important;padding:0}
 .staticrypt-content,.staticrypt-page,.staticrypt-form{background:transparent!important;border:0!important;box-shadow:none!important;
@@ -43,9 +43,9 @@ body.staticrypt-body{display:flex!important;align-items:center!important;justify
 .staticrypt-form{box-sizing:border-box!important;text-align:left!important;padding:34px 30px 30px!important;background:var(--sur)!important;border:1px solid var(--line)!important;
   border-radius:14px!important;box-shadow:0 30px 70px rgba(0,0,0,.6)!important}
 .staticrypt-instructions{margin:0 0 22px!important;text-align:left!important;padding:0!important}
-.staticrypt-title{font-family:'Bricolage Grotesque','Instrument Sans',sans-serif!important;font-size:32px!important;
+.staticrypt-title{font-family:'Roboto',system-ui,sans-serif!important;font-size:32px!important;
   font-weight:600!important;letter-spacing:-.025em!important;color:var(--ink)!important;margin:0 0 6px!important;line-height:1.05!important}
-.gate-label{display:block;font-size:11px!important;text-transform:uppercase;letter-spacing:.09em;color:var(--ink2)!important;
+.gate-label{display:block;font-size:12px!important;text-transform:none;letter-spacing:0;color:var(--ink2)!important;
   font-weight:600;margin:0 0 7px!important}
 .staticrypt-instructions p{color:var(--ink2)!important;font-size:13.5px!important;margin:0!important;line-height:1.5!important}
 .staticrypt-hr,.staticrypt-hr2{display:none!important;border:0!important}
