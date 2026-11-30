@@ -45,7 +45,7 @@ body.staticrypt-body{display:flex!important;align-items:center!important;justify
 .staticrypt-instructions{margin:0 0 22px!important;text-align:left!important;padding:0!important}
 .staticrypt-title{font-family:'Roboto',system-ui,sans-serif!important;font-size:32px!important;
   font-weight:600!important;letter-spacing:-.025em!important;color:var(--ink)!important;margin:0 0 6px!important;line-height:1.05!important}
-.gate-label{display:block;font-size:12px!important;text-transform:none;letter-spacing:0;color:var(--ink2)!important;
+.gate-label{display:block;font-family:'Roboto',system-ui,sans-serif!important;font-size:12px!important;text-transform:none;letter-spacing:0;color:var(--ink2)!important;
   font-weight:600;margin:0 0 7px!important}
 .staticrypt-instructions p{color:var(--ink2)!important;font-size:13.5px!important;margin:0!important;line-height:1.5!important}
 .staticrypt-hr,.staticrypt-hr2{display:none!important;border:0!important}
