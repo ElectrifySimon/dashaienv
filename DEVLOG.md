@@ -14,6 +14,8 @@ The agency line moved below the standfirst so the masthead opens on the h1, and 
 
 **Verification.** `scripts/responsive.py` passes at all seven widths with zero console errors and zero small targets. Mobile tab bar is two rows at 390 either side of the change, 80px against 76px. `scripts/qa.py` still fails, and failed before this pass: it waits for `[data-preset="high"]`, a selector that no longer exists in `src/app.js`.
 
+**Published** 2026-11-30, commit `9f4f49e`, live page 795,155 bytes matching the local gated build, `vendor/echarts.min.js` identical, gate renders in the house palette with no page errors. The one console 404 is `favicon.ico`, which was already absent.
+
 
 ## 2026-11-29, design canon pass
 
