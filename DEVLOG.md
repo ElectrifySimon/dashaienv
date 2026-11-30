@@ -1,5 +1,20 @@
 # DashAI devlog
 
+## 2026-11-30, typography pass against an outside design skill
+
+Simon sent Google's `gemini-frontend-design` skill and said use it here. The skill's own checklist graded the page, so the audit below is its grading, not mine.
+
+**Before.** Twelve distinct font sizes on one screen: 27, 15.5, 13.5, 12.5, 12, 11.8, 11.6, 11.5, 11, 10.4, 10 and 9.8. Twenty seven elements under 13px above the fold. Fourteen tracked uppercase labels, including a 10px agency kicker over the h1 and a "Figure 1.1" kicker over every one of the 32 panel titles. Table heads were uppercase at 11px with 0.05em tracking. Nothing else failed: two font families, no `transition: all`, reduced motion honoured, no horizontal overflow at 1440 or 390.
+
+**After.** Five sizes: 27, 15.5, 13, 12, 11. The 11px step is the status badge alone. The 13.5, 12.5, 11.8, 11.6, 11.5, 10.4, 10 and 9.8 steps were all near duplicates of a neighbour and are gone. One uppercase element remains, the wordmark, which the canon keeps at 0.18em.
+
+The agency line moved below the standfirst so the masthead opens on the h1, and sits at 12px sentence case. Panel headers became a two column grid: title on the left, figure reference right aligned on the same baseline at 12px sentence case. Nothing sits above a heading any more. Table heads, the scenario label and the control labels are sentence case with no tracking. KPI titles and details went 11.6 and 11.8 to 13, which is the one place the change buys reading rather than tidying.
+
+**Not applied.** The skill asks for nothing under 13px above the fold and at most three body sizes. Chart axis ticks and legends are 8.5 to 10.5px inside the canvas and stay there: they are chart furniture, and 32 panels do not survive 13px ticks. Panel subtitles and source lines sit at 12. Renaming them to 13 would flatten the title, body and small levels into one. The trade is recorded in `DESIGN.md` so the next pass does not relitigate it.
+
+**Verification.** `scripts/responsive.py` passes at all seven widths with zero console errors and zero small targets. Mobile tab bar is two rows at 390 either side of the change, 80px against 76px. `scripts/qa.py` still fails, and failed before this pass: it waits for `[data-preset="high"]`, a selector that no longer exists in `src/app.js`.
+
+
 ## 2026-11-29, design canon pass
 
 Called out for skipping the design references, correctly. I built the surface on instinct, then read `design-principles.md` and the DashDist build record only after being pushed. What turned up was real violations, not taste differences.

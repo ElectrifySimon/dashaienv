@@ -28,13 +28,15 @@ System stack for interface, monospace with tabular figures for every number, axi
 
 | Step | Size | Weight | Use |
 |---|---|---|---|
-| display | 27px | 600 | page title |
-| h2 | 13.5px | 600 | panel titles |
-| body | 14px | 400 | default |
-| small | 12px | 400 | notes, table body |
-| micro | 10.5px | 500 | axis ticks, legends, table heads |
+| display | 27px, 21px at 560 and below | 600 | page title |
+| h2 | 15.5px | 600 | panel titles |
+| body | 13px | 400, 600 for labels | standfirst, KPI title and detail, tabs, buttons, controls |
+| small | 12px | 400, 500 for heads | panel subtitle, source line, table head and cells, notes, footer |
+| micro | 11px | 600 | status badge only |
 
-Letter spacing is 0 except the wordmark at 0.18em uppercase.
+That is five steps including the title. Anything else is a duplicate: 13.5 against 13, or 10.4 against 10, reads as an accident rather than a level. Chart axis ticks, legends and end labels stay at 8.5 to 10.5px inside the canvas, because they are chart furniture and a 32-panel surface cannot carry 13px ticks.
+
+Letter spacing is 0 except the wordmark at 0.18em uppercase. No tracked uppercase anywhere else: table heads, control labels and figure references are sentence case, which is what the reader parses fastest.
 
 ## 📏 Space and grid
 
