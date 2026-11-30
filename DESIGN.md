@@ -24,7 +24,7 @@ Light theme is the same contract with the ink and surface roles swapped, and eve
 
 ## ✍️ Type
 
-System stack for interface, monospace with tabular figures for every number, axis label, tooltip and table cell. Numbers must not jitter while a slider moves.
+One family, Roboto, self-hosted as a variable woff2 and inlined into the page, so the gated file has no external dependency. Weights carry the hierarchy: 600 for titles, labels and buttons, 400 for prose, with tabular figures everywhere a number can move, so ticks, tooltips and table cells do not jitter while a slider moves.
 
 | Step | Size | Weight | Use |
 |---|---|---|---|
