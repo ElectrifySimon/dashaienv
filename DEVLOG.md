@@ -16,6 +16,12 @@ The agency line moved below the standfirst so the masthead opens on the h1, and 
 
 **Published** 2026-11-30, commit `9f4f49e`, live page 795,155 bytes matching the local gated build, `vendor/echarts.min.js` identical, gate renders in the house palette with no page errors. The one console 404 is `favicon.ico`, which was already absent.
 
+## 2026-11-30, Roboto
+
+Simon asked for Roboto across the pages. Instrument Sans and Bricolage Grotesque are gone, replaced by one Roboto variable woff2 (43 KB, latin) inlined as base64 in the template. Still five sizes: 27, 15.5, 13, 12, 11. The table and tooltip numerals were already `tabular-nums`, so nothing jitters. Charts read their family from the same CSS variables and repaint in Roboto without a code change.
+
+Build drops from 308,762 to 228,223 bytes because one font file replaces three. `scripts/responsive.py` passes at all seven widths.
+
 
 ## 2026-11-29, design canon pass
 
