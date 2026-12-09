@@ -7,10 +7,10 @@
 <p align="center">The environmental footprint of corporate AI, as an interactive dashboard.</p>
 
 <p align="center">
-  <a href="https://electrifysimon.github.io/dashaienv/"><img alt="live" src="https://img.shields.io/badge/live-open-FFB020?style=flat-square&labelColor=0E1116"></a>
-  <img alt="licence" src="https://img.shields.io/badge/licence-MIT-9AA3AD?style=flat-square&labelColor=0E1116">
-  <img alt="stack" src="https://img.shields.io/badge/static%20%2B%20ECharts-9AA3AD?style=flat-square&labelColor=0E1116">
-  <img alt="last commit" src="https://img.shields.io/github/last-commit/ElectrifySimon/dashaienv?style=flat-square&color=9AA3AD&labelColor=0E1116">
+  <a href="https://electrifysimon.github.io/dashaienv/"><img alt="live" src="https://img.shields.io/badge/live-open-FFB020?style=flat-square&labelColor=3A434E"></a>
+  <img alt="licence" src="https://img.shields.io/badge/licence-MIT-2A323C?style=flat-square&labelColor=3A434E">
+  <img alt="stack" src="https://img.shields.io/badge/static%20%2B%20ECharts-2A323C?style=flat-square&labelColor=3A434E">
+  <img alt="last commit" src="https://img.shields.io/github/last-commit/ElectrifySimon/dashaienv?style=flat-square&color=2A323C&labelColor=3A434E">
 </p>
 
 <p align="center">
